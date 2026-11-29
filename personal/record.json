@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T07:25:17Z",
+ "generated": "2026-11-29T14:25:17Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7179,7 +7179,7 @@
   "stake": 5.0,
   "days": 7,
   "won": 0,
-  "pending": 0,
+  "pending": 1,
   "staked": 35.0,
   "profit": -35.0,
   "roi": -1.0,
@@ -7456,6 +7456,45 @@
       "odds": -111,
       "result": "loss",
       "final": "89-93"
+     }
+    ]
+   },
+   {
+    "date": 20261129,
+    "result": "pending",
+    "profit": null,
+    "payout": 115.9,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "South Florida +5.5",
+      "odds": -115,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "IU Indy +14.5",
+      "odds": -113,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Vermont +1.5",
+      "odds": -124,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Boise St. -10.5",
+      "odds": -118,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Lafayette -6.5",
+      "odds": -103,
+      "result": "pending",
+      "final": null
      }
     ]
    }
