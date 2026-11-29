@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T23:25:22Z",
+ "generated": "2026-11-29T07:25:17Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7177,14 +7177,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 6,
+  "days": 7,
   "won": 0,
-  "pending": 1,
-  "staked": 30.0,
-  "profit": -30.0,
+  "pending": 0,
+  "staked": 35.0,
+  "profit": -35.0,
   "roi": -1.0,
-  "legs_won": 18,
-  "legs": 30,
+  "legs_won": 20,
+  "legs": 35,
   "history": [
    {
     "date": 20261122,
@@ -7422,40 +7422,40 @@
    },
    {
     "date": 20261128,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 122.16,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Towson -3.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "73-69"
      },
      {
       "bet": "Saint Joseph's -3.5",
       "odds": -117,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "68-79"
      },
      {
       "bet": "Cal St. Bakersfield -6.5",
       "odds": -112,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "61-67"
      },
      {
       "bet": "San Diego -13.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "78-66"
      },
      {
       "bet": "Columbia -14.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "89-93"
      }
     ]
    }
