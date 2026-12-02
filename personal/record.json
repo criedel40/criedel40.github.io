@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T23:25:20Z",
+ "generated": "2026-12-02T07:25:23Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7201,14 +7201,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 8,
+  "days": 9,
   "won": 0,
-  "pending": 1,
-  "staked": 40.0,
-  "profit": -40.0,
+  "pending": 0,
+  "staked": 45.0,
+  "profit": -45.0,
   "roi": -1.0,
-  "legs_won": 23,
-  "legs": 40,
+  "legs_won": 25,
+  "legs": 45,
   "history": [
    {
     "date": 20261122,
@@ -7524,40 +7524,40 @@
    },
    {
     "date": 20261201,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 117.09,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Boston University +9.5",
       "odds": -113,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "65-55"
      },
      {
       "bet": "SMU -11.5",
       "odds": -116,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "98-92"
      },
      {
       "bet": "Old Dominion -5.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "65-55"
      },
      {
       "bet": "VMI -2.5",
       "odds": -113,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "83-80"
      },
      {
       "bet": "Northwestern +6.5",
       "odds": -116,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "73-82"
      }
     ]
    }
