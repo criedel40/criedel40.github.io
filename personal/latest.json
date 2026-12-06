@@ -1,8 +1,8 @@
 {
  "_meta": {
   "date": 20261206,
-  "generated": "2026-12-06T14:25:03Z",
-  "sheet_generated": "2026-12-06T14:11:24Z",
+  "generated": "2026-12-06T19:25:02Z",
+  "sheet_generated": "2026-12-06T19:11:59Z",
   "model": "Beyond the Arc DL (ic_wide_matchup_context_v2_8_honest_ens5)",
   "members": 10000,
   "rows": [
@@ -15,7 +15,29 @@
    "Histogram": "integer score bins with member counts",
    "Sensitivity": "correlation of each perturbed input with the team's score across the members"
   },
-  "sheet": [],
+  "kenpom_framework": {
+   "on": false,
+   "games": 0,
+   "sheet_generated": null
+  },
+  "sheet": [
+   {
+    "market": "Total",
+    "game": "Georgia Tech vs Murray St.",
+    "bet": "Under 169.5",
+    "odds": -114,
+    "probability": 0.55,
+    "edge": 0.041,
+    "tier": "BET",
+    "line": 169.5,
+    "open_line": 167.5,
+    "open_odds": -110,
+    "open": "167.5 (-110)",
+    "p_model": null,
+    "confidence": 50,
+    "bankroll_fraction": 0.0023
+   }
+  ],
   "parlay": {
    "stake": 5.0,
    "legs": [
@@ -190,16 +212,16 @@
   },
   "tier_counts": {
    "Spread": {
-    "BET": 6,
-    "LEAN": 7,
-    "PASS": 21
+    "PASS": 21,
+    "LEAN": 9,
+    "BET": 3
    },
    "Moneyline": {
-    "PASS": 32
+    "PASS": 31
    },
    "Total": {
     "PASS": 25,
-    "BET": 9
+    "BET": 8
    }
   }
  },
@@ -225,32 +247,32 @@
    ],
    "Bet": {
     "Side": "Air Force",
-    "Lean": 3.12,
-    "CoverProbability": 0.515,
-    "Tier": "BET"
+    "Lean": 1.12,
+    "CoverProbability": 0.517,
+    "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
      "Side": "Air Force",
-     "Line": -6.5,
-     "Lean": 3.12,
-     "Probability": 0.515,
+     "Line": -8.5,
+     "Lean": 1.12,
+     "Probability": 0.517,
      "Edge": 0.019,
-     "Tier": "BET"
+     "Tier": "PASS"
     },
     "Moneyline": {
      "Side": "Air Force",
-     "Odds": -250,
-     "Probability": 0.719,
-     "Edge": 0.034,
+     "Odds": -355,
+     "Probability": 0.758,
+     "Edge": 0.01,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 149.5,
-     "Lean": 0.66,
-     "Probability": 0.501,
-     "Edge": 0.008,
+     "Line": 151.5,
+     "Lean": 2.66,
+     "Probability": 0.505,
+     "Edge": 0.003,
      "Tier": "PASS"
     }
    }
@@ -274,53 +296,53 @@
    "Spread": "-8.3 Air Force"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.685,
-   "AwayTeamWinProbability": 0.315,
-   "MoneylineHome": -250,
-   "MoneylineAway": 205,
-   "Spread": "-6.5 Air Force",
-   "SpreadValue": 6.5,
-   "HomeTeamScore": 78.0,
+   "HomeTeamWinProbability": 0.748,
+   "AwayTeamWinProbability": 0.252,
+   "MoneylineHome": -355,
+   "MoneylineAway": 280,
+   "Spread": "-8.5 Air Force",
+   "SpreadValue": 8.5,
+   "HomeTeamScore": 80.0,
    "AwayTeamScore": 71.5,
-   "Total": 149.5
+   "Total": 151.5
   },
   "ModelKP": {
    "HomeTeamScore": 79,
-   "AwayTeamScore": 70,
+   "AwayTeamScore": 69,
    "Spread": "-9.5 Air Force",
    "SpreadValue": 9.5,
-   "Total": 148.6,
-   "GapMargin": -0.1,
-   "GapTotal": -0.2,
-   "Agreement": "agree",
-   "HomeTeamWinProbability": 0.771,
-   "AwayTeamWinProbability": 0.229
+   "Total": 148.3,
+   "GapMargin": -0.13,
+   "GapTotal": -0.5,
+   "Agreement": null,
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.77,
+   "AwayTeamWinProbability": 0.23
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Air Force -6.5",
-    "odds": -108,
-    "model": 0.515,
-    "breakeven": 0.519,
-    "edge": -0.004,
-    "rec": "BET",
+    "bet": "Air Force -8.5",
+    "odds": -109,
+    "model": 0.517,
+    "breakeven": 0.522,
+    "edge": -0.005,
+    "rec": "PASS",
     "selected": false,
-    "track": "ratings agree",
     "open_line": -6.5,
     "open_odds": -113,
     "open": "-6.5 (-113)",
     "confidence": 0,
     "books": 0.0,
     "warn": false,
-    "line_move": 0.0
+    "line_move": 2.0
    },
    {
     "market": "Spread",
-    "bet": "Navy +6.5",
-    "odds": -112,
-    "model": 0.485,
-    "breakeven": 0.528,
+    "bet": "Navy +8.5",
+    "odds": -111,
+    "model": 0.483,
+    "breakeven": 0.526,
     "edge": -0.043,
     "rec": "PASS",
     "selected": false,
@@ -332,10 +354,10 @@
    {
     "market": "Moneyline",
     "bet": "Air Force ML",
-    "odds": -250,
-    "model": 0.719,
-    "breakeven": 0.714,
-    "edge": 0.005,
+    "odds": -355,
+    "model": 0.758,
+    "breakeven": 0.78,
+    "edge": -0.022,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -346,10 +368,10 @@
    {
     "market": "Moneyline",
     "bet": "Navy ML",
-    "odds": 205,
-    "model": 0.281,
-    "breakeven": 0.328,
-    "edge": -0.047,
+    "odds": 280,
+    "model": 0.242,
+    "breakeven": 0.263,
+    "edge": -0.021,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -359,33 +381,33 @@
    },
    {
     "market": "Total",
-    "bet": "Over 149.5",
-    "odds": -113,
-    "model": 0.499,
-    "breakeven": 0.531,
-    "edge": -0.032,
+    "bet": "Over 151.5",
+    "odds": -109,
+    "model": 0.495,
+    "breakeven": 0.522,
+    "edge": -0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": 148.5,
     "open_odds": -110,
     "open": "148.5 (-110)",
     "confidence": null,
-    "books": 0.0
+    "books": -0.5
    },
    {
     "market": "Total",
-    "bet": "Under 149.5",
-    "odds": -107,
-    "model": 0.501,
-    "breakeven": 0.517,
-    "edge": -0.016,
+    "bet": "Under 151.5",
+    "odds": -111,
+    "model": 0.505,
+    "breakeven": 0.526,
+    "edge": -0.021,
     "rec": "PASS",
     "selected": false,
     "open_line": 148.5,
     "open_odds": -110,
     "open": "148.5 (-110)",
     "confidence": 0,
-    "books": 0.0
+    "books": 0.5
    }
   ],
   "Histogram": {
@@ -837,7 +859,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:01:17Z",
   "Open": {
    "Spread": "-15.5 UCF",
    "Total": 151.5
@@ -868,13 +890,14 @@
   },
   "ModelKP": {
    "HomeTeamScore": 84,
-   "AwayTeamScore": 71,
+   "AwayTeamScore": 70,
    "Spread": "-13.4 UCF",
    "SpreadValue": 13.4,
-   "Total": 154.7,
-   "GapMargin": 0.81,
-   "GapTotal": -0.6,
+   "Total": 154.2,
+   "GapMargin": 0.8,
+   "GapTotal": -1.1,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.886,
    "AwayTeamWinProbability": 0.114
   },
@@ -906,7 +929,7 @@
     "open_odds": -110,
     "open": "+15.5 (-110)",
     "confidence": 0,
-    "books": 0.0,
+    "books": null,
     "warn": false,
     "line_move": 1.0
    },
@@ -950,8 +973,7 @@
     "open_line": 151.5,
     "open_odds": -115,
     "open": "151.5 (-115)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    },
    {
     "market": "Total",
@@ -965,8 +987,7 @@
     "open_line": 151.5,
     "open_odds": -105,
     "open": "151.5 (-105)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    }
   ],
   "Histogram": {
@@ -1392,25 +1413,25 @@
    ],
    "Bet": {
     "Side": "Texas A&M",
-    "Lean": 4.14,
+    "Lean": 2.14,
     "CoverProbability": 0.517,
     "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
      "Side": "Texas A&M",
-     "Line": -47.5,
-     "Lean": 4.14,
+     "Line": -49.5,
+     "Lean": 2.14,
      "Probability": 0.517,
-     "Edge": 0.008,
+     "Edge": 0.024,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Over",
-     "Line": 167.5,
-     "Lean": 2.44,
-     "Probability": 0.504,
-     "Edge": 0.004,
+     "Line": 169.5,
+     "Lean": 0.44,
+     "Probability": 0.501,
+     "Edge": 0.007,
      "Tier": "PASS"
     }
    }
@@ -1434,49 +1455,50 @@
    "Spread": "-47.1 Texas A&M"
   },
   "Vegas": {
-   "Spread": "-47.5 Texas A&M",
-   "SpreadValue": 47.5,
-   "HomeTeamScore": 107.5,
+   "Spread": "-49.5 Texas A&M",
+   "SpreadValue": 49.5,
+   "HomeTeamScore": 109.5,
    "AwayTeamScore": 60.0,
-   "Total": 167.5
+   "Total": 169.5
   },
   "ModelKP": {
-   "HomeTeamScore": 110,
-   "AwayTeamScore": 59,
-   "Spread": "-51.4 Texas A&M",
-   "SpreadValue": 51.4,
-   "Total": 168.8,
-   "GapMargin": -0.23,
-   "GapTotal": -1.1,
+   "HomeTeamScore": 109,
+   "AwayTeamScore": 58,
+   "Spread": "-51.3 Texas A&M",
+   "SpreadValue": 51.3,
+   "Total": 166.6,
+   "GapMargin": -0.3,
+   "GapTotal": -3.3,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 1.0,
    "AwayTeamWinProbability": 0.0
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Texas A&M -47.5",
-    "odds": -114,
+    "bet": "Texas A&M -49.5",
+    "odds": -107,
     "model": 0.517,
-    "breakeven": 0.533,
-    "edge": -0.016,
+    "breakeven": 0.517,
+    "edge": 0.0,
     "rec": "PASS",
     "selected": false,
     "open_line": -50.5,
     "open_odds": -112,
     "open": "-50.5 (-112)",
     "confidence": 0,
-    "books": 0.0,
+    "books": -0.5,
     "warn": false,
-    "line_move": -3.0
+    "line_move": -1.0
    },
    {
     "market": "Spread",
-    "bet": "Arkansas Pine Bluff +47.5",
-    "odds": -106,
+    "bet": "Arkansas Pine Bluff +49.5",
+    "odds": -114,
     "model": 0.483,
-    "breakeven": 0.515,
-    "edge": -0.032,
+    "breakeven": 0.533,
+    "edge": -0.05,
     "rec": "PASS",
     "selected": false,
     "open_line": 50.5,
@@ -1514,34 +1536,34 @@
    },
    {
     "market": "Total",
-    "bet": "Over 167.5",
-    "odds": -110,
-    "model": 0.504,
-    "breakeven": 0.524,
-    "edge": -0.02,
+    "bet": "Over 169.5",
+    "odds": -107,
+    "model": 0.501,
+    "breakeven": 0.517,
+    "edge": -0.016,
     "rec": "PASS",
     "selected": false,
-    "track": "totals model 59%",
+    "track": "totals model 57%",
     "open_line": 168.5,
     "open_odds": -113,
     "open": "168.5 (-113)",
     "confidence": 0,
-    "books": -0.25
+    "books": 0.0
    },
    {
     "market": "Total",
-    "bet": "Under 167.5",
-    "odds": -110,
-    "model": 0.496,
-    "breakeven": 0.524,
-    "edge": -0.028,
+    "bet": "Under 169.5",
+    "odds": -113,
+    "model": 0.499,
+    "breakeven": 0.531,
+    "edge": -0.032,
     "rec": "PASS",
     "selected": false,
     "open_line": 168.5,
     "open_odds": -107,
     "open": "168.5 (-107)",
     "confidence": null,
-    "books": 0.25
+    "books": 0.0
    }
   ],
   "Histogram": {
@@ -2068,10 +2090,10 @@
     },
     "Total": {
      "Side": "Under",
-     "Line": 170.5,
-     "Lean": 2.42,
-     "Probability": 0.504,
-     "Edge": 0.0,
+     "Line": 169.5,
+     "Lean": 1.42,
+     "Probability": 0.503,
+     "Edge": 0.003,
      "Tier": "PASS"
     }
    }
@@ -2101,19 +2123,20 @@
    "MoneylineAway": 455,
    "Spread": "-10.5 Arkansas St.",
    "SpreadValue": 10.5,
-   "HomeTeamScore": 90.5,
-   "AwayTeamScore": 80.0,
-   "Total": 170.5
+   "HomeTeamScore": 90.0,
+   "AwayTeamScore": 79.5,
+   "Total": 169.5
   },
   "ModelKP": {
-   "HomeTeamScore": 91,
+   "HomeTeamScore": 90,
    "AwayTeamScore": 79,
    "Spread": "-11.9 Arkansas St.",
    "SpreadValue": 11.9,
-   "Total": 169.4,
-   "GapMargin": -0.48,
-   "GapTotal": 1.3,
+   "Total": 169.0,
+   "GapMargin": -0.45,
+   "GapTotal": 0.9,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.844,
    "AwayTeamWinProbability": 0.156
   },
@@ -2179,11 +2202,11 @@
    },
    {
     "market": "Total",
-    "bet": "Over 170.5",
-    "odds": -108,
-    "model": 0.496,
-    "breakeven": 0.519,
-    "edge": -0.023,
+    "bet": "Over 169.5",
+    "odds": -110,
+    "model": 0.497,
+    "breakeven": 0.524,
+    "edge": -0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": 170.5,
@@ -2194,11 +2217,11 @@
    },
    {
     "market": "Total",
-    "bet": "Under 170.5",
-    "odds": -112,
-    "model": 0.504,
-    "breakeven": 0.528,
-    "edge": -0.024,
+    "bet": "Under 169.5",
+    "odds": -110,
+    "model": 0.503,
+    "breakeven": 0.524,
+    "edge": -0.021,
     "rec": "PASS",
     "selected": false,
     "open_line": 170.5,
@@ -2628,25 +2651,18 @@
     170.0
    ],
    "Bet": {
-    "Side": "Auburn",
-    "Lean": 0.74,
+    "Side": "Eastern Kentucky",
+    "Lean": 0.26,
     "CoverProbability": 0.517,
     "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
-     "Side": "Auburn",
-     "Line": -30.5,
-     "Lean": 0.74,
+     "Side": "Eastern Kentucky",
+     "Line": 31.5,
+     "Lean": 0.26,
      "Probability": 0.517,
-     "Edge": 0.025,
-     "Tier": "PASS"
-    },
-    "Moneyline": {
-     "Side": "Auburn",
-     "Odds": -50000,
-     "Probability": 0.99,
-     "Edge": 0.013,
+     "Edge": 0.014,
      "Tier": "PASS"
     },
     "Total": {
@@ -2678,14 +2694,10 @@
    "Spread": "-28.0 Auburn"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.976,
-   "AwayTeamWinProbability": 0.024,
-   "MoneylineHome": -50000,
-   "MoneylineAway": 4000,
-   "Spread": "-30.5 Auburn",
-   "SpreadValue": 30.5,
-   "HomeTeamScore": 91.5,
-   "AwayTeamScore": 61.0,
+   "Spread": "-31.5 Auburn",
+   "SpreadValue": 31.5,
+   "HomeTeamScore": 92.0,
+   "AwayTeamScore": 60.5,
    "Total": 152.5
   },
   "ModelKP": {
@@ -2693,66 +2705,67 @@
    "AwayTeamScore": 59,
    "Spread": "-32.2 Auburn",
    "SpreadValue": 32.2,
-   "Total": 150.3,
-   "GapMargin": 0.98,
-   "GapTotal": 1.0,
+   "Total": 149.9,
+   "GapMargin": 0.92,
+   "GapTotal": 0.6,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.998,
    "AwayTeamWinProbability": 0.002
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Auburn -30.5",
-    "odds": -106,
-    "model": 0.517,
-    "breakeven": 0.515,
-    "edge": 0.002,
+    "bet": "Auburn -31.5",
+    "odds": -109,
+    "model": 0.483,
+    "breakeven": 0.522,
+    "edge": -0.039,
     "rec": "PASS",
     "selected": false,
     "open_line": -28.5,
     "open_odds": -109,
     "open": "-28.5 (-109)",
-    "confidence": 0,
-    "books": 0.0,
-    "warn": false,
-    "line_move": 2.0
+    "confidence": null
    },
    {
     "market": "Spread",
-    "bet": "Eastern Kentucky +30.5",
-    "odds": -114,
-    "model": 0.483,
-    "breakeven": 0.533,
-    "edge": -0.05,
+    "bet": "Eastern Kentucky +31.5",
+    "odds": -111,
+    "model": 0.517,
+    "breakeven": 0.526,
+    "edge": -0.009,
     "rec": "PASS",
     "selected": false,
     "open_line": 28.5,
     "open_odds": -111,
     "open": "+28.5 (-111)",
-    "confidence": null
+    "confidence": 0,
+    "books": 0.0,
+    "warn": false,
+    "line_move": -3.0
    },
    {
     "market": "Moneyline",
     "bet": "Auburn ML",
-    "odds": -50000,
-    "model": 0.99,
-    "breakeven": 0.998,
-    "edge": -0.008,
+    "odds": null,
+    "model": null,
+    "breakeven": null,
+    "edge": null,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
     "open_odds": null,
     "open": null,
-    "confidence": 0
+    "confidence": null
    },
    {
     "market": "Moneyline",
     "bet": "Eastern Kentucky ML",
-    "odds": 4000,
-    "model": 0.01,
-    "breakeven": 0.024,
-    "edge": -0.014,
+    "odds": null,
+    "model": null,
+    "breakeven": null,
+    "edge": null,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -2769,7 +2782,7 @@
     "edge": -0.03,
     "rec": "PASS",
     "selected": false,
-    "track": "totals model 56%",
+    "track": "totals model 55%",
     "open_line": 152.5,
     "open_odds": -115,
     "open": "152.5 (-115)",
@@ -3247,34 +3260,34 @@
     150.0
    ],
    "Bet": {
-    "Side": "Brown",
-    "Lean": 0.3,
+    "Side": "Central Connecticut",
+    "Lean": 0.7,
     "CoverProbability": 0.517,
     "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
-     "Side": "Brown",
-     "Line": -3.5,
-     "Lean": 0.3,
+     "Side": "Central Connecticut",
+     "Line": 4.5,
+     "Lean": 0.7,
      "Probability": 0.517,
-     "Edge": 0.017,
+     "Edge": 0.013,
      "Tier": "PASS"
     },
     "Moneyline": {
      "Side": "Brown",
-     "Odds": -185,
-     "Probability": 0.635,
-     "Edge": 0.013,
+     "Odds": -198,
+     "Probability": 0.645,
+     "Edge": 0.008,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 131.5,
-     "Lean": 3.69,
-     "Probability": 0.507,
-     "Edge": -0.002,
-     "Tier": "BET"
+     "Line": 130.5,
+     "Lean": 2.69,
+     "Probability": 0.505,
+     "Edge": 0.014,
+     "Tier": "PASS"
     }
    }
   },
@@ -3297,67 +3310,68 @@
    "Spread": "-4.4 Brown"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.378,
-   "AwayTeamWinProbability": 0.622,
-   "MoneylineHome": 154,
-   "MoneylineAway": -185,
-   "Spread": "-3.5 Brown",
-   "SpreadValue": -3.5,
-   "HomeTeamScore": 64.0,
+   "HomeTeamWinProbability": 0.363,
+   "AwayTeamWinProbability": 0.637,
+   "MoneylineHome": 164,
+   "MoneylineAway": -198,
+   "Spread": "-4.5 Brown",
+   "SpreadValue": -4.5,
+   "HomeTeamScore": 63.0,
    "AwayTeamScore": 67.5,
-   "Total": 131.5
+   "Total": 130.5
   },
   "ModelKP": {
    "HomeTeamScore": 63,
    "AwayTeamScore": 66,
    "Spread": "-3.2 Brown",
    "SpreadValue": -3.2,
-   "Total": 129.2,
-   "GapMargin": 0.62,
-   "GapTotal": 1.4,
+   "Total": 129.0,
+   "GapMargin": 0.63,
+   "GapTotal": 1.2,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.369,
-   "AwayTeamWinProbability": 0.631
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.367,
+   "AwayTeamWinProbability": 0.633
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Central Connecticut +3.5",
-    "odds": -110,
-    "model": 0.483,
-    "breakeven": 0.524,
-    "edge": -0.041,
+    "bet": "Central Connecticut +4.5",
+    "odds": -111,
+    "model": 0.517,
+    "breakeven": 0.526,
+    "edge": -0.009,
     "rec": "PASS",
     "selected": false,
     "open_line": 4.5,
     "open_odds": -113,
     "open": "+4.5 (-113)",
-    "confidence": null
+    "confidence": 0,
+    "books": 0.0,
+    "warn": false,
+    "line_move": 0.0
    },
    {
     "market": "Spread",
-    "bet": "Brown -3.5",
-    "odds": -110,
-    "model": 0.517,
-    "breakeven": 0.524,
-    "edge": -0.007,
+    "bet": "Brown -4.5",
+    "odds": -108,
+    "model": 0.483,
+    "breakeven": 0.519,
+    "edge": -0.036,
     "rec": "PASS",
     "selected": false,
     "open_line": -4.5,
     "open_odds": -107,
     "open": "-4.5 (-107)",
-    "confidence": 0,
-    "books": 0.0,
-    "warn": false,
-    "line_move": -1.0
+    "confidence": null
    },
    {
     "market": "Moneyline",
     "bet": "Central Connecticut ML",
-    "odds": 154,
-    "model": 0.365,
-    "breakeven": 0.394,
-    "edge": -0.029,
+    "odds": 164,
+    "model": 0.355,
+    "breakeven": 0.379,
+    "edge": -0.024,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -3368,10 +3382,10 @@
    {
     "market": "Moneyline",
     "bet": "Brown ML",
-    "odds": -185,
-    "model": 0.635,
-    "breakeven": 0.649,
-    "edge": -0.014,
+    "odds": -198,
+    "model": 0.645,
+    "breakeven": 0.664,
+    "edge": -0.019,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -3381,34 +3395,34 @@
    },
    {
     "market": "Total",
-    "bet": "Over 131.5",
-    "odds": -106,
-    "model": 0.493,
-    "breakeven": 0.515,
-    "edge": -0.022,
+    "bet": "Over 130.5",
+    "odds": -114,
+    "model": 0.495,
+    "breakeven": 0.533,
+    "edge": -0.038,
     "rec": "PASS",
     "selected": false,
     "open_line": 131.5,
     "open_odds": -112,
     "open": "131.5 (-112)",
     "confidence": null,
-    "books": 0.0
+    "books": 0.5
    },
    {
     "market": "Total",
-    "bet": "Under 131.5",
-    "odds": -114,
-    "model": 0.507,
-    "breakeven": 0.533,
-    "edge": -0.026,
-    "rec": "BET",
+    "bet": "Under 130.5",
+    "odds": -106,
+    "model": 0.505,
+    "breakeven": 0.515,
+    "edge": -0.01,
+    "rec": "PASS",
     "selected": false,
     "track": "BART 5+ from the line",
     "open_line": 131.5,
     "open_odds": -108,
     "open": "131.5 (-108)",
     "confidence": 0,
-    "books": 0.0
+    "books": -0.5
    }
   ],
   "Histogram": {
@@ -3817,7 +3831,7 @@
      "Line": 6.5,
      "Lean": 0.52,
      "Probability": 0.517,
-     "Edge": 0.012,
+     "Edge": 0.025,
      "Tier": "PASS"
     },
     "Moneyline": {
@@ -3871,21 +3885,22 @@
    "AwayTeamScore": 75,
    "Spread": "-5.9 North Carolina",
    "SpreadValue": 5.9,
-   "Total": 155.4,
+   "Total": 155.2,
    "GapMargin": -0.05,
-   "GapTotal": 0.4,
+   "GapTotal": 0.2,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.685,
-   "AwayTeamWinProbability": 0.315
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.68,
+   "AwayTeamWinProbability": 0.32
   },
   "Markets": [
    {
     "market": "Spread",
     "bet": "North Carolina -6.5",
-    "odds": -108,
+    "odds": -114,
     "model": 0.483,
-    "breakeven": 0.519,
-    "edge": -0.036,
+    "breakeven": 0.533,
+    "edge": -0.05,
     "rec": "PASS",
     "selected": false,
     "open_line": -6.5,
@@ -3896,10 +3911,10 @@
    {
     "market": "Spread",
     "bet": "Butler +6.5",
-    "odds": -112,
+    "odds": -106,
     "model": 0.517,
-    "breakeven": 0.528,
-    "edge": -0.011,
+    "breakeven": 0.515,
+    "edge": 0.002,
     "rec": "PASS",
     "selected": false,
     "open_line": 6.5,
@@ -4393,7 +4408,7 @@
      "Line": 9.5,
      "Lean": 0.67,
      "Probability": 0.517,
-     "Edge": 0.031,
+     "Edge": 0.021,
      "Tier": "PASS"
     },
     "Moneyline": {
@@ -4405,11 +4420,11 @@
     },
     "Total": {
      "Side": "Under",
-     "Line": 151.5,
-     "Lean": 3.44,
-     "Probability": 0.506,
-     "Edge": -0.0,
-     "Tier": "BET"
+     "Line": 150.5,
+     "Lean": 2.44,
+     "Probability": 0.504,
+     "Edge": 0.017,
+     "Tier": "PASS"
     }
    }
   },
@@ -4438,47 +4453,48 @@
    "MoneylineAway": -470,
    "Spread": "-9.5 Vanderbilt",
    "SpreadValue": -9.5,
-   "HomeTeamScore": 71.0,
-   "AwayTeamScore": 80.5,
-   "Total": 151.5
+   "HomeTeamScore": 70.5,
+   "AwayTeamScore": 80.0,
+   "Total": 150.5
   },
   "ModelKP": {
    "HomeTeamScore": 69,
    "AwayTeamScore": 79,
    "Spread": "-9.8 Vanderbilt",
    "SpreadValue": -9.8,
-   "Total": 148.0,
+   "Total": 147.8,
    "GapMargin": -1.01,
-   "GapTotal": -0.1,
+   "GapTotal": -0.3,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.182,
-   "AwayTeamWinProbability": 0.818
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.179,
+   "AwayTeamWinProbability": 0.821
   },
   "Markets": [
    {
     "market": "Spread",
     "bet": "California +9.5",
-    "odds": -104,
+    "odds": -108,
     "model": 0.517,
-    "breakeven": 0.51,
-    "edge": 0.007,
+    "breakeven": 0.519,
+    "edge": -0.002,
     "rec": "PASS",
     "selected": false,
     "open_line": 9.5,
     "open_odds": -104,
     "open": "+9.5 (-104)",
     "confidence": 0,
-    "books": 0.0,
+    "books": 0.25,
     "warn": false,
     "line_move": 0.0
    },
    {
     "market": "Spread",
     "bet": "Vanderbilt -9.5",
-    "odds": -117,
+    "odds": -112,
     "model": 0.483,
-    "breakeven": 0.539,
-    "edge": -0.056,
+    "breakeven": 0.528,
+    "edge": -0.045,
     "rec": "PASS",
     "selected": false,
     "open_line": -9.5,
@@ -4516,34 +4532,34 @@
    },
    {
     "market": "Total",
-    "bet": "Over 151.5",
-    "odds": -107,
-    "model": 0.494,
-    "breakeven": 0.517,
-    "edge": -0.023,
+    "bet": "Over 150.5",
+    "odds": -116,
+    "model": 0.496,
+    "breakeven": 0.537,
+    "edge": -0.041,
     "rec": "PASS",
     "selected": false,
     "open_line": 151.5,
     "open_odds": -107,
     "open": "151.5 (-107)",
     "confidence": null,
-    "books": 0.0
+    "books": 1.0
    },
    {
     "market": "Total",
-    "bet": "Under 151.5",
-    "odds": -113,
-    "model": 0.506,
-    "breakeven": 0.531,
-    "edge": -0.025,
-    "rec": "BET",
+    "bet": "Under 150.5",
+    "odds": -104,
+    "model": 0.504,
+    "breakeven": 0.51,
+    "edge": -0.006,
+    "rec": "PASS",
     "selected": false,
     "track": "BART 5+ from the line",
     "open_line": 151.5,
     "open_odds": -113,
     "open": "151.5 (-113)",
     "confidence": 0,
-    "books": 0.0
+    "books": -1.0
    }
   ],
   "Histogram": {
@@ -4997,7 +5013,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:03:21Z",
   "Open": {
    "Spread": "-2.5 Mount St. Mary's",
    "Total": 142.5
@@ -5031,12 +5047,13 @@
    "AwayTeamScore": 71,
    "Spread": "-0.4 Mount St. Mary's",
    "SpreadValue": -0.4,
-   "Total": 142.0,
-   "GapMargin": -0.43,
-   "GapTotal": -0.7,
+   "Total": 141.8,
+   "GapMargin": -0.45,
+   "GapTotal": -0.9,
    "Agreement": "agree",
-   "HomeTeamWinProbability": 0.474,
-   "AwayTeamWinProbability": 0.526
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.471,
+   "AwayTeamWinProbability": 0.529
   },
   "Markets": [
    {
@@ -5053,7 +5070,7 @@
     "open_odds": -111,
     "open": "+2.5 (-111)",
     "confidence": 0,
-    "books": 0.0,
+    "books": null,
     "warn": false,
     "line_move": -2.0
    },
@@ -5111,8 +5128,7 @@
     "open_line": 142.5,
     "open_odds": -105,
     "open": "142.5 (-105)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    },
    {
     "market": "Total",
@@ -5126,8 +5142,7 @@
     "open_line": 142.5,
     "open_odds": -115,
     "open": "142.5 (-115)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    }
   ],
   "Histogram": {
@@ -5546,7 +5561,7 @@
      "Line": -1.5,
      "Lean": 0.0,
      "Probability": 0.517,
-     "Edge": 0.019,
+     "Edge": -0.002,
      "Tier": "PASS"
     },
     "Moneyline": {
@@ -5558,10 +5573,10 @@
     },
     "Total": {
      "Side": "Under",
-     "Line": 148.5,
-     "Lean": 0.13,
-     "Probability": 0.5,
-     "Edge": 0.009,
+     "Line": 150.5,
+     "Lean": 2.13,
+     "Probability": 0.504,
+     "Edge": -0.008,
      "Tier": "PASS"
     }
    }
@@ -5591,30 +5606,31 @@
    "MoneylineAway": -125,
    "Spread": "-1.5 Davidson",
    "SpreadValue": -1.5,
-   "HomeTeamScore": 73.5,
-   "AwayTeamScore": 75.0,
-   "Total": 148.5
+   "HomeTeamScore": 74.5,
+   "AwayTeamScore": 76.0,
+   "Total": 150.5
   },
   "ModelKP": {
    "HomeTeamScore": 74,
    "AwayTeamScore": 75,
    "Spread": "-1.4 Davidson",
    "SpreadValue": -1.4,
-   "Total": 149.3,
-   "GapMargin": 0.12,
-   "GapTotal": 0.9,
+   "Total": 148.7,
+   "GapMargin": 0.09,
+   "GapTotal": 0.3,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.409,
-   "AwayTeamWinProbability": 0.591
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.408,
+   "AwayTeamWinProbability": 0.592
   },
   "Markets": [
    {
     "market": "Spread",
     "bet": "Charleston +1.5",
-    "odds": -111,
+    "odds": -102,
     "model": 0.483,
-    "breakeven": 0.526,
-    "edge": -0.043,
+    "breakeven": 0.505,
+    "edge": -0.022,
     "rec": "PASS",
     "selected": false,
     "open_line": 1.5,
@@ -5625,10 +5641,10 @@
    {
     "market": "Spread",
     "bet": "Davidson -1.5",
-    "odds": -109,
+    "odds": -119,
     "model": 0.517,
-    "breakeven": 0.522,
-    "edge": -0.005,
+    "breakeven": 0.543,
+    "edge": -0.026,
     "rec": "PASS",
     "selected": false,
     "open_line": -1.5,
@@ -5669,33 +5685,34 @@
    },
    {
     "market": "Total",
-    "bet": "Over 148.5",
-    "odds": -114,
-    "model": 0.5,
-    "breakeven": 0.533,
-    "edge": -0.033,
+    "bet": "Over 150.5",
+    "odds": -105,
+    "model": 0.496,
+    "breakeven": 0.512,
+    "edge": -0.016,
     "rec": "PASS",
     "selected": false,
     "open_line": 147.5,
     "open_odds": -115,
     "open": "147.5 (-115)",
     "confidence": null,
-    "books": 0.0
+    "books": -1.0
    },
    {
     "market": "Total",
-    "bet": "Under 148.5",
-    "odds": -106,
-    "model": 0.5,
-    "breakeven": 0.515,
-    "edge": -0.015,
+    "bet": "Under 150.5",
+    "odds": -116,
+    "model": 0.504,
+    "breakeven": 0.537,
+    "edge": -0.033,
     "rec": "PASS",
     "selected": false,
+    "track": "BART 5+ from the line",
     "open_line": 147.5,
     "open_odds": -105,
     "open": "147.5 (-105)",
     "confidence": 0,
-    "books": 0.0
+    "books": 1.0
    }
   ],
   "Histogram": {
@@ -6102,33 +6119,33 @@
     167.0
    ],
    "Bet": {
-    "Side": "North Alabama",
-    "Lean": 0.8,
+    "Side": "Charlotte",
+    "Lean": 1.2,
     "CoverProbability": 0.517,
     "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
-     "Side": "North Alabama",
-     "Line": 17.5,
-     "Lean": 0.8,
+     "Side": "Charlotte",
+     "Line": -15.5,
+     "Lean": 1.2,
      "Probability": 0.517,
      "Edge": -0.001,
      "Tier": "PASS"
     },
     "Moneyline": {
      "Side": "Charlotte",
-     "Odds": -2400,
-     "Probability": 0.928,
-     "Edge": 0.002,
+     "Odds": -1800,
+     "Probability": 0.92,
+     "Edge": 0.007,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 145.5,
-     "Lean": 0.31,
-     "Probability": 0.501,
-     "Edge": 0.009,
+     "Line": 146.5,
+     "Lean": 1.31,
+     "Probability": 0.502,
+     "Edge": 0.0,
      "Tier": "PASS"
     }
    }
@@ -6152,67 +6169,68 @@
    "Spread": "-17.4 Charlotte"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.926,
-   "AwayTeamWinProbability": 0.074,
-   "MoneylineHome": -2400,
-   "MoneylineAway": 1200,
-   "Spread": "-17.5 Charlotte",
-   "SpreadValue": 17.5,
-   "HomeTeamScore": 81.5,
-   "AwayTeamScore": 64.0,
-   "Total": 145.5
+   "HomeTeamWinProbability": 0.912,
+   "AwayTeamWinProbability": 0.088,
+   "MoneylineHome": -1800,
+   "MoneylineAway": 1000,
+   "Spread": "-15.5 Charlotte",
+   "SpreadValue": 15.5,
+   "HomeTeamScore": 81.0,
+   "AwayTeamScore": 65.5,
+   "Total": 146.5
   },
   "ModelKP": {
    "HomeTeamScore": 81,
    "AwayTeamScore": 64,
    "Spread": "-16.2 Charlotte",
    "SpreadValue": 16.2,
-   "Total": 145.1,
+   "Total": 144.9,
    "GapMargin": -0.47,
-   "GapTotal": -0.1,
+   "GapTotal": -0.3,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.923,
-   "AwayTeamWinProbability": 0.077
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.924,
+   "AwayTeamWinProbability": 0.076
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Charlotte -17.5",
-    "odds": -102,
-    "model": 0.483,
-    "breakeven": 0.505,
-    "edge": -0.022,
-    "rec": "PASS",
-    "selected": false,
-    "open_line": -16.5,
-    "open_odds": -103,
-    "open": "-16.5 (-103)",
-    "confidence": null
-   },
-   {
-    "market": "Spread",
-    "bet": "North Alabama +17.5",
+    "bet": "Charlotte -15.5",
     "odds": -118,
     "model": 0.517,
     "breakeven": 0.541,
     "edge": -0.024,
     "rec": "PASS",
     "selected": false,
-    "open_line": 16.5,
-    "open_odds": -118,
-    "open": "+16.5 (-118)",
+    "open_line": -16.5,
+    "open_odds": -103,
+    "open": "-16.5 (-103)",
     "confidence": 0,
     "books": 0.5,
     "warn": false,
     "line_move": -1.0
    },
    {
+    "market": "Spread",
+    "bet": "North Alabama +15.5",
+    "odds": -102,
+    "model": 0.483,
+    "breakeven": 0.505,
+    "edge": -0.022,
+    "rec": "PASS",
+    "selected": false,
+    "open_line": 16.5,
+    "open_odds": -118,
+    "open": "+16.5 (-118)",
+    "confidence": null
+   },
+   {
     "market": "Moneyline",
     "bet": "Charlotte ML",
-    "odds": -2400,
-    "model": 0.928,
-    "breakeven": 0.96,
-    "edge": -0.032,
+    "odds": -1800,
+    "model": 0.92,
+    "breakeven": 0.947,
+    "edge": -0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -6223,10 +6241,10 @@
    {
     "market": "Moneyline",
     "bet": "North Alabama ML",
-    "odds": 1200,
-    "model": 0.072,
-    "breakeven": 0.077,
-    "edge": -0.005,
+    "odds": 1000,
+    "model": 0.08,
+    "breakeven": 0.091,
+    "edge": -0.011,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -6236,11 +6254,11 @@
    },
    {
     "market": "Total",
-    "bet": "Over 145.5",
-    "odds": -114,
-    "model": 0.499,
-    "breakeven": 0.533,
-    "edge": -0.034,
+    "bet": "Over 146.5",
+    "odds": -109,
+    "model": 0.498,
+    "breakeven": 0.522,
+    "edge": -0.024,
     "rec": "PASS",
     "selected": false,
     "open_line": 143.5,
@@ -6251,11 +6269,11 @@
    },
    {
     "market": "Total",
-    "bet": "Under 145.5",
-    "odds": -106,
-    "model": 0.501,
-    "breakeven": 0.515,
-    "edge": -0.014,
+    "bet": "Under 146.5",
+    "odds": -111,
+    "model": 0.502,
+    "breakeven": 0.526,
+    "edge": -0.024,
     "rec": "PASS",
     "selected": false,
     "open_line": 143.5,
@@ -6723,7 +6741,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:01:16Z",
   "Open": {
    "Spread": "-24.5 Clemson",
    "Total": 145.5
@@ -6755,12 +6773,13 @@
   "ModelKP": {
    "HomeTeamScore": 83,
    "AwayTeamScore": 61,
-   "Spread": "-22.4 Clemson",
-   "SpreadValue": 22.4,
-   "Total": 143.9,
-   "GapMargin": -0.13,
-   "GapTotal": 0.5,
+   "Spread": "-22.3 Clemson",
+   "SpreadValue": 22.3,
+   "Total": 143.8,
+   "GapMargin": -0.16,
+   "GapTotal": 0.4,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.978,
    "AwayTeamWinProbability": 0.022
   },
@@ -6792,7 +6811,7 @@
     "open_odds": -116,
     "open": "+24.5 (-116)",
     "confidence": 0,
-    "books": 0.0,
+    "books": null,
     "warn": false,
     "line_move": -2.0
    },
@@ -6836,8 +6855,7 @@
     "open_line": 145.5,
     "open_odds": -116,
     "open": "145.5 (-116)",
-    "confidence": null,
-    "books": -1.0
+    "confidence": null
    },
    {
     "market": "Total",
@@ -6851,8 +6869,7 @@
     "open_line": 145.5,
     "open_odds": -104,
     "open": "145.5 (-104)",
-    "confidence": 0,
-    "books": 1.0
+    "confidence": 0
    }
   ],
   "Histogram": {
@@ -7320,7 +7337,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:02:27Z",
   "Open": {
    "Spread": "-6.5 Merrimack",
    "Total": 129.5
@@ -7350,16 +7367,17 @@
    "Total": 128.5
   },
   "ModelKP": {
-   "HomeTeamScore": 67,
-   "AwayTeamScore": 62,
+   "HomeTeamScore": 66,
+   "AwayTeamScore": 61,
    "Spread": "-5.1 Merrimack",
    "SpreadValue": 5.1,
-   "Total": 128.4,
-   "GapMargin": -0.45,
-   "GapTotal": 1.0,
+   "Total": 127.8,
+   "GapMargin": -0.46,
+   "GapTotal": 0.4,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.649,
-   "AwayTeamWinProbability": 0.351
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.65,
+   "AwayTeamWinProbability": 0.35
   },
   "Markets": [
    {
@@ -7389,7 +7407,7 @@
     "open_odds": -114,
     "open": "+6.5 (-114)",
     "confidence": 0,
-    "books": 0.0,
+    "books": null,
     "warn": false,
     "line_move": -1.0
    },
@@ -7433,8 +7451,7 @@
     "open_line": 129.5,
     "open_odds": -110,
     "open": "129.5 (-110)",
-    "confidence": null,
-    "books": 0.5
+    "confidence": null
    },
    {
     "market": "Total",
@@ -7448,8 +7465,7 @@
     "open_line": 129.5,
     "open_odds": -110,
     "open": "129.5 (-110)",
-    "confidence": 0,
-    "books": -0.5
+    "confidence": 0
    }
   ],
   "Histogram": {
@@ -7862,30 +7878,7 @@
     119.0,
     162.0
    ],
-   "Bet": {
-    "Side": "Vermont",
-    "Lean": 8.29,
-    "CoverProbability": 0.517,
-    "Tier": "PASS"
-   },
-   "Signals": {
-    "Spread": {
-     "Side": "Vermont",
-     "Line": 31.5,
-     "Lean": 8.29,
-     "Probability": 0.517,
-     "Edge": 0.025,
-     "Tier": "PASS"
-    },
-    "Total": {
-     "Side": "Over",
-     "Line": 140.5,
-     "Lean": 0.02,
-     "Probability": 0.5,
-     "Edge": 0.011,
-     "Tier": "PASS"
-    }
-   }
+   "Signals": {}
   },
   "Tip": "2026-12-06T17:00:00Z",
   "Open": {
@@ -7905,33 +7898,27 @@
    "text": "Florida -28.8, 87-58 (99%)",
    "Spread": "-28.8 Florida"
   },
-  "Vegas": {
-   "Spread": "-31.5 Florida",
-   "SpreadValue": 31.5,
-   "HomeTeamScore": 86.0,
-   "AwayTeamScore": 54.5,
-   "Total": 140.5
-  },
   "ModelKP": {
    "HomeTeamScore": 83,
    "AwayTeamScore": 59,
-   "Spread": "-24.5 Florida",
-   "SpreadValue": 24.5,
-   "Total": 142.3,
-   "GapMargin": 1.28,
-   "GapTotal": 1.8,
+   "Spread": "-24.8 Florida",
+   "SpreadValue": 24.8,
+   "Total": 142.0,
+   "GapMargin": 1.56,
+   "GapTotal": 1.5,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.992,
-   "AwayTeamWinProbability": 0.008
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.993,
+   "AwayTeamWinProbability": 0.007
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Florida -31.5",
-    "odds": -114,
-    "model": 0.483,
-    "breakeven": 0.533,
-    "edge": -0.05,
+    "bet": "Florida spread",
+    "odds": null,
+    "model": null,
+    "breakeven": null,
+    "edge": null,
     "rec": "PASS",
     "selected": false,
     "open_line": -33.5,
@@ -7941,20 +7928,17 @@
    },
    {
     "market": "Spread",
-    "bet": "Vermont +31.5",
-    "odds": -106,
-    "model": 0.517,
-    "breakeven": 0.515,
-    "edge": 0.002,
+    "bet": "Vermont spread",
+    "odds": null,
+    "model": null,
+    "breakeven": null,
+    "edge": null,
     "rec": "PASS",
     "selected": false,
     "open_line": 33.5,
     "open_odds": -108,
     "open": "+33.5 (-108)",
-    "confidence": 0,
-    "books": -0.75,
-    "warn": false,
-    "line_move": 2.0
+    "confidence": null
    },
    {
     "market": "Moneyline",
@@ -7986,34 +7970,31 @@
    },
    {
     "market": "Total",
-    "bet": "Over 140.5",
-    "odds": -105,
-    "model": 0.5,
-    "breakeven": 0.512,
-    "edge": -0.012,
+    "bet": "Over",
+    "odds": null,
+    "model": null,
+    "breakeven": null,
+    "edge": null,
     "rec": "PASS",
     "selected": false,
-    "track": "totals model 56%",
     "open_line": 142.5,
     "open_odds": -107,
     "open": "142.5 (-107)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": null
    },
    {
     "market": "Total",
-    "bet": "Under 140.5",
-    "odds": -115,
-    "model": 0.5,
-    "breakeven": 0.535,
-    "edge": -0.035,
+    "bet": "Under",
+    "odds": null,
+    "model": null,
+    "breakeven": null,
+    "edge": null,
     "rec": "PASS",
     "selected": false,
     "open_line": 142.5,
     "open_odds": -113,
     "open": "142.5 (-113)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    }
   ],
   "Histogram": {
@@ -8453,32 +8434,32 @@
    ],
    "Bet": {
     "Side": "Murray St.",
-    "Lean": 4.15,
+    "Lean": 3.15,
     "CoverProbability": 0.515,
     "Tier": "BET"
    },
    "Signals": {
     "Spread": {
      "Side": "Murray St.",
-     "Line": -8.5,
-     "Lean": 4.15,
+     "Line": -9.5,
+     "Lean": 3.15,
      "Probability": 0.515,
-     "Edge": 0.019,
+     "Edge": 0.006,
      "Tier": "BET"
     },
     "Moneyline": {
      "Side": "Murray St.",
-     "Odds": -375,
-     "Probability": 0.81,
-     "Edge": 0.053,
+     "Odds": -455,
+     "Probability": 0.826,
+     "Edge": 0.039,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 168.5,
-     "Lean": 6.71,
-     "Probability": 0.512,
-     "Edge": 0.003,
+     "Line": 169.5,
+     "Lean": 7.71,
+     "Probability": 0.513,
+     "Edge": 0.005,
      "Tier": "BET"
     }
    }
@@ -8502,36 +8483,37 @@
    "Spread": "-9.7 Murray St."
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.243,
-   "AwayTeamWinProbability": 0.757,
-   "MoneylineHome": 295,
-   "MoneylineAway": -375,
-   "Spread": "-8.5 Murray St.",
-   "SpreadValue": -8.5,
+   "HomeTeamWinProbability": 0.213,
+   "AwayTeamWinProbability": 0.787,
+   "MoneylineHome": 350,
+   "MoneylineAway": -455,
+   "Spread": "-9.5 Murray St.",
+   "SpreadValue": -9.5,
    "HomeTeamScore": 80.0,
-   "AwayTeamScore": 88.5,
-   "Total": 168.5
+   "AwayTeamScore": 89.5,
+   "Total": 169.5
   },
   "ModelKP": {
    "HomeTeamScore": 74,
    "AwayTeamScore": 87,
    "Spread": "-13.1 Murray St.",
    "SpreadValue": -13.1,
-   "Total": 160.9,
+   "Total": 160.7,
    "GapMargin": -0.49,
-   "GapTotal": -0.9,
+   "GapTotal": -1.1,
    "Agreement": "agree",
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.106,
    "AwayTeamWinProbability": 0.894
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Georgia Tech +8.5",
-    "odds": -112,
+    "bet": "Georgia Tech +9.5",
+    "odds": -106,
     "model": 0.485,
-    "breakeven": 0.528,
-    "edge": -0.043,
+    "breakeven": 0.515,
+    "edge": -0.03,
     "rec": "PASS",
     "selected": false,
     "open_line": 8.5,
@@ -8541,11 +8523,11 @@
    },
    {
     "market": "Spread",
-    "bet": "Murray St. -8.5",
-    "odds": -108,
+    "bet": "Murray St. -9.5",
+    "odds": -114,
     "model": 0.515,
-    "breakeven": 0.519,
-    "edge": -0.004,
+    "breakeven": 0.533,
+    "edge": -0.018,
     "rec": "BET",
     "selected": false,
     "track": "ratings agree",
@@ -8553,17 +8535,17 @@
     "open_odds": -116,
     "open": "-8.5 (-116)",
     "confidence": 0,
-    "books": 0.0,
+    "books": 0.5,
     "warn": false,
-    "line_move": 0.0
+    "line_move": 1.0
    },
    {
     "market": "Moneyline",
     "bet": "Georgia Tech ML",
-    "odds": 295,
-    "model": 0.19,
-    "breakeven": 0.253,
-    "edge": -0.063,
+    "odds": 350,
+    "model": 0.174,
+    "breakeven": 0.222,
+    "edge": -0.048,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -8574,10 +8556,10 @@
    {
     "market": "Moneyline",
     "bet": "Murray St. ML",
-    "odds": -375,
-    "model": 0.81,
-    "breakeven": 0.789,
-    "edge": 0.021,
+    "odds": -455,
+    "model": 0.826,
+    "breakeven": 0.82,
+    "edge": 0.006,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -8587,33 +8569,35 @@
    },
    {
     "market": "Total",
-    "bet": "Over 168.5",
+    "bet": "Over 169.5",
     "odds": -106,
-    "model": 0.488,
+    "model": 0.487,
     "breakeven": 0.515,
-    "edge": -0.027,
+    "edge": -0.028,
     "rec": "PASS",
     "selected": false,
     "open_line": 167.5,
     "open_odds": -110,
     "open": "167.5 (-110)",
     "confidence": null,
-    "books": -1.0
+    "books": -0.25
    },
    {
     "market": "Total",
-    "bet": "Under 168.5",
+    "bet": "Under 169.5",
     "odds": -114,
-    "model": 0.512,
+    "model": 0.55,
     "breakeven": 0.533,
-    "edge": -0.021,
+    "edge": 0.017,
     "rec": "BET",
-    "selected": false,
+    "selected": true,
+    "note": "totals mix",
+    "track": "totals mix 1.6",
     "open_line": 167.5,
     "open_odds": -110,
     "open": "167.5 (-110)",
-    "confidence": 0,
-    "books": 1.0
+    "confidence": 50,
+    "books": 0.25
    }
   ],
   "Histogram": {
@@ -9064,7 +9048,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:02:17Z",
   "Open": {
    "Spread": "-10.5 Indiana St.",
    "Total": 141.5
@@ -9098,12 +9082,13 @@
    "AwayTeamScore": 67,
    "Spread": "-10.2 Indiana St.",
    "SpreadValue": 10.2,
-   "Total": 144.0,
-   "GapMargin": 0.09,
-   "GapTotal": -1.0,
+   "Total": 143.8,
+   "GapMargin": 0.1,
+   "GapTotal": -1.2,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.827,
-   "AwayTeamWinProbability": 0.173
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.826,
+   "AwayTeamWinProbability": 0.174
   },
   "Markets": [
    {
@@ -9133,7 +9118,7 @@
     "open_odds": -105,
     "open": "+10.5 (-105)",
     "confidence": 0,
-    "books": 0.5,
+    "books": null,
     "warn": false,
     "line_move": -1.0
    },
@@ -9177,8 +9162,7 @@
     "open_line": 141.5,
     "open_odds": -116,
     "open": "141.5 (-116)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    },
    {
     "market": "Total",
@@ -9192,8 +9176,7 @@
     "open_line": 141.5,
     "open_odds": -104,
     "open": "141.5 (-104)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    }
   ],
   "Histogram": {
@@ -9641,7 +9624,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:02:44Z",
   "Open": {
    "Spread": "-4.5 Iona",
    "Total": 128.5
@@ -9675,10 +9658,11 @@
    "AwayTeamScore": 61,
    "Spread": "-5.4 Iona",
    "SpreadValue": 5.4,
-   "Total": 126.9,
-   "GapMargin": 0.67,
-   "GapTotal": 0.8,
+   "Total": 126.7,
+   "GapMargin": 0.64,
+   "GapTotal": 0.6,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.687,
    "AwayTeamWinProbability": 0.313
   },
@@ -9710,7 +9694,7 @@
     "open_odds": -106,
     "open": "+4.5 (-106)",
     "confidence": 0,
-    "books": 0.5,
+    "books": null,
     "warn": false,
     "line_move": -1.0
    },
@@ -9754,8 +9738,7 @@
     "open_line": 128.5,
     "open_odds": -108,
     "open": "128.5 (-108)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    },
    {
     "market": "Total",
@@ -9769,8 +9752,7 @@
     "open_line": 128.5,
     "open_odds": -112,
     "open": "128.5 (-112)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    }
   ],
   "Histogram": {
@@ -10203,7 +10185,7 @@
      "Line": 133.5,
      "Lean": 3.5,
      "Probability": 0.506,
-     "Edge": -0.002,
+     "Edge": 0.008,
      "Tier": "BET"
     }
    }
@@ -10242,12 +10224,13 @@
    "AwayTeamScore": 64,
    "Spread": "-3.2 Jacksonville St.",
    "SpreadValue": 3.2,
-   "Total": 131.5,
-   "GapMargin": 0.77,
-   "GapTotal": 1.5,
+   "Total": 131.3,
+   "GapMargin": 0.76,
+   "GapTotal": 1.3,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.587,
-   "AwayTeamWinProbability": 0.413
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.591,
+   "AwayTeamWinProbability": 0.409
   },
   "Markets": [
    {
@@ -10312,32 +10295,32 @@
    {
     "market": "Total",
     "bet": "Over 133.5",
-    "odds": -106,
+    "odds": -111,
     "model": 0.494,
-    "breakeven": 0.515,
-    "edge": -0.021,
+    "breakeven": 0.526,
+    "edge": -0.032,
     "rec": "PASS",
     "selected": false,
     "open_line": 133.5,
     "open_odds": -110,
     "open": "133.5 (-110)",
     "confidence": null,
-    "books": 0.0
+    "books": -0.25
    },
    {
     "market": "Total",
     "bet": "Under 133.5",
-    "odds": -114,
+    "odds": -109,
     "model": 0.506,
-    "breakeven": 0.533,
-    "edge": -0.027,
+    "breakeven": 0.522,
+    "edge": -0.016,
     "rec": "BET",
     "selected": false,
     "open_line": 133.5,
     "open_odds": -109,
     "open": "133.5 (-109)",
     "confidence": 0,
-    "books": 0.0
+    "books": 0.25
    }
   ],
   "Histogram": {
@@ -10755,14 +10738,14 @@
      "Line": -9.5,
      "Lean": 2.9,
      "Probability": 0.517,
-     "Edge": 0.02,
+     "Edge": 0.012,
      "Tier": "LEAN"
     },
     "Moneyline": {
      "Side": "James Madison",
-     "Odds": -485,
-     "Probability": 0.824,
-     "Edge": 0.028,
+     "Odds": -500,
+     "Probability": 0.827,
+     "Edge": 0.027,
      "Tier": "PASS"
     },
     "Total": {
@@ -10770,7 +10753,7 @@
      "Line": 158.5,
      "Lean": 2.03,
      "Probability": 0.504,
-     "Edge": -0.001,
+     "Edge": 0.006,
      "Tier": "PASS"
     }
    }
@@ -10794,10 +10777,10 @@
    "Spread": "-12.3 James Madison"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.796,
-   "AwayTeamWinProbability": 0.204,
-   "MoneylineHome": -485,
-   "MoneylineAway": 370,
+   "HomeTeamWinProbability": 0.8,
+   "AwayTeamWinProbability": 0.2,
+   "MoneylineHome": -500,
+   "MoneylineAway": 380,
    "Spread": "-9.5 James Madison",
    "SpreadValue": 9.5,
    "HomeTeamScore": 84.0,
@@ -10809,10 +10792,11 @@
    "AwayTeamScore": 72,
    "Spread": "-12.2 James Madison",
    "SpreadValue": 12.2,
-   "Total": 156.1,
-   "GapMargin": -0.16,
-   "GapTotal": -0.4,
+   "Total": 155.8,
+   "GapMargin": -0.17,
+   "GapTotal": -0.7,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.867,
    "AwayTeamWinProbability": 0.133
   },
@@ -10820,10 +10804,10 @@
    {
     "market": "Spread",
     "bet": "James Madison -9.5",
-    "odds": -108,
+    "odds": -112,
     "model": 0.517,
-    "breakeven": 0.519,
-    "edge": -0.002,
+    "breakeven": 0.528,
+    "edge": -0.011,
     "rec": "LEAN",
     "selected": false,
     "open_line": -9.5,
@@ -10837,10 +10821,10 @@
    {
     "market": "Spread",
     "bet": "Longwood +9.5",
-    "odds": -111,
+    "odds": -108,
     "model": 0.483,
-    "breakeven": 0.526,
-    "edge": -0.043,
+    "breakeven": 0.519,
+    "edge": -0.036,
     "rec": "PASS",
     "selected": false,
     "open_line": 9.5,
@@ -10851,10 +10835,10 @@
    {
     "market": "Moneyline",
     "bet": "James Madison ML",
-    "odds": -485,
-    "model": 0.824,
-    "breakeven": 0.829,
-    "edge": -0.005,
+    "odds": -500,
+    "model": 0.827,
+    "breakeven": 0.833,
+    "edge": -0.006,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -10865,10 +10849,10 @@
    {
     "market": "Moneyline",
     "bet": "Longwood ML",
-    "odds": 370,
-    "model": 0.176,
-    "breakeven": 0.213,
-    "edge": -0.037,
+    "odds": 380,
+    "model": 0.173,
+    "breakeven": 0.208,
+    "edge": -0.035,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -10879,32 +10863,32 @@
    {
     "market": "Total",
     "bet": "Over 158.5",
-    "odds": -108,
+    "odds": -111,
     "model": 0.496,
-    "breakeven": 0.519,
-    "edge": -0.023,
+    "breakeven": 0.526,
+    "edge": -0.03,
     "rec": "PASS",
     "selected": false,
     "open_line": 157.5,
     "open_odds": -115,
     "open": "157.5 (-115)",
     "confidence": null,
-    "books": -1.0
+    "books": 0.0
    },
    {
     "market": "Total",
     "bet": "Under 158.5",
-    "odds": -112,
+    "odds": -109,
     "model": 0.504,
-    "breakeven": 0.528,
-    "edge": -0.024,
+    "breakeven": 0.522,
+    "edge": -0.018,
     "rec": "PASS",
     "selected": false,
     "open_line": 157.5,
     "open_odds": -105,
     "open": "157.5 (-105)",
     "confidence": 0,
-    "books": 1.0
+    "books": 0.0
    }
   ],
   "Histogram": {
@@ -11340,22 +11324,22 @@
      "Line": -5.5,
      "Lean": 1.13,
      "Probability": 0.517,
-     "Edge": 0.008,
+     "Edge": 0.01,
      "Tier": "PASS"
     },
     "Moneyline": {
      "Side": "Kansas",
-     "Odds": -245,
-     "Probability": 0.7,
-     "Edge": 0.02,
+     "Odds": -250,
+     "Probability": 0.703,
+     "Edge": 0.018,
      "Tier": "PASS"
     },
     "Total": {
-     "Side": "Under",
-     "Line": 152.5,
-     "Lean": 0.17,
-     "Probability": 0.5,
-     "Edge": 0.007,
+     "Side": "Over",
+     "Line": 151.5,
+     "Lean": 0.83,
+     "Probability": 0.502,
+     "Edge": 0.01,
      "Tier": "PASS"
     }
    }
@@ -11379,25 +11363,26 @@
    "Spread": "-7.2 Kansas"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.319,
-   "AwayTeamWinProbability": 0.681,
-   "MoneylineHome": 200,
-   "MoneylineAway": -245,
+   "HomeTeamWinProbability": 0.315,
+   "AwayTeamWinProbability": 0.685,
+   "MoneylineHome": 205,
+   "MoneylineAway": -250,
    "Spread": "-5.5 Kansas",
    "SpreadValue": -5.5,
-   "HomeTeamScore": 73.5,
-   "AwayTeamScore": 79.0,
-   "Total": 152.5
+   "HomeTeamScore": 73.0,
+   "AwayTeamScore": 78.5,
+   "Total": 151.5
   },
   "ModelKP": {
    "HomeTeamScore": 73,
    "AwayTeamScore": 80,
    "Spread": "-7.2 Kansas",
    "SpreadValue": -7.2,
-   "Total": 152.8,
-   "GapMargin": -0.53,
-   "GapTotal": 0.5,
+   "Total": 152.6,
+   "GapMargin": -0.52,
+   "GapTotal": 0.3,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.246,
    "AwayTeamWinProbability": 0.754
   },
@@ -11405,10 +11390,10 @@
    {
     "market": "Spread",
     "bet": "Missouri +5.5",
-    "odds": -106,
+    "odds": -107,
     "model": 0.483,
-    "breakeven": 0.515,
-    "edge": -0.032,
+    "breakeven": 0.517,
+    "edge": -0.034,
     "rec": "PASS",
     "selected": false,
     "open_line": 6.5,
@@ -11419,27 +11404,27 @@
    {
     "market": "Spread",
     "bet": "Kansas -5.5",
-    "odds": -114,
+    "odds": -113,
     "model": 0.517,
-    "breakeven": 0.533,
-    "edge": -0.016,
+    "breakeven": 0.531,
+    "edge": -0.014,
     "rec": "PASS",
     "selected": false,
     "open_line": -6.5,
     "open_odds": -107,
     "open": "-6.5 (-107)",
     "confidence": 0,
-    "books": 0.5,
+    "books": 0.0,
     "warn": false,
     "line_move": -1.0
    },
    {
     "market": "Moneyline",
     "bet": "Missouri ML",
-    "odds": 200,
-    "model": 0.3,
-    "breakeven": 0.333,
-    "edge": -0.033,
+    "odds": 205,
+    "model": 0.297,
+    "breakeven": 0.328,
+    "edge": -0.031,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -11450,10 +11435,10 @@
    {
     "market": "Moneyline",
     "bet": "Kansas ML",
-    "odds": -245,
-    "model": 0.7,
-    "breakeven": 0.71,
-    "edge": -0.01,
+    "odds": -250,
+    "model": 0.703,
+    "breakeven": 0.714,
+    "edge": -0.011,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -11463,33 +11448,33 @@
    },
    {
     "market": "Total",
-    "bet": "Over 152.5",
-    "odds": -113,
-    "model": 0.5,
-    "breakeven": 0.531,
-    "edge": -0.031,
+    "bet": "Over 151.5",
+    "odds": -106,
+    "model": 0.502,
+    "breakeven": 0.515,
+    "edge": -0.013,
     "rec": "PASS",
     "selected": false,
     "open_line": 153.5,
     "open_odds": -111,
     "open": "153.5 (-111)",
-    "confidence": null,
-    "books": 1.0
+    "confidence": 0,
+    "books": 0.0
    },
    {
     "market": "Total",
-    "bet": "Under 152.5",
-    "odds": -107,
-    "model": 0.5,
-    "breakeven": 0.517,
-    "edge": -0.017,
+    "bet": "Under 151.5",
+    "odds": -114,
+    "model": 0.498,
+    "breakeven": 0.533,
+    "edge": -0.035,
     "rec": "PASS",
     "selected": false,
     "open_line": 153.5,
     "open_odds": -108,
     "open": "153.5 (-108)",
-    "confidence": 0,
-    "books": -1.0
+    "confidence": null,
+    "books": 0.0
    }
   ],
   "Histogram": {
@@ -11908,32 +11893,32 @@
    ],
    "Bet": {
     "Side": "Tulane",
-    "Lean": 4.97,
+    "Lean": 3.97,
     "CoverProbability": 0.515,
     "Tier": "BET"
    },
    "Signals": {
     "Spread": {
      "Side": "Tulane",
-     "Line": -4.5,
-     "Lean": 4.97,
+     "Line": -5.5,
+     "Lean": 3.97,
      "Probability": 0.515,
-     "Edge": 0.004,
+     "Edge": 0.019,
      "Tier": "BET"
     },
     "Moneyline": {
      "Side": "Tulane",
-     "Odds": -205,
-     "Probability": 0.705,
-     "Edge": 0.061,
+     "Odds": -218,
+     "Probability": 0.713,
+     "Edge": 0.055,
      "Tier": "PASS"
     },
     "Total": {
-     "Side": "Under",
-     "Line": 134.5,
-     "Lean": 1.41,
-     "Probability": 0.503,
-     "Edge": 0.005,
+     "Side": "Over",
+     "Line": 132.5,
+     "Lean": 0.59,
+     "Probability": 0.501,
+     "Edge": 0.006,
      "Tier": "PASS"
     }
    }
@@ -11957,36 +11942,37 @@
    "Spread": "-7.3 Tulane"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.645,
-   "AwayTeamWinProbability": 0.355,
-   "MoneylineHome": -205,
-   "MoneylineAway": 170,
-   "Spread": "-4.5 Tulane",
-   "SpreadValue": 4.5,
-   "HomeTeamScore": 69.5,
-   "AwayTeamScore": 65.0,
-   "Total": 134.5
+   "HomeTeamWinProbability": 0.657,
+   "AwayTeamWinProbability": 0.343,
+   "MoneylineHome": -218,
+   "MoneylineAway": 180,
+   "Spread": "-5.5 Tulane",
+   "SpreadValue": 5.5,
+   "HomeTeamScore": 69.0,
+   "AwayTeamScore": 63.5,
+   "Total": 132.5
   },
   "ModelKP": {
    "HomeTeamScore": 71,
    "AwayTeamScore": 62,
    "Spread": "-9.0 Tulane",
    "SpreadValue": 9.0,
-   "Total": 133.0,
+   "Total": 132.9,
    "GapMargin": -0.45,
-   "GapTotal": -0.1,
+   "GapTotal": -0.2,
    "Agreement": "agree",
-   "HomeTeamWinProbability": 0.787,
-   "AwayTeamWinProbability": 0.213
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.785,
+   "AwayTeamWinProbability": 0.215
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Tulane -4.5",
-    "odds": -115,
+    "bet": "Tulane -5.5",
+    "odds": -108,
     "model": 0.515,
-    "breakeven": 0.535,
-    "edge": -0.02,
+    "breakeven": 0.519,
+    "edge": -0.004,
     "rec": "BET",
     "selected": false,
     "track": "ratings agree",
@@ -11994,17 +11980,17 @@
     "open_odds": -119,
     "open": "-4.5 (-119)",
     "confidence": 0,
-    "books": 0.0,
+    "books": -0.5,
     "warn": false,
-    "line_move": 0.0
+    "line_move": 1.0
    },
    {
     "market": "Spread",
-    "bet": "Louisiana +4.5",
-    "odds": -105,
+    "bet": "Louisiana +5.5",
+    "odds": -112,
     "model": 0.485,
-    "breakeven": 0.512,
-    "edge": -0.027,
+    "breakeven": 0.528,
+    "edge": -0.043,
     "rec": "PASS",
     "selected": false,
     "open_line": 4.5,
@@ -12015,10 +12001,10 @@
    {
     "market": "Moneyline",
     "bet": "Tulane ML",
-    "odds": -205,
-    "model": 0.705,
-    "breakeven": 0.672,
-    "edge": 0.033,
+    "odds": -218,
+    "model": 0.713,
+    "breakeven": 0.686,
+    "edge": 0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -12029,10 +12015,10 @@
    {
     "market": "Moneyline",
     "bet": "Louisiana ML",
-    "odds": 170,
-    "model": 0.295,
-    "breakeven": 0.37,
-    "edge": -0.075,
+    "odds": 180,
+    "model": 0.287,
+    "breakeven": 0.357,
+    "edge": -0.07,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -12042,33 +12028,33 @@
    },
    {
     "market": "Total",
-    "bet": "Over 134.5",
-    "odds": -111,
-    "model": 0.497,
-    "breakeven": 0.526,
-    "edge": -0.029,
+    "bet": "Over 132.5",
+    "odds": -108,
+    "model": 0.501,
+    "breakeven": 0.519,
+    "edge": -0.018,
     "rec": "PASS",
     "selected": false,
     "open_line": 134.5,
     "open_odds": -105,
     "open": "134.5 (-105)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": 0,
+    "books": -0.5
    },
    {
     "market": "Total",
-    "bet": "Under 134.5",
-    "odds": -109,
-    "model": 0.503,
-    "breakeven": 0.522,
-    "edge": -0.019,
+    "bet": "Under 132.5",
+    "odds": -112,
+    "model": 0.499,
+    "breakeven": 0.528,
+    "edge": -0.029,
     "rec": "PASS",
     "selected": false,
     "open_line": 134.5,
     "open_odds": -115,
     "open": "134.5 (-115)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": null,
+    "books": 0.5
    }
   ],
   "Histogram": {
@@ -12515,7 +12501,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T17:00:00Z",
+  "Tip": "2026-12-06T17:01:16Z",
   "Open": {
    "Spread": "-7.5 Ohio St.",
    "Total": 155.5
@@ -12545,16 +12531,17 @@
    "Total": 153.5
   },
   "ModelKP": {
-   "HomeTeamScore": 80,
+   "HomeTeamScore": 79,
    "AwayTeamScore": 72,
    "Spread": "-7.6 Ohio St.",
    "SpreadValue": 7.6,
-   "Total": 151.5,
+   "Total": 151.1,
    "GapMargin": 1.21,
-   "GapTotal": 0.8,
+   "GapTotal": 0.4,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.73,
-   "AwayTeamWinProbability": 0.27
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.729,
+   "AwayTeamWinProbability": 0.271
   },
   "Markets": [
    {
@@ -12584,7 +12571,7 @@
     "open_odds": -110,
     "open": "+7.5 (-110)",
     "confidence": 0,
-    "books": 0.0,
+    "books": null,
     "warn": false,
     "line_move": 0.0
    },
@@ -12628,8 +12615,7 @@
     "open_line": 155.5,
     "open_odds": -109,
     "open": "155.5 (-109)",
-    "confidence": null,
-    "books": -0.25
+    "confidence": null
    },
    {
     "market": "Total",
@@ -12643,8 +12629,7 @@
     "open_line": 155.5,
     "open_odds": -111,
     "open": "155.5 (-111)",
-    "confidence": 0,
-    "books": 0.25
+    "confidence": 0
    }
   ],
   "Histogram": {
@@ -13091,7 +13076,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:01:55Z",
   "Open": {
    "Spread": "-9.5 Wake Forest",
    "Total": 145.5
@@ -13125,12 +13110,13 @@
    "AwayTeamScore": 80,
    "Spread": "-12.2 Wake Forest",
    "SpreadValue": -12.2,
-   "Total": 147.9,
+   "Total": 147.4,
    "GapMargin": -0.63,
-   "GapTotal": 0.7,
+   "GapTotal": 0.2,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.102,
-   "AwayTeamWinProbability": 0.898
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.101,
+   "AwayTeamWinProbability": 0.899
   },
   "Markets": [
    {
@@ -13160,7 +13146,7 @@
     "open_odds": -110,
     "open": "-9.5 (-110)",
     "confidence": 0,
-    "books": -0.25,
+    "books": null,
     "warn": false,
     "line_move": 2.0
    },
@@ -13204,8 +13190,7 @@
     "open_line": 145.5,
     "open_odds": -115,
     "open": "145.5 (-115)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    },
    {
     "market": "Total",
@@ -13219,8 +13204,7 @@
     "open_line": 145.5,
     "open_odds": -105,
     "open": "145.5 (-105)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    }
   ],
   "Histogram": {
@@ -13637,32 +13621,32 @@
    ],
    "Bet": {
     "Side": "Mississippi Valley St.",
-    "Lean": 6.73,
+    "Lean": 3.73,
     "CoverProbability": 0.517,
     "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
      "Side": "Mississippi Valley St.",
-     "Line": 25.5,
-     "Lean": 6.73,
+     "Line": 22.5,
+     "Lean": 3.73,
      "Probability": 0.517,
-     "Edge": 0.021,
+     "Edge": 0.019,
      "Tier": "PASS"
     },
     "Moneyline": {
      "Side": "Mississippi Valley St.",
-     "Odds": 3500,
-     "Probability": 0.034,
-     "Edge": 0.007,
+     "Odds": 2200,
+     "Probability": 0.045,
+     "Edge": 0.003,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 142.5,
-     "Lean": 4.34,
-     "Probability": 0.508,
-     "Edge": 0.016,
+     "Line": 141.5,
+     "Lean": 3.34,
+     "Probability": 0.506,
+     "Edge": 0.012,
      "Tier": "BET"
     }
    }
@@ -13686,36 +13670,37 @@
    "Spread": "-18.4 North Texas"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.973,
-   "AwayTeamWinProbability": 0.027,
-   "MoneylineHome": -20000,
-   "MoneylineAway": 3500,
-   "Spread": "-25.5 North Texas",
-   "SpreadValue": 25.5,
-   "HomeTeamScore": 84.0,
-   "AwayTeamScore": 58.5,
-   "Total": 142.5
+   "HomeTeamWinProbability": 0.958,
+   "AwayTeamWinProbability": 0.042,
+   "MoneylineHome": -8000,
+   "MoneylineAway": 2200,
+   "Spread": "-22.5 North Texas",
+   "SpreadValue": 22.5,
+   "HomeTeamScore": 82.0,
+   "AwayTeamScore": 59.5,
+   "Total": 141.5
   },
   "ModelKP": {
    "HomeTeamScore": 80,
    "AwayTeamScore": 60,
    "Spread": "-20.5 North Texas",
    "SpreadValue": 20.5,
-   "Total": 139.6,
+   "Total": 139.5,
    "GapMargin": 1.72,
-   "GapTotal": 1.4,
+   "GapTotal": 1.3,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.968,
-   "AwayTeamWinProbability": 0.032
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.967,
+   "AwayTeamWinProbability": 0.033
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "North Texas -25.5",
-    "odds": -112,
+    "bet": "North Texas -22.5",
+    "odds": -111,
     "model": 0.483,
-    "breakeven": 0.528,
-    "edge": -0.045,
+    "breakeven": 0.526,
+    "edge": -0.043,
     "rec": "PASS",
     "selected": false,
     "open_line": -24.5,
@@ -13725,28 +13710,28 @@
    },
    {
     "market": "Spread",
-    "bet": "Mississippi Valley St. +25.5",
-    "odds": -108,
+    "bet": "Mississippi Valley St. +22.5",
+    "odds": -109,
     "model": 0.517,
-    "breakeven": 0.519,
-    "edge": -0.002,
+    "breakeven": 0.522,
+    "edge": -0.005,
     "rec": "PASS",
     "selected": false,
     "open_line": 24.5,
     "open_odds": -116,
     "open": "+24.5 (-116)",
     "confidence": 0,
-    "books": 0.0,
-    "warn": true,
-    "line_move": -1.0
+    "books": -0.25,
+    "warn": false,
+    "line_move": 2.0
    },
    {
     "market": "Moneyline",
     "bet": "North Texas ML",
-    "odds": -20000,
-    "model": 0.966,
-    "breakeven": 0.995,
-    "edge": -0.029,
+    "odds": -8000,
+    "model": 0.955,
+    "breakeven": 0.988,
+    "edge": -0.033,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -13757,10 +13742,10 @@
    {
     "market": "Moneyline",
     "bet": "Mississippi Valley St. ML",
-    "odds": 3500,
-    "model": 0.034,
-    "breakeven": 0.028,
-    "edge": 0.006,
+    "odds": 2200,
+    "model": 0.045,
+    "breakeven": 0.043,
+    "edge": 0.002,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -13770,34 +13755,33 @@
    },
    {
     "market": "Total",
-    "bet": "Over 142.5",
-    "odds": -114,
-    "model": 0.492,
-    "breakeven": 0.533,
-    "edge": -0.041,
+    "bet": "Over 141.5",
+    "odds": -113,
+    "model": 0.494,
+    "breakeven": 0.531,
+    "edge": -0.037,
     "rec": "PASS",
     "selected": false,
     "open_line": 143.5,
     "open_odds": -105,
     "open": "143.5 (-105)",
     "confidence": null,
-    "books": 0.0
+    "books": 0.25
    },
    {
     "market": "Total",
-    "bet": "Under 142.5",
-    "odds": -106,
-    "model": 0.508,
-    "breakeven": 0.515,
-    "edge": -0.007,
+    "bet": "Under 141.5",
+    "odds": -107,
+    "model": 0.506,
+    "breakeven": 0.517,
+    "edge": -0.011,
     "rec": "BET",
     "selected": false,
-    "track": "BART 5+ from the line",
     "open_line": 143.5,
     "open_odds": -116,
     "open": "143.5 (-116)",
     "confidence": 0,
-    "books": 0.0
+    "books": -0.25
    }
   ],
   "Histogram": {
@@ -14236,24 +14220,24 @@
    ],
    "Bet": {
     "Side": "Tulsa",
-    "Lean": 1.68,
+    "Lean": 2.68,
     "CoverProbability": 0.517,
     "Tier": "LEAN"
    },
    "Signals": {
     "Spread": {
      "Side": "Tulsa",
-     "Line": -11.5,
-     "Lean": 1.68,
+     "Line": -10.5,
+     "Lean": 2.68,
      "Probability": 0.517,
-     "Edge": 0.03,
+     "Edge": 0.004,
      "Tier": "LEAN"
     },
     "Moneyline": {
      "Side": "Tulsa",
-     "Odds": -625,
-     "Probability": 0.86,
-     "Edge": 0.033,
+     "Odds": -650,
+     "Probability": 0.863,
+     "Edge": 0.031,
      "Tier": "PASS"
     },
     "Total": {
@@ -14261,7 +14245,7 @@
      "Line": 141.5,
      "Lean": 2.01,
      "Probability": 0.504,
-     "Edge": 0.006,
+     "Edge": 0.008,
      "Tier": "PASS"
     }
    }
@@ -14285,36 +14269,37 @@
    "Spread": "-10.9 Tulsa"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.173,
-   "AwayTeamWinProbability": 0.827,
-   "MoneylineHome": 455,
-   "MoneylineAway": -625,
-   "Spread": "-11.5 Tulsa",
-   "SpreadValue": -11.5,
-   "HomeTeamScore": 65.0,
-   "AwayTeamScore": 76.5,
+   "HomeTeamWinProbability": 0.168,
+   "AwayTeamWinProbability": 0.832,
+   "MoneylineHome": 470,
+   "MoneylineAway": -650,
+   "Spread": "-10.5 Tulsa",
+   "SpreadValue": -10.5,
+   "HomeTeamScore": 65.5,
+   "AwayTeamScore": 76.0,
    "Total": 141.5
   },
   "ModelKP": {
    "HomeTeamScore": 66,
-   "AwayTeamScore": 79,
+   "AwayTeamScore": 78,
    "Spread": "-12.7 Tulsa",
    "SpreadValue": -12.7,
-   "Total": 144.4,
+   "Total": 144.0,
    "GapMargin": 0.49,
-   "GapTotal": 0.9,
+   "GapTotal": 0.5,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.103,
-   "AwayTeamWinProbability": 0.897
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.102,
+   "AwayTeamWinProbability": 0.898
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Missouri St. +11.5",
-    "odds": -116,
+    "bet": "Missouri St. +10.5",
+    "odds": -104,
     "model": 0.483,
-    "breakeven": 0.537,
-    "edge": -0.054,
+    "breakeven": 0.51,
+    "edge": -0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": 10.5,
@@ -14324,28 +14309,28 @@
    },
    {
     "market": "Spread",
-    "bet": "Tulsa -11.5",
-    "odds": -104,
+    "bet": "Tulsa -10.5",
+    "odds": -116,
     "model": 0.517,
-    "breakeven": 0.51,
-    "edge": 0.007,
+    "breakeven": 0.537,
+    "edge": -0.02,
     "rec": "LEAN",
     "selected": false,
     "open_line": -10.5,
     "open_odds": -118,
     "open": "-10.5 (-118)",
     "confidence": 0,
-    "books": 0.0,
+    "books": 0.25,
     "warn": false,
-    "line_move": 1.0
+    "line_move": 0.0
    },
    {
     "market": "Moneyline",
     "bet": "Missouri St. ML",
-    "odds": 455,
-    "model": 0.14,
-    "breakeven": 0.18,
-    "edge": -0.04,
+    "odds": 470,
+    "model": 0.137,
+    "breakeven": 0.175,
+    "edge": -0.038,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -14356,10 +14341,10 @@
    {
     "market": "Moneyline",
     "bet": "Tulsa ML",
-    "odds": -625,
-    "model": 0.86,
-    "breakeven": 0.862,
-    "edge": -0.002,
+    "odds": -650,
+    "model": 0.863,
+    "breakeven": 0.867,
+    "edge": -0.004,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -14370,32 +14355,32 @@
    {
     "market": "Total",
     "bet": "Over 141.5",
-    "odds": -109,
+    "odds": -108,
     "model": 0.504,
-    "breakeven": 0.522,
-    "edge": -0.018,
+    "breakeven": 0.519,
+    "edge": -0.015,
     "rec": "PASS",
     "selected": false,
     "open_line": 141.5,
     "open_odds": -114,
     "open": "141.5 (-114)",
     "confidence": 0,
-    "books": -0.5
+    "books": 0.0
    },
    {
     "market": "Total",
     "bet": "Under 141.5",
-    "odds": -111,
+    "odds": -112,
     "model": 0.496,
-    "breakeven": 0.526,
-    "edge": -0.03,
+    "breakeven": 0.528,
+    "edge": -0.032,
     "rec": "PASS",
     "selected": false,
     "open_line": 141.5,
     "open_odds": -106,
     "open": "141.5 (-106)",
     "confidence": null,
-    "books": 0.5
+    "books": 0.0
    }
   ],
   "Histogram": {
@@ -14824,32 +14809,32 @@
    ],
    "Bet": {
     "Side": "N.C. State",
-    "Lean": 3.03,
-    "CoverProbability": 0.515,
-    "Tier": "BET"
+    "Lean": 2.03,
+    "CoverProbability": 0.517,
+    "Tier": "LEAN"
    },
    "Signals": {
     "Spread": {
      "Side": "N.C. State",
-     "Line": 5.5,
-     "Lean": 3.03,
-     "Probability": 0.515,
-     "Edge": 0.013,
-     "Tier": "BET"
+     "Line": 4.5,
+     "Lean": 2.03,
+     "Probability": 0.517,
+     "Edge": 0.027,
+     "Tier": "LEAN"
     },
     "Moneyline": {
      "Side": "N.C. State",
-     "Odds": 190,
-     "Probability": 0.363,
-     "Edge": 0.032,
+     "Odds": 180,
+     "Probability": 0.371,
+     "Edge": 0.028,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 145.5,
-     "Lean": 0.9,
-     "Probability": 0.502,
-     "Edge": 0.014,
+     "Line": 146.5,
+     "Lean": 1.9,
+     "Probability": 0.503,
+     "Edge": 0.003,
      "Tier": "PASS"
     }
    }
@@ -14873,36 +14858,37 @@
    "Spread": "-4.1 Tennessee"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.669,
-   "AwayTeamWinProbability": 0.331,
-   "MoneylineHome": -230,
-   "MoneylineAway": 190,
-   "Spread": "-5.5 Tennessee",
-   "SpreadValue": 5.5,
+   "HomeTeamWinProbability": 0.657,
+   "AwayTeamWinProbability": 0.343,
+   "MoneylineHome": -218,
+   "MoneylineAway": 180,
+   "Spread": "-4.5 Tennessee",
+   "SpreadValue": 4.5,
    "HomeTeamScore": 75.5,
-   "AwayTeamScore": 70.0,
-   "Total": 145.5
+   "AwayTeamScore": 71.0,
+   "Total": 146.5
   },
   "ModelKP": {
    "HomeTeamScore": 74,
    "AwayTeamScore": 70,
    "Spread": "-3.6 Tennessee",
    "SpreadValue": 3.6,
-   "Total": 144.6,
-   "GapMargin": 1.13,
-   "GapTotal": 0.0,
+   "Total": 144.4,
+   "GapMargin": 1.14,
+   "GapTotal": -0.2,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.622,
-   "AwayTeamWinProbability": 0.378
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.623,
+   "AwayTeamWinProbability": 0.377
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Tennessee -5.5",
-    "odds": -109,
-    "model": 0.485,
-    "breakeven": 0.522,
-    "edge": -0.037,
+    "bet": "Tennessee -4.5",
+    "odds": -115,
+    "model": 0.483,
+    "breakeven": 0.535,
+    "edge": -0.052,
     "rec": "PASS",
     "selected": false,
     "open_line": -4.5,
@@ -14912,28 +14898,28 @@
    },
    {
     "market": "Spread",
-    "bet": "N.C. State +5.5",
-    "odds": -111,
-    "model": 0.515,
-    "breakeven": 0.526,
-    "edge": -0.011,
-    "rec": "BET",
+    "bet": "N.C. State +4.5",
+    "odds": -105,
+    "model": 0.517,
+    "breakeven": 0.512,
+    "edge": 0.005,
+    "rec": "LEAN",
     "selected": false,
     "open_line": 4.5,
     "open_odds": -106,
     "open": "+4.5 (-106)",
     "confidence": 0,
-    "books": 0.0,
+    "books": -0.5,
     "warn": false,
-    "line_move": -1.0
+    "line_move": 0.0
    },
    {
     "market": "Moneyline",
     "bet": "Tennessee ML",
-    "odds": -230,
-    "model": 0.637,
-    "breakeven": 0.697,
-    "edge": -0.06,
+    "odds": -218,
+    "model": 0.629,
+    "breakeven": 0.686,
+    "edge": -0.057,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -14944,10 +14930,10 @@
    {
     "market": "Moneyline",
     "bet": "N.C. State ML",
-    "odds": 190,
-    "model": 0.363,
-    "breakeven": 0.345,
-    "edge": 0.018,
+    "odds": 180,
+    "model": 0.371,
+    "breakeven": 0.357,
+    "edge": 0.014,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -14957,11 +14943,11 @@
    },
    {
     "market": "Total",
-    "bet": "Over 145.5",
-    "odds": -116,
-    "model": 0.498,
-    "breakeven": 0.537,
-    "edge": -0.039,
+    "bet": "Over 146.5",
+    "odds": -110,
+    "model": 0.497,
+    "breakeven": 0.524,
+    "edge": -0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": 146.5,
@@ -14972,11 +14958,11 @@
    },
    {
     "market": "Total",
-    "bet": "Under 145.5",
-    "odds": -105,
-    "model": 0.502,
-    "breakeven": 0.512,
-    "edge": -0.01,
+    "bet": "Under 146.5",
+    "odds": -110,
+    "model": 0.503,
+    "breakeven": 0.524,
+    "edge": -0.021,
     "rec": "PASS",
     "selected": false,
     "open_line": 146.5,
@@ -15449,10 +15435,11 @@
    "AwayTeamScore": 66,
    "Spread": "-6.0 Niagara",
    "SpreadValue": 6.0,
-   "Total": 138.9,
-   "GapMargin": -1.34,
-   "GapTotal": -0.8,
+   "Total": 138.7,
+   "GapMargin": -1.36,
+   "GapTotal": -1.0,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.679,
    "AwayTeamWinProbability": 0.321
   },
@@ -15973,7 +15960,7 @@
      "Line": 10.5,
      "Lean": 1.38,
      "Probability": 0.517,
-     "Edge": 0.001,
+     "Edge": 0.021,
      "Tier": "PASS"
     },
     "Moneyline": {
@@ -16027,10 +16014,11 @@
    "AwayTeamScore": 68,
    "Spread": "-10.4 Washington St.",
    "SpreadValue": 10.4,
-   "Total": 146.6,
-   "GapMargin": 1.28,
-   "GapTotal": 1.1,
+   "Total": 146.5,
+   "GapMargin": 1.29,
+   "GapTotal": 1.0,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.829,
    "AwayTeamWinProbability": 0.171
   },
@@ -16038,10 +16026,10 @@
    {
     "market": "Spread",
     "bet": "Washington St. -10.5",
-    "odds": -103,
+    "odds": -112,
     "model": 0.483,
-    "breakeven": 0.507,
-    "edge": -0.024,
+    "breakeven": 0.528,
+    "edge": -0.045,
     "rec": "PASS",
     "selected": false,
     "open_line": -11.5,
@@ -16052,17 +16040,17 @@
    {
     "market": "Spread",
     "bet": "North Dakota St. +10.5",
-    "odds": -117,
+    "odds": -108,
     "model": 0.517,
-    "breakeven": 0.539,
-    "edge": -0.022,
+    "breakeven": 0.519,
+    "edge": -0.002,
     "rec": "PASS",
     "selected": false,
     "open_line": 11.5,
     "open_odds": -118,
     "open": "+11.5 (-118)",
     "confidence": 0,
-    "books": 0.5,
+    "books": 0.0,
     "warn": false,
     "line_move": 1.0
    },
@@ -16564,7 +16552,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T18:00:00Z",
+  "Tip": "2026-12-06T18:05:00Z",
   "Open": {
    "Spread": "-1.5 Princeton",
    "Total": 145.5
@@ -16598,12 +16586,13 @@
    "AwayTeamScore": 75,
    "Spread": "-2.8 Princeton",
    "SpreadValue": -2.8,
-   "Total": 147.0,
-   "GapMargin": -2.51,
-   "GapTotal": 0.5,
+   "Total": 146.9,
+   "GapMargin": -2.48,
+   "GapTotal": 0.4,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.378,
-   "AwayTeamWinProbability": 0.622
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.383,
+   "AwayTeamWinProbability": 0.617
   },
   "Markets": [
    {
@@ -16619,7 +16608,7 @@
     "open_odds": -120,
     "open": "+1.5 (-120)",
     "confidence": 0,
-    "books": 0.5,
+    "books": null,
     "warn": false,
     "line_move": 0.0
    },
@@ -16677,8 +16666,7 @@
     "open_line": 145.5,
     "open_odds": -115,
     "open": "145.5 (-115)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    },
    {
     "market": "Total",
@@ -16692,8 +16680,7 @@
     "open_line": 145.5,
     "open_odds": -105,
     "open": "145.5 (-105)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    }
   ],
   "Histogram": {
@@ -17110,23 +17097,23 @@
      "Line": 11.5,
      "Lean": 0.58,
      "Probability": 0.517,
-     "Edge": 0.008,
+     "Edge": 0.004,
      "Tier": "PASS"
     },
     "Moneyline": {
      "Side": "Pacific",
-     "Odds": 500,
-     "Probability": 0.166,
-     "Edge": 0.006,
+     "Odds": 470,
+     "Probability": 0.171,
+     "Edge": 0.003,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 133.5,
-     "Lean": 2.02,
-     "Probability": 0.504,
-     "Edge": 0.002,
-     "Tier": "PASS"
+     "Line": 134.5,
+     "Lean": 3.02,
+     "Probability": 0.505,
+     "Edge": 0.005,
+     "Tier": "BET"
     }
    }
   },
@@ -17149,25 +17136,26 @@
    "Spread": "-7.6 Stanford"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.84,
-   "AwayTeamWinProbability": 0.16,
-   "MoneylineHome": -700,
-   "MoneylineAway": 500,
+   "HomeTeamWinProbability": 0.832,
+   "AwayTeamWinProbability": 0.168,
+   "MoneylineHome": -650,
+   "MoneylineAway": 470,
    "Spread": "-11.5 Stanford",
    "SpreadValue": 11.5,
-   "HomeTeamScore": 72.5,
-   "AwayTeamScore": 61.0,
-   "Total": 133.5
+   "HomeTeamScore": 73.0,
+   "AwayTeamScore": 61.5,
+   "Total": 134.5
   },
   "ModelKP": {
    "HomeTeamScore": 72,
    "AwayTeamScore": 60,
    "Spread": "-11.9 Stanford",
    "SpreadValue": 11.9,
-   "Total": 132.8,
-   "GapMargin": 1.01,
-   "GapTotal": 1.3,
+   "Total": 132.7,
+   "GapMargin": 0.99,
+   "GapTotal": 1.2,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.853,
    "AwayTeamWinProbability": 0.147
   },
@@ -17175,10 +17163,10 @@
    {
     "market": "Spread",
     "bet": "Stanford -11.5",
-    "odds": -106,
+    "odds": -104,
     "model": 0.483,
-    "breakeven": 0.515,
-    "edge": -0.032,
+    "breakeven": 0.51,
+    "edge": -0.027,
     "rec": "PASS",
     "selected": false,
     "open_line": -12.5,
@@ -17189,10 +17177,10 @@
    {
     "market": "Spread",
     "bet": "Pacific +11.5",
-    "odds": -114,
+    "odds": -116,
     "model": 0.517,
-    "breakeven": 0.533,
-    "edge": -0.016,
+    "breakeven": 0.537,
+    "edge": -0.02,
     "rec": "PASS",
     "selected": false,
     "open_line": 12.5,
@@ -17206,10 +17194,10 @@
    {
     "market": "Moneyline",
     "bet": "Stanford ML",
-    "odds": -700,
-    "model": 0.834,
-    "breakeven": 0.875,
-    "edge": -0.041,
+    "odds": -650,
+    "model": 0.829,
+    "breakeven": 0.867,
+    "edge": -0.038,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -17220,10 +17208,10 @@
    {
     "market": "Moneyline",
     "bet": "Pacific ML",
-    "odds": 500,
-    "model": 0.166,
-    "breakeven": 0.167,
-    "edge": -0.001,
+    "odds": 470,
+    "model": 0.171,
+    "breakeven": 0.175,
+    "edge": -0.004,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -17233,11 +17221,11 @@
    },
    {
     "market": "Total",
-    "bet": "Over 133.5",
-    "odds": -109,
-    "model": 0.496,
-    "breakeven": 0.522,
-    "edge": -0.026,
+    "bet": "Over 134.5",
+    "odds": -110,
+    "model": 0.495,
+    "breakeven": 0.524,
+    "edge": -0.029,
     "rec": "PASS",
     "selected": false,
     "open_line": 133.5,
@@ -17248,13 +17236,14 @@
    },
    {
     "market": "Total",
-    "bet": "Under 133.5",
-    "odds": -111,
-    "model": 0.504,
-    "breakeven": 0.526,
-    "edge": -0.022,
-    "rec": "PASS",
+    "bet": "Under 134.5",
+    "odds": -110,
+    "model": 0.505,
+    "breakeven": 0.524,
+    "edge": -0.019,
+    "rec": "BET",
     "selected": false,
+    "track": "BART 5+ from the line",
     "open_line": 133.5,
     "open_odds": -111,
     "open": "133.5 (-111)",
@@ -17692,7 +17681,7 @@
      "Line": 4.5,
      "Lean": 0.17,
      "Probability": 0.517,
-     "Edge": 0.014,
+     "Edge": 0.017,
      "Tier": "PASS"
     },
     "Moneyline": {
@@ -17703,11 +17692,11 @@
      "Tier": "PASS"
     },
     "Total": {
-     "Side": "Over",
-     "Line": 163.5,
-     "Lean": 1.26,
-     "Probability": 0.502,
-     "Edge": -0.006,
+     "Side": "Under",
+     "Line": 165.5,
+     "Lean": 0.74,
+     "Probability": 0.501,
+     "Edge": 0.001,
      "Tier": "PASS"
     }
    }
@@ -17737,19 +17726,20 @@
    "MoneylineAway": -205,
    "Spread": "-4.5 Siena",
    "SpreadValue": -4.5,
-   "HomeTeamScore": 79.5,
-   "AwayTeamScore": 84.0,
-   "Total": 163.5
+   "HomeTeamScore": 80.5,
+   "AwayTeamScore": 85.0,
+   "Total": 165.5
   },
   "ModelKP": {
    "HomeTeamScore": 80,
    "AwayTeamScore": 85,
    "Spread": "-4.5 Siena",
    "SpreadValue": -4.5,
-   "Total": 165.2,
-   "GapMargin": -0.15,
-   "GapTotal": 0.4,
+   "Total": 164.9,
+   "GapMargin": -0.13,
+   "GapTotal": 0.1,
    "Agreement": null,
+   "Source": "second_run",
    "HomeTeamWinProbability": 0.316,
    "AwayTeamWinProbability": 0.684
   },
@@ -17757,10 +17747,10 @@
    {
     "market": "Spread",
     "bet": "Quinnipiac +4.5",
-    "odds": -111,
+    "odds": -110,
     "model": 0.517,
-    "breakeven": 0.526,
-    "edge": -0.009,
+    "breakeven": 0.524,
+    "edge": -0.007,
     "rec": "PASS",
     "selected": false,
     "open_line": 2.5,
@@ -17774,10 +17764,10 @@
    {
     "market": "Spread",
     "bet": "Siena -4.5",
-    "odds": -109,
+    "odds": -110,
     "model": 0.483,
-    "breakeven": 0.522,
-    "edge": -0.039,
+    "breakeven": 0.524,
+    "edge": -0.041,
     "rec": "PASS",
     "selected": false,
     "open_line": -2.5,
@@ -17815,33 +17805,32 @@
    },
    {
     "market": "Total",
-    "bet": "Over 163.5",
-    "odds": -114,
-    "model": 0.502,
-    "breakeven": 0.533,
-    "edge": -0.031,
-    "rec": "PASS",
-    "selected": false,
-    "track": "BART 5+ from the line",
-    "open_line": 161.5,
-    "open_odds": -110,
-    "open": "161.5 (-110)",
-    "confidence": 0,
-    "books": 0.0
-   },
-   {
-    "market": "Total",
-    "bet": "Under 163.5",
-    "odds": -106,
-    "model": 0.498,
-    "breakeven": 0.515,
-    "edge": -0.017,
+    "bet": "Over 165.5",
+    "odds": -110,
+    "model": 0.499,
+    "breakeven": 0.524,
+    "edge": -0.025,
     "rec": "PASS",
     "selected": false,
     "open_line": 161.5,
     "open_odds": -110,
     "open": "161.5 (-110)",
     "confidence": null,
+    "books": 0.0
+   },
+   {
+    "market": "Total",
+    "bet": "Under 165.5",
+    "odds": -110,
+    "model": 0.501,
+    "breakeven": 0.524,
+    "edge": -0.023,
+    "rec": "PASS",
+    "selected": false,
+    "open_line": 161.5,
+    "open_odds": -110,
+    "open": "161.5 (-110)",
+    "confidence": 0,
     "books": 0.0
    }
   ],
@@ -18252,32 +18241,32 @@
    ],
    "Bet": {
     "Side": "Sacred Heart",
-    "Lean": 5.13,
-    "CoverProbability": 0.515,
-    "Tier": "BET"
+    "Lean": 2.13,
+    "CoverProbability": 0.517,
+    "Tier": "LEAN"
    },
    "Signals": {
     "Spread": {
      "Side": "Sacred Heart",
-     "Line": 1.5,
-     "Lean": 5.13,
-     "Probability": 0.515,
-     "Edge": -0.024,
-     "Tier": "BET"
+     "Line": -1.5,
+     "Lean": 2.13,
+     "Probability": 0.517,
+     "Edge": 0.049,
+     "Tier": "LEAN"
     },
     "Moneyline": {
      "Side": "Sacred Heart",
-     "Odds": -108,
-     "Probability": 0.55,
-     "Edge": 0.055,
+     "Odds": -112,
+     "Probability": 0.556,
+     "Edge": 0.052,
      "Tier": "PASS"
     },
     "Total": {
      "Side": "Under",
-     "Line": 134.5,
-     "Lean": 0.86,
-     "Probability": 0.502,
-     "Edge": 0.014,
+     "Line": 135.5,
+     "Lean": 1.86,
+     "Probability": 0.503,
+     "Edge": 0.001,
      "Tier": "PASS"
     }
    }
@@ -18301,36 +18290,37 @@
    "Spread": "-1.5 Sacred Heart"
   },
   "Vegas": {
-   "HomeTeamWinProbability": 0.504,
-   "AwayTeamWinProbability": 0.496,
-   "MoneylineHome": -112,
-   "MoneylineAway": -108,
-   "Spread": "-1.5 Saint Peter's",
-   "SpreadValue": 1.5,
-   "HomeTeamScore": 68.0,
-   "AwayTeamScore": 66.5,
-   "Total": 134.5
+   "HomeTeamWinProbability": 0.496,
+   "AwayTeamWinProbability": 0.504,
+   "MoneylineHome": -108,
+   "MoneylineAway": -112,
+   "Spread": "-1.5 Sacred Heart",
+   "SpreadValue": -1.5,
+   "HomeTeamScore": 67.0,
+   "AwayTeamScore": 68.5,
+   "Total": 135.5
   },
   "ModelKP": {
    "HomeTeamScore": 65,
    "AwayTeamScore": 69,
    "Spread": "-3.8 Sacred Heart",
    "SpreadValue": -3.8,
-   "Total": 134.4,
-   "GapMargin": -0.21,
-   "GapTotal": 0.8,
-   "Agreement": "agree",
-   "HomeTeamWinProbability": 0.348,
-   "AwayTeamWinProbability": 0.652
+   "Total": 133.9,
+   "GapMargin": -0.2,
+   "GapTotal": 0.3,
+   "Agreement": null,
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.345,
+   "AwayTeamWinProbability": 0.655
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Saint Peter's -1.5",
-    "odds": 107,
-    "model": 0.485,
-    "breakeven": 0.483,
-    "edge": 0.002,
+    "bet": "Saint Peter's +1.5",
+    "odds": -126,
+    "model": 0.483,
+    "breakeven": 0.558,
+    "edge": -0.075,
     "rec": "PASS",
     "selected": false,
     "open_line": 1.5,
@@ -18340,29 +18330,28 @@
    },
    {
     "market": "Spread",
-    "bet": "Sacred Heart +1.5",
-    "odds": -130,
-    "model": 0.515,
-    "breakeven": 0.565,
-    "edge": -0.05,
-    "rec": "BET",
+    "bet": "Sacred Heart -1.5",
+    "odds": 104,
+    "model": 0.517,
+    "breakeven": 0.49,
+    "edge": 0.027,
+    "rec": "LEAN",
     "selected": false,
-    "track": "ratings agree",
     "open_line": -1.5,
     "open_odds": -105,
     "open": "-1.5 (-105)",
     "confidence": 0,
-    "books": 2.0,
+    "books": -0.5,
     "warn": false,
-    "line_move": -3.0
+    "line_move": 0.0
    },
    {
     "market": "Moneyline",
     "bet": "Saint Peter's ML",
-    "odds": -112,
-    "model": 0.45,
-    "breakeven": 0.528,
-    "edge": -0.078,
+    "odds": -108,
+    "model": 0.444,
+    "breakeven": 0.519,
+    "edge": -0.075,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -18373,10 +18362,10 @@
    {
     "market": "Moneyline",
     "bet": "Sacred Heart ML",
-    "odds": -108,
-    "model": 0.55,
-    "breakeven": 0.519,
-    "edge": 0.031,
+    "odds": -112,
+    "model": 0.556,
+    "breakeven": 0.528,
+    "edge": 0.028,
     "rec": "PASS",
     "selected": false,
     "open_line": null,
@@ -18386,33 +18375,33 @@
    },
    {
     "market": "Total",
-    "bet": "Over 134.5",
-    "odds": -116,
-    "model": 0.498,
-    "breakeven": 0.537,
-    "edge": -0.039,
+    "bet": "Over 135.5",
+    "odds": -109,
+    "model": 0.497,
+    "breakeven": 0.522,
+    "edge": -0.025,
     "rec": "PASS",
     "selected": false,
     "open_line": 133.5,
     "open_odds": -110,
     "open": "133.5 (-110)",
     "confidence": null,
-    "books": 0.25
+    "books": -0.5
    },
    {
     "market": "Total",
-    "bet": "Under 134.5",
-    "odds": -105,
-    "model": 0.502,
-    "breakeven": 0.512,
-    "edge": -0.01,
+    "bet": "Under 135.5",
+    "odds": -111,
+    "model": 0.503,
+    "breakeven": 0.526,
+    "edge": -0.023,
     "rec": "PASS",
     "selected": false,
     "open_line": 133.5,
     "open_odds": -109,
     "open": "133.5 (-109)",
     "confidence": 0,
-    "books": -0.25
+    "books": 0.5
    }
   ],
   "Histogram": {
@@ -18821,17 +18810,17 @@
    ],
    "Bet": {
     "Side": "Southeast Missouri St.",
-    "Lean": 4.0,
+    "Lean": 3.0,
     "CoverProbability": 0.517,
     "Tier": "PASS"
    },
    "Signals": {
     "Spread": {
      "Side": "Southeast Missouri St.",
-     "Line": 23.5,
-     "Lean": 4.0,
+     "Line": 22.5,
+     "Lean": 3.0,
      "Probability": 0.517,
-     "Edge": 0.03,
+     "Edge": 0.02,
      "Tier": "PASS"
     },
     "Moneyline": {
@@ -18843,10 +18832,10 @@
     },
     "Total": {
      "Side": "Over",
-     "Line": 161.5,
-     "Lean": 0.65,
-     "Probability": 0.501,
-     "Edge": -0.01,
+     "Line": 160.5,
+     "Lean": 1.65,
+     "Probability": 0.503,
+     "Edge": 0.001,
      "Tier": "PASS"
     }
    }
@@ -18874,32 +18863,33 @@
    "AwayTeamWinProbability": 0.046,
    "MoneylineHome": -6500,
    "MoneylineAway": 2000,
-   "Spread": "-23.5 Saint Louis",
-   "SpreadValue": 23.5,
-   "HomeTeamScore": 92.5,
+   "Spread": "-22.5 Saint Louis",
+   "SpreadValue": 22.5,
+   "HomeTeamScore": 91.5,
    "AwayTeamScore": 69.0,
-   "Total": 161.5
+   "Total": 160.5
   },
   "ModelKP": {
    "HomeTeamScore": 92,
    "AwayTeamScore": 71,
    "Spread": "-20.9 Saint Louis",
    "SpreadValue": 20.9,
-   "Total": 163.9,
+   "Total": 163.8,
    "GapMargin": 1.44,
-   "GapTotal": 1.7,
+   "GapTotal": 1.6,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.966,
-   "AwayTeamWinProbability": 0.034
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.967,
+   "AwayTeamWinProbability": 0.033
   },
   "Markets": [
    {
     "market": "Spread",
-    "bet": "Saint Louis -23.5",
-    "odds": -116,
+    "bet": "Saint Louis -22.5",
+    "odds": -111,
     "model": 0.483,
-    "breakeven": 0.537,
-    "edge": -0.054,
+    "breakeven": 0.526,
+    "edge": -0.043,
     "rec": "PASS",
     "selected": false,
     "open_line": -24.5,
@@ -18909,20 +18899,20 @@
    },
    {
     "market": "Spread",
-    "bet": "Southeast Missouri St. +23.5",
-    "odds": -104,
+    "bet": "Southeast Missouri St. +22.5",
+    "odds": -108,
     "model": 0.517,
-    "breakeven": 0.51,
-    "edge": 0.007,
+    "breakeven": 0.519,
+    "edge": -0.002,
     "rec": "PASS",
     "selected": false,
     "open_line": 24.5,
     "open_odds": -109,
     "open": "+24.5 (-109)",
     "confidence": 0,
-    "books": -0.5,
+    "books": 0.0,
     "warn": false,
-    "line_move": 1.0
+    "line_move": 2.0
    },
    {
     "market": "Moneyline",
@@ -18954,11 +18944,11 @@
    },
    {
     "market": "Total",
-    "bet": "Over 161.5",
-    "odds": -115,
-    "model": 0.501,
-    "breakeven": 0.535,
-    "edge": -0.034,
+    "bet": "Over 160.5",
+    "odds": -111,
+    "model": 0.503,
+    "breakeven": 0.526,
+    "edge": -0.023,
     "rec": "PASS",
     "selected": false,
     "track": "totals model 56%",
@@ -18970,11 +18960,11 @@
    },
    {
     "market": "Total",
-    "bet": "Under 161.5",
-    "odds": -105,
-    "model": 0.499,
-    "breakeven": 0.512,
-    "edge": -0.013,
+    "bet": "Under 160.5",
+    "odds": -109,
+    "model": 0.497,
+    "breakeven": 0.522,
+    "edge": -0.025,
     "rec": "PASS",
     "selected": false,
     "open_line": 162.5,
@@ -19453,7 +19443,7 @@
     }
    }
   },
-  "Tip": "2026-12-06T17:00:00Z",
+  "Tip": "2026-12-06T17:01:19Z",
   "Open": {
    "Spread": "-14.5 South Carolina",
    "Total": 138.5
@@ -19483,16 +19473,17 @@
    "Total": 138.5
   },
   "ModelKP": {
-   "HomeTeamScore": 73,
+   "HomeTeamScore": 72,
    "AwayTeamScore": 61,
-   "Spread": "-11.7 South Carolina",
-   "SpreadValue": 11.7,
-   "Total": 134.1,
-   "GapMargin": -0.35,
-   "GapTotal": 0.8,
+   "Spread": "-11.2 South Carolina",
+   "SpreadValue": 11.2,
+   "Total": 133.4,
+   "GapMargin": -0.91,
+   "GapTotal": 0.1,
    "Agreement": null,
-   "HomeTeamWinProbability": 0.865,
-   "AwayTeamWinProbability": 0.135
+   "Source": "second_run",
+   "HomeTeamWinProbability": 0.847,
+   "AwayTeamWinProbability": 0.153
   },
   "Markets": [
    {
@@ -19522,7 +19513,7 @@
     "open_odds": -117,
     "open": "+14.5 (-117)",
     "confidence": 0,
-    "books": 0.5,
+    "books": null,
     "warn": false,
     "line_move": 0.0
    },
@@ -19566,8 +19557,7 @@
     "open_line": 138.5,
     "open_odds": -110,
     "open": "138.5 (-110)",
-    "confidence": null,
-    "books": 0.0
+    "confidence": null
    },
    {
     "market": "Total",
@@ -19581,8 +19571,7 @@
     "open_line": 138.5,
     "open_odds": -110,
     "open": "138.5 (-110)",
-    "confidence": 0,
-    "books": 0.0
+    "confidence": 0
    }
   ],
   "Histogram": {
