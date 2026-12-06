@@ -1161,20 +1161,32 @@
       };
       const am = g => g.home_final - g.away_final, at = g => g.home_final + g.away_final;
       const fmt = (v, signed) => (v === null || v === undefined) ? '\u2014' : ((signed && v > 0 ? '+' : '') + v.toFixed(2)).replace('-', '\u2212');
-      const t = document.createElement('table');
-      t.innerHTML = '<thead><tr><th>Forecast</th><th class="num">Margin RMSE</th><th class="num">Margin bias</th><th class="num">Total RMSE</th><th class="num">Total bias</th></tr></thead>';
-      const tb = document.createElement('tbody');
-      [['Vegas', g => -g.vegas_spread_home, g => g.vegas_total], ['BART', g => g.bart_margin, g => g.bart_total], ['Model', g => g.model_margin, g => g.model_total]].forEach(([name, pm, pt]) => {
-        const m = stat(mg, pm, am), x = stat(tg, pt, at); const tr = document.createElement('tr');
-        [[name, false], [fmt(m && m.rmse), true], [fmt(m && m.bias, true), true], [fmt(x && x.rmse), true], [fmt(x && x.bias, true), true]].forEach(([txt, num]) => {
-          const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = txt; tr.appendChild(td);
+      const HEAD = '<thead><tr><th>Forecast</th><th class="num">Margin RMSE</th><th class="num">Margin bias</th><th class="num">Total RMSE</th><th class="num">Total bias</th></tr></thead>';
+      const VEGAS = ['Vegas', g => -g.vegas_spread_home, g => g.vegas_total], BARTROW = ['BART', g => g.bart_margin, g => g.bart_total];
+      const OURS = ['Our model \u00b7 BART inputs', g => g.model_margin, g => g.model_total], OURSKP = ['Our model \u00b7 KenPom inputs', g => g.kpf_margin, g => g.kpf_total];
+      const build = (rows, mgs, tgs) => {
+        const t = document.createElement('table'); t.innerHTML = HEAD; const tb = document.createElement('tbody');
+        rows.forEach(([name, pm, pt]) => {
+          const m = stat(mgs, pm, am), x = stat(tgs, pt, at); const tr = document.createElement('tr');
+          [[name, false], [fmt(m && m.rmse), true], [fmt(m && m.bias, true), true], [fmt(x && x.rmse), true], [fmt(x && x.bias, true), true]].forEach(([txt, num]) => {
+            const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = txt; tr.appendChild(td);
+          });
+          tb.appendChild(tr);
         });
-        tb.appendChild(tr);
-      });
-      t.appendChild(tb);
+        t.appendChild(tb); return t;
+      };
+      const t = build([VEGAS, BARTROW, OURS], mg, tg);
       const note = document.createElement('p'); note.className = 'sub';
       note.textContent = `Forecast error on the same finished games for all three (${mg.length} with a spread, ${tg.length} with a total). RMSE is the typical miss in points, lower is better. Bias is forecast minus result: for totals + means too high; for margins + means too many points for the home team. Vegas is the bet-of-record DraftKings line, BART is Torvik\u2019s own projection as shown that day.`;
-      return [wrap(t), note];
+      // Our second framework (6 Dec 2026): the same chain trained, fitted and run on KenPom's ratings.  It has forecasts only from the
+      // day it started, so the four are scored together on the games all four have -- a second, shorter table.
+      const kg = games.filter(g => [g.kpf_margin, g.model_margin, g.bart_margin, g.vegas_spread_home, g.home_final, g.away_final].every(isNum));
+      const kt = games.filter(g => [g.kpf_total, g.model_total, g.bart_total, g.vegas_total, g.home_final, g.away_final].every(isNum));
+      if (!kg.length && !kt.length) return [wrap(t), note];
+      const first = Math.min(...kg.concat(kt).map(g => g.date));
+      const note2 = document.createElement('p'); note2.className = 'sub';
+      note2.textContent = `The same finished games for all four since ${dateLabel(String(first))} (${kg.length} with a spread, ${kt.length} with a total), each at its 8 AM forecast. "Our model \u00b7 KenPom inputs" is the same chain trained, fitted and run on KenPom\u2019s team ratings: it is our forecast, not KenPom\u2019s prediction. A few days of games say little; read it once it has a few hundred.`;
+      return [wrap(t), note, sectionTitle('Both of our frameworks, on the same games'), wrap(build([VEGAS, BARTROW, OURS, OURSKP], kg, kt)), note2];
     }
     function renderResultsDays(season, body) {
       const scored = scoredGames(season);
