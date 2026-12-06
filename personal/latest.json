@@ -1,7 +1,7 @@
 {
  "_meta": {
   "date": 20261206,
-  "generated": "2026-12-06T19:25:02Z",
+  "generated": "2026-12-06T20:20:46Z",
   "sheet_generated": "2026-12-06T19:11:59Z",
   "model": "Beyond the Arc DL (ic_wide_matchup_context_v2_8_honest_ens5)",
   "members": 10000,
@@ -16,9 +16,9 @@
    "Sensitivity": "correlation of each perturbed input with the team's score across the members"
   },
   "kenpom_framework": {
-   "on": false,
-   "games": 0,
-   "sheet_generated": null
+   "on": true,
+   "games": 34,
+   "sheet_generated": "2026-12-06T20:19:50Z"
   },
   "sheet": [
    {
@@ -308,16 +308,56 @@
   },
   "ModelKP": {
    "HomeTeamScore": 79,
-   "AwayTeamScore": 69,
-   "Spread": "-9.5 Air Force",
-   "SpreadValue": 9.5,
-   "Total": 148.3,
-   "GapMargin": -0.13,
-   "GapTotal": -0.5,
+   "AwayTeamScore": 70,
+   "HomeTeamWinProbability": 0.751,
+   "AwayTeamWinProbability": 0.249,
+   "Spread": "-9.0 Air Force",
+   "SpreadValue": 9.0,
+   "Total": 148.5,
+   "MarginRange80": [
+    -6.0,
+    24.0
+   ],
+   "TotalRange80": [
+    128.0,
+    170.0
+   ],
+   "Bet": {
+    "Side": "Air Force",
+    "Lean": 0.48,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Air Force",
+     "Line": -8.5,
+     "Lean": 0.48,
+     "Probability": 0.511,
+     "Edge": 0.013,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Air Force",
+     "Odds": -355,
+     "Probability": 0.749,
+     "Edge": 0.001,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 151.5,
+     "Lean": 2.99,
+     "Probability": 0.501,
+     "Edge": -0.001,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.64,
+   "GapTotal": -0.3,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.77,
-   "AwayTeamWinProbability": 0.23
+   "Mix": null
   },
   "Markets": [
    {
@@ -889,17 +929,57 @@
    "Total": 151.5
   },
   "ModelKP": {
-   "HomeTeamScore": 84,
+   "HomeTeamScore": 83,
    "AwayTeamScore": 70,
-   "Spread": "-13.4 UCF",
-   "SpreadValue": 13.4,
-   "Total": 154.2,
-   "GapMargin": 0.8,
-   "GapTotal": -1.1,
+   "HomeTeamWinProbability": 0.873,
+   "AwayTeamWinProbability": 0.127,
+   "Spread": "-12.7 UCF",
+   "SpreadValue": 12.7,
+   "Total": 153.7,
+   "MarginRange80": [
+    -1.0,
+    28.0
+   ],
+   "TotalRange80": [
+    133.0,
+    175.0
+   ],
+   "Bet": {
+    "Side": "American",
+    "Lean": 1.79,
+    "CoverProbability": 0.511,
+    "Tier": "LEAN"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "American",
+     "Line": 14.5,
+     "Lean": 1.79,
+     "Probability": 0.511,
+     "Edge": 0.013,
+     "Tier": "LEAN"
+    },
+    "Moneyline": {
+     "Side": "American",
+     "Odds": 900,
+     "Probability": 0.106,
+     "Edge": 0.01,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 151.5,
+     "Lean": 2.23,
+     "Probability": 0.5,
+     "Edge": -0.011,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.14,
+   "GapTotal": -1.6,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.886,
-   "AwayTeamWinProbability": 0.114
+   "Mix": null
   },
   "Markets": [
    {
@@ -1462,17 +1542,50 @@
    "Total": 169.5
   },
   "ModelKP": {
-   "HomeTeamScore": 109,
-   "AwayTeamScore": 58,
-   "Spread": "-51.3 Texas A&M",
-   "SpreadValue": 51.3,
-   "Total": 166.6,
-   "GapMargin": -0.3,
-   "GapTotal": -3.3,
-   "Agreement": null,
-   "Source": "second_run",
+   "HomeTeamScore": 110,
+   "AwayTeamScore": 59,
    "HomeTeamWinProbability": 1.0,
-   "AwayTeamWinProbability": 0.0
+   "AwayTeamWinProbability": 0.0,
+   "Spread": "-50.7 Texas A&M",
+   "SpreadValue": 50.7,
+   "Total": 168.3,
+   "MarginRange80": [
+    34.0,
+    68.0
+   ],
+   "TotalRange80": [
+    148.0,
+    190.0
+   ],
+   "Bet": {
+    "Side": "Texas A&M",
+    "Lean": 1.22,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Texas A&M",
+     "Line": -49.5,
+     "Lean": 1.22,
+     "Probability": 0.511,
+     "Edge": 0.018,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 169.5,
+     "Lean": 1.21,
+     "Probability": 0.499,
+     "Edge": -0.007,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.92,
+   "GapTotal": -1.6,
+   "Agreement": null,
+   "Mix": null
   },
   "Markets": [
    {
@@ -2130,15 +2243,55 @@
   "ModelKP": {
    "HomeTeamScore": 90,
    "AwayTeamScore": 79,
-   "Spread": "-11.9 Arkansas St.",
-   "SpreadValue": 11.9,
-   "Total": 169.0,
-   "GapMargin": -0.45,
-   "GapTotal": 0.9,
+   "HomeTeamWinProbability": 0.826,
+   "AwayTeamWinProbability": 0.174,
+   "Spread": "-11.0 Arkansas St.",
+   "SpreadValue": 11.0,
+   "Total": 168.8,
+   "MarginRange80": [
+    -3.0,
+    27.0
+   ],
+   "TotalRange80": [
+    148.0,
+    190.0
+   ],
+   "Bet": {
+    "Side": "Arkansas St.",
+    "Lean": 0.53,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Arkansas St.",
+     "Line": -10.5,
+     "Lean": 0.53,
+     "Probability": 0.511,
+     "Edge": 0.011,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Little Rock",
+     "Odds": 455,
+     "Probability": 0.173,
+     "Edge": 0.0,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 169.5,
+     "Lean": 0.72,
+     "Probability": 0.498,
+     "Edge": -0.002,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -1.31,
+   "GapTotal": 0.7,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.844,
-   "AwayTeamWinProbability": 0.156
+   "Mix": null
   },
   "Markets": [
    {
@@ -2703,15 +2856,48 @@
   "ModelKP": {
    "HomeTeamScore": 91,
    "AwayTeamScore": 59,
-   "Spread": "-32.2 Auburn",
-   "SpreadValue": 32.2,
-   "Total": 149.9,
-   "GapMargin": 0.92,
-   "GapTotal": 0.6,
-   "Agreement": null,
-   "Source": "second_run",
    "HomeTeamWinProbability": 0.998,
-   "AwayTeamWinProbability": 0.002
+   "AwayTeamWinProbability": 0.002,
+   "Spread": "-31.8 Auburn",
+   "SpreadValue": 31.8,
+   "Total": 149.7,
+   "MarginRange80": [
+    17.0,
+    47.0
+   ],
+   "TotalRange80": [
+    129.0,
+    170.10000000000036
+   ],
+   "Bet": {
+    "Side": "Auburn",
+    "Lean": 0.25,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Auburn",
+     "Line": -31.5,
+     "Lean": 0.25,
+     "Probability": 0.511,
+     "Edge": 0.013,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 152.5,
+     "Lean": 2.77,
+     "Probability": 0.501,
+     "Edge": 0.001,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.51,
+   "GapTotal": 0.4,
+   "Agreement": null,
+   "Mix": null
   },
   "Markets": [
    {
@@ -3322,16 +3508,56 @@
   },
   "ModelKP": {
    "HomeTeamScore": 63,
-   "AwayTeamScore": 66,
-   "Spread": "-3.2 Brown",
-   "SpreadValue": -3.2,
-   "Total": 129.0,
-   "GapMargin": 0.63,
-   "GapTotal": 1.2,
+   "AwayTeamScore": 67,
+   "HomeTeamWinProbability": 0.37,
+   "AwayTeamWinProbability": 0.63,
+   "Spread": "-3.4 Brown",
+   "SpreadValue": -3.4,
+   "Total": 129.8,
+   "MarginRange80": [
+    -17.0,
+    10.0
+   ],
+   "TotalRange80": [
+    109.0,
+    151.0
+   ],
+   "Bet": {
+    "Side": "Central Connecticut",
+    "Lean": 1.15,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Central Connecticut",
+     "Line": 4.5,
+     "Lean": 1.15,
+     "Probability": 0.511,
+     "Edge": 0.007,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Central Connecticut",
+     "Odds": 164,
+     "Probability": 0.365,
+     "Edge": 0.002,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 130.5,
+     "Lean": 0.73,
+     "Probability": 0.498,
+     "Edge": 0.007,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.45,
+   "GapTotal": 2.0,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.367,
-   "AwayTeamWinProbability": 0.633
+   "Mix": null
   },
   "Markets": [
    {
@@ -3883,15 +4109,55 @@
   "ModelKP": {
    "HomeTeamScore": 81,
    "AwayTeamScore": 75,
-   "Spread": "-5.9 North Carolina",
-   "SpreadValue": 5.9,
-   "Total": 155.2,
-   "GapMargin": -0.05,
-   "GapTotal": 0.2,
+   "HomeTeamWinProbability": 0.674,
+   "AwayTeamWinProbability": 0.326,
+   "Spread": "-5.7 North Carolina",
+   "SpreadValue": 5.7,
+   "Total": 156.1,
+   "MarginRange80": [
+    -9.0,
+    21.0
+   ],
+   "TotalRange80": [
+    136.0,
+    177.0
+   ],
+   "Bet": {
+    "Side": "Butler",
+    "Lean": 0.83,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Butler",
+     "Line": 6.5,
+     "Lean": 0.83,
+     "Probability": 0.511,
+     "Edge": 0.019,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Butler",
+     "Odds": 230,
+     "Probability": 0.303,
+     "Edge": 0.012,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 156.5,
+     "Lean": 0.41,
+     "Probability": 0.498,
+     "Edge": -0.002,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.31,
+   "GapTotal": 1.1,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.68,
-   "AwayTeamWinProbability": 0.32
+   "Mix": null
   },
   "Markets": [
    {
@@ -4460,15 +4726,55 @@
   "ModelKP": {
    "HomeTeamScore": 69,
    "AwayTeamScore": 79,
-   "Spread": "-9.8 Vanderbilt",
-   "SpreadValue": -9.8,
-   "Total": 147.8,
-   "GapMargin": -1.01,
-   "GapTotal": -0.3,
+   "HomeTeamWinProbability": 0.193,
+   "AwayTeamWinProbability": 0.807,
+   "Spread": "-9.4 Vanderbilt",
+   "SpreadValue": -9.4,
+   "Total": 148.3,
+   "MarginRange80": [
+    -25.0,
+    6.0
+   ],
+   "TotalRange80": [
+    128.0,
+    169.0
+   ],
+   "Bet": {
+    "Side": "California",
+    "Lean": 0.07,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "California",
+     "Line": 9.5,
+     "Lean": 0.07,
+     "Probability": 0.511,
+     "Edge": 0.015,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Vanderbilt",
+     "Odds": -470,
+     "Probability": 0.797,
+     "Edge": 0.006,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 150.5,
+     "Lean": 2.21,
+     "Probability": 0.5,
+     "Edge": 0.013,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.6,
+   "GapTotal": 0.2,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.179,
-   "AwayTeamWinProbability": 0.821
+   "Mix": null
   },
   "Markets": [
    {
@@ -5045,15 +5351,55 @@
   "ModelKP": {
    "HomeTeamScore": 71,
    "AwayTeamScore": 71,
-   "Spread": "-0.4 Mount St. Mary's",
-   "SpreadValue": -0.4,
+   "HomeTeamWinProbability": 0.467,
+   "AwayTeamWinProbability": 0.533,
+   "Spread": "-0.6 Mount St. Mary's",
+   "SpreadValue": -0.6,
    "Total": 141.8,
-   "GapMargin": -0.45,
+   "MarginRange80": [
+    -15.0,
+    13.0
+   ],
+   "TotalRange80": [
+    121.0,
+    163.0
+   ],
+   "Bet": {
+    "Side": "Canisius",
+    "Lean": 3.92,
+    "CoverProbability": 0.515,
+    "Tier": "BET"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Canisius",
+     "Line": 4.5,
+     "Lean": 3.92,
+     "Probability": 0.515,
+     "Edge": 0.019,
+     "Tier": "BET"
+    },
+    "Moneyline": {
+     "Side": "Canisius",
+     "Odds": 170,
+     "Probability": 0.393,
+     "Edge": 0.038,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 141.5,
+     "Lean": 0.33,
+     "Probability": 0.498,
+     "Edge": -0.013,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.59,
    "GapTotal": -0.9,
    "Agreement": "agree",
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.471,
-   "AwayTeamWinProbability": 0.529
+   "Mix": null
   },
   "Markets": [
    {
@@ -5613,15 +5959,55 @@
   "ModelKP": {
    "HomeTeamScore": 74,
    "AwayTeamScore": 75,
-   "Spread": "-1.4 Davidson",
-   "SpreadValue": -1.4,
-   "Total": 148.7,
-   "GapMargin": 0.09,
-   "GapTotal": 0.3,
+   "HomeTeamWinProbability": 0.411,
+   "AwayTeamWinProbability": 0.589,
+   "Spread": "-1.5 Davidson",
+   "SpreadValue": -1.5,
+   "Total": 148.8,
+   "MarginRange80": [
+    -16.0,
+    13.0
+   ],
+   "TotalRange80": [
+    128.0,
+    169.0
+   ],
+   "Bet": {
+    "Side": "Davidson",
+    "Lean": 0.01,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Davidson",
+     "Line": -1.5,
+     "Lean": 0.01,
+     "Probability": 0.511,
+     "Edge": -0.008,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Davidson",
+     "Odds": -125,
+     "Probability": 0.552,
+     "Edge": 0.02,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 150.5,
+     "Lean": 1.69,
+     "Probability": 0.5,
+     "Edge": -0.012,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.01,
+   "GapTotal": 0.4,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.408,
-   "AwayTeamWinProbability": 0.592
+   "Mix": null
   },
   "Markets": [
    {
@@ -6182,15 +6568,55 @@
   "ModelKP": {
    "HomeTeamScore": 81,
    "AwayTeamScore": 64,
-   "Spread": "-16.2 Charlotte",
-   "SpreadValue": 16.2,
-   "Total": 144.9,
-   "GapMargin": -0.47,
-   "GapTotal": -0.3,
+   "HomeTeamWinProbability": 0.936,
+   "AwayTeamWinProbability": 0.064,
+   "Spread": "-17.0 Charlotte",
+   "SpreadValue": 17.0,
+   "Total": 144.6,
+   "MarginRange80": [
+    3.0,
+    32.0
+   ],
+   "TotalRange80": [
+    124.0,
+    166.0
+   ],
+   "Bet": {
+    "Side": "Charlotte",
+    "Lean": 1.48,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Charlotte",
+     "Line": -15.5,
+     "Lean": 1.48,
+     "Probability": 0.511,
+     "Edge": -0.007,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Charlotte",
+     "Odds": -1800,
+     "Probability": 0.921,
+     "Edge": 0.009,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 146.5,
+     "Lean": 1.87,
+     "Probability": 0.5,
+     "Edge": -0.002,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.28,
+   "GapTotal": -0.6,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.924,
-   "AwayTeamWinProbability": 0.076
+   "Mix": null
   },
   "Markets": [
    {
@@ -6773,15 +7199,55 @@
   "ModelKP": {
    "HomeTeamScore": 83,
    "AwayTeamScore": 61,
-   "Spread": "-22.3 Clemson",
-   "SpreadValue": 22.3,
-   "Total": 143.8,
-   "GapMargin": -0.16,
-   "GapTotal": 0.4,
+   "HomeTeamWinProbability": 0.977,
+   "AwayTeamWinProbability": 0.023,
+   "Spread": "-21.8 Clemson",
+   "SpreadValue": 21.8,
+   "Total": 144.4,
+   "MarginRange80": [
+    7.0,
+    37.0
+   ],
+   "TotalRange80": [
+    124.0,
+    165.0
+   ],
+   "Bet": {
+    "Side": "Le Moyne",
+    "Lean": 4.66,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Le Moyne",
+     "Line": 26.5,
+     "Lean": 4.66,
+     "Probability": 0.511,
+     "Edge": 0.011,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Clemson",
+     "Odds": -20000,
+     "Probability": 0.974,
+     "Edge": 0.002,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 146.5,
+     "Lean": 2.08,
+     "Probability": 0.5,
+     "Edge": -0.004,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.65,
+   "GapTotal": 1.0,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.978,
-   "AwayTeamWinProbability": 0.022
+   "Mix": null
   },
   "Markets": [
    {
@@ -7367,17 +7833,57 @@
    "Total": 128.5
   },
   "ModelKP": {
-   "HomeTeamScore": 66,
-   "AwayTeamScore": 61,
-   "Spread": "-5.1 Merrimack",
-   "SpreadValue": 5.1,
-   "Total": 127.8,
-   "GapMargin": -0.46,
-   "GapTotal": 0.4,
+   "HomeTeamScore": 67,
+   "AwayTeamScore": 62,
+   "HomeTeamWinProbability": 0.636,
+   "AwayTeamWinProbability": 0.364,
+   "Spread": "-4.7 Merrimack",
+   "SpreadValue": 4.7,
+   "Total": 128.9,
+   "MarginRange80": [
+    -9.0,
+    19.0
+   ],
+   "TotalRange80": [
+    109.0,
+    150.0
+   ],
+   "Bet": {
+    "Side": "Fairfield",
+    "Lean": 2.8,
+    "CoverProbability": 0.511,
+    "Tier": "LEAN"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Fairfield",
+     "Line": 7.5,
+     "Lean": 2.8,
+     "Probability": 0.511,
+     "Edge": 0.002,
+     "Tier": "LEAN"
+    },
+    "Moneyline": {
+     "Side": "Fairfield",
+     "Odds": 230,
+     "Probability": 0.315,
+     "Edge": 0.025,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 128.5,
+     "Lean": 0.4,
+     "Probability": 0.498,
+     "Edge": -0.015,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.85,
+   "GapTotal": 1.5,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.65,
-   "AwayTeamWinProbability": 0.35
+   "Mix": null
   },
   "Markets": [
    {
@@ -7899,17 +8405,27 @@
    "Spread": "-28.8 Florida"
   },
   "ModelKP": {
-   "HomeTeamScore": 83,
+   "HomeTeamScore": 84,
    "AwayTeamScore": 59,
-   "Spread": "-24.8 Florida",
-   "SpreadValue": 24.8,
-   "Total": 142.0,
-   "GapMargin": 1.56,
-   "GapTotal": 1.5,
+   "HomeTeamWinProbability": 0.992,
+   "AwayTeamWinProbability": 0.008,
+   "Spread": "-24.7 Florida",
+   "SpreadValue": 24.7,
+   "Total": 143.3,
+   "MarginRange80": [
+    10.0,
+    40.0
+   ],
+   "TotalRange80": [
+    123.0,
+    164.0
+   ],
+   "Signals": {},
+   "Source": "framework",
+   "GapMargin": 1.49,
+   "GapTotal": 2.8,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.993,
-   "AwayTeamWinProbability": 0.007
+   "Mix": null
   },
   "Markets": [
    {
@@ -8496,15 +9012,55 @@
   "ModelKP": {
    "HomeTeamScore": 74,
    "AwayTeamScore": 87,
-   "Spread": "-13.1 Murray St.",
-   "SpreadValue": -13.1,
-   "Total": 160.7,
-   "GapMargin": -0.49,
-   "GapTotal": -1.1,
+   "HomeTeamWinProbability": 0.101,
+   "AwayTeamWinProbability": 0.899,
+   "Spread": "-13.2 Murray St.",
+   "SpreadValue": -13.2,
+   "Total": 160.4,
+   "MarginRange80": [
+    -28.0,
+    1.0
+   ],
+   "TotalRange80": [
+    140.0,
+    182.0
+   ],
+   "Bet": {
+    "Side": "Murray St.",
+    "Lean": 3.69,
+    "CoverProbability": 0.515,
+    "Tier": "BET"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Murray St.",
+     "Line": -9.5,
+     "Lean": 3.69,
+     "Probability": 0.515,
+     "Edge": 0.006,
+     "Tier": "BET"
+    },
+    "Moneyline": {
+     "Side": "Murray St.",
+     "Odds": -455,
+     "Probability": 0.834,
+     "Edge": 0.047,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 169.5,
+     "Lean": 9.08,
+     "Probability": 0.509,
+     "Edge": 0.0,
+     "Tier": "BET"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.54,
+   "GapTotal": -1.4,
    "Agreement": "agree",
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.106,
-   "AwayTeamWinProbability": 0.894
+   "Mix": null
   },
   "Markets": [
    {
@@ -9080,15 +9636,55 @@
   "ModelKP": {
    "HomeTeamScore": 77,
    "AwayTeamScore": 67,
-   "Spread": "-10.2 Indiana St.",
-   "SpreadValue": 10.2,
-   "Total": 143.8,
-   "GapMargin": 0.1,
-   "GapTotal": -1.2,
+   "HomeTeamWinProbability": 0.823,
+   "AwayTeamWinProbability": 0.177,
+   "Spread": "-10.1 Indiana St.",
+   "SpreadValue": 10.1,
+   "Total": 144.1,
+   "MarginRange80": [
+    -3.0,
+    24.0
+   ],
+   "TotalRange80": [
+    124.0,
+    164.0
+   ],
+   "Bet": {
+    "Side": "Southern Indiana",
+    "Lean": 1.45,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Southern Indiana",
+     "Line": 11.5,
+     "Lean": 1.45,
+     "Probability": 0.511,
+     "Edge": -0.007,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Southern Indiana",
+     "Odds": 455,
+     "Probability": 0.174,
+     "Edge": 0.002,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 142.5,
+     "Lean": 1.65,
+     "Probability": 0.5,
+     "Edge": 0.004,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.03,
+   "GapTotal": -0.9,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.826,
-   "AwayTeamWinProbability": 0.174
+   "Mix": null
   },
   "Markets": [
    {
@@ -9656,15 +10252,55 @@
   "ModelKP": {
    "HomeTeamScore": 66,
    "AwayTeamScore": 61,
-   "Spread": "-5.4 Iona",
-   "SpreadValue": 5.4,
-   "Total": 126.7,
-   "GapMargin": 0.64,
-   "GapTotal": 0.6,
+   "HomeTeamWinProbability": 0.676,
+   "AwayTeamWinProbability": 0.324,
+   "Spread": "-5.1 Iona",
+   "SpreadValue": 5.1,
+   "Total": 126.8,
+   "MarginRange80": [
+    -9.0,
+    19.0
+   ],
+   "TotalRange80": [
+    106.0,
+    148.0
+   ],
+   "Bet": {
+    "Side": "Marist",
+    "Lean": 0.36,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Marist",
+     "Line": 5.5,
+     "Lean": 0.36,
+     "Probability": 0.511,
+     "Edge": -0.004,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Iona",
+     "Odds": -218,
+     "Probability": 0.664,
+     "Edge": 0.006,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 125.5,
+     "Lean": 1.34,
+     "Probability": 0.499,
+     "Edge": -0.001,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.41,
+   "GapTotal": 0.7,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.687,
-   "AwayTeamWinProbability": 0.313
+   "Mix": null
   },
   "Markets": [
    {
@@ -10220,17 +10856,57 @@
    "Total": 133.5
   },
   "ModelKP": {
-   "HomeTeamScore": 67,
-   "AwayTeamScore": 64,
-   "Spread": "-3.2 Jacksonville St.",
-   "SpreadValue": 3.2,
-   "Total": 131.3,
-   "GapMargin": 0.76,
-   "GapTotal": 1.3,
+   "HomeTeamScore": 68,
+   "AwayTeamScore": 65,
+   "HomeTeamWinProbability": 0.584,
+   "AwayTeamWinProbability": 0.416,
+   "Spread": "-3.1 Jacksonville St.",
+   "SpreadValue": 3.1,
+   "Total": 132.3,
+   "MarginRange80": [
+    -11.0,
+    18.0
+   ],
+   "TotalRange80": [
+    112.0,
+    153.0
+   ],
+   "Bet": {
+    "Side": "Jacksonville St.",
+    "Lean": 0.6,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Jacksonville St.",
+     "Line": -2.5,
+     "Lean": 0.6,
+     "Probability": 0.511,
+     "Edge": 0.026,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Jacksonville St.",
+     "Odds": -135,
+     "Probability": 0.563,
+     "Edge": 0.012,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 133.5,
+     "Lean": 1.22,
+     "Probability": 0.499,
+     "Edge": 0.001,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.67,
+   "GapTotal": 2.3,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.591,
-   "AwayTeamWinProbability": 0.409
+   "Mix": null
   },
   "Markets": [
    {
@@ -10790,15 +11466,55 @@
   "ModelKP": {
    "HomeTeamScore": 84,
    "AwayTeamScore": 72,
-   "Spread": "-12.2 James Madison",
-   "SpreadValue": 12.2,
+   "HomeTeamWinProbability": 0.85,
+   "AwayTeamWinProbability": 0.15,
+   "Spread": "-11.5 James Madison",
+   "SpreadValue": 11.5,
    "Total": 155.8,
-   "GapMargin": -0.17,
+   "MarginRange80": [
+    -2.0,
+    26.0
+   ],
+   "TotalRange80": [
+    136.0,
+    177.0
+   ],
+   "Bet": {
+    "Side": "James Madison",
+    "Lean": 2.01,
+    "CoverProbability": 0.511,
+    "Tier": "LEAN"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "James Madison",
+     "Line": -9.5,
+     "Lean": 2.01,
+     "Probability": 0.511,
+     "Edge": 0.006,
+     "Tier": "LEAN"
+    },
+    "Moneyline": {
+     "Side": "James Madison",
+     "Odds": -500,
+     "Probability": 0.819,
+     "Edge": 0.019,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 158.5,
+     "Lean": 2.67,
+     "Probability": 0.501,
+     "Edge": 0.003,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.89,
    "GapTotal": -0.7,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.867,
-   "AwayTeamWinProbability": 0.133
+   "Mix": null
   },
   "Markets": [
    {
@@ -11376,15 +12092,55 @@
   "ModelKP": {
    "HomeTeamScore": 73,
    "AwayTeamScore": 80,
-   "Spread": "-7.2 Kansas",
-   "SpreadValue": -7.2,
-   "Total": 152.6,
-   "GapMargin": -0.52,
-   "GapTotal": 0.3,
+   "HomeTeamWinProbability": 0.266,
+   "AwayTeamWinProbability": 0.734,
+   "Spread": "-6.4 Kansas",
+   "SpreadValue": -6.4,
+   "Total": 153.1,
+   "MarginRange80": [
+    -22.0,
+    8.0
+   ],
+   "TotalRange80": [
+    133.0,
+    175.0
+   ],
+   "Bet": {
+    "Side": "Kansas",
+    "Lean": 0.93,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Kansas",
+     "Line": -5.5,
+     "Lean": 0.93,
+     "Probability": 0.511,
+     "Edge": 0.004,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Kansas",
+     "Odds": -250,
+     "Probability": 0.703,
+     "Edge": 0.018,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 151.5,
+     "Lean": 1.64,
+     "Probability": 0.5,
+     "Edge": 0.008,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.2,
+   "GapTotal": 0.8,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.246,
-   "AwayTeamWinProbability": 0.754
+   "Mix": null
   },
   "Markets": [
    {
@@ -11955,15 +12711,55 @@
   "ModelKP": {
    "HomeTeamScore": 71,
    "AwayTeamScore": 62,
-   "Spread": "-9.0 Tulane",
-   "SpreadValue": 9.0,
-   "Total": 132.9,
-   "GapMargin": -0.45,
-   "GapTotal": -0.2,
+   "HomeTeamWinProbability": 0.775,
+   "AwayTeamWinProbability": 0.225,
+   "Spread": "-8.6 Tulane",
+   "SpreadValue": 8.6,
+   "Total": 133.6,
+   "MarginRange80": [
+    -5.0,
+    24.0
+   ],
+   "TotalRange80": [
+    113.0,
+    155.0
+   ],
+   "Bet": {
+    "Side": "Tulane",
+    "Lean": 3.12,
+    "CoverProbability": 0.515,
+    "Tier": "BET"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Tulane",
+     "Line": -5.5,
+     "Lean": 3.12,
+     "Probability": 0.515,
+     "Edge": 0.019,
+     "Tier": "BET"
+    },
+    "Moneyline": {
+     "Side": "Tulane",
+     "Odds": -218,
+     "Probability": 0.702,
+     "Edge": 0.044,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 132.5,
+     "Lean": 1.08,
+     "Probability": 0.499,
+     "Edge": 0.003,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.85,
+   "GapTotal": 0.5,
    "Agreement": "agree",
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.785,
-   "AwayTeamWinProbability": 0.215
+   "Mix": null
   },
   "Markets": [
    {
@@ -12531,17 +13327,57 @@
    "Total": 153.5
   },
   "ModelKP": {
-   "HomeTeamScore": 79,
-   "AwayTeamScore": 72,
-   "Spread": "-7.6 Ohio St.",
-   "SpreadValue": 7.6,
-   "Total": 151.1,
-   "GapMargin": 1.21,
-   "GapTotal": 0.4,
+   "HomeTeamScore": 80,
+   "AwayTeamScore": 71,
+   "HomeTeamWinProbability": 0.742,
+   "AwayTeamWinProbability": 0.258,
+   "Spread": "-8.1 Ohio St.",
+   "SpreadValue": 8.1,
+   "Total": 150.8,
+   "MarginRange80": [
+    -7.0,
+    23.0
+   ],
+   "TotalRange80": [
+    130.0,
+    172.0
+   ],
+   "Bet": {
+    "Side": "Ohio St.",
+    "Lean": 0.56,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Ohio St.",
+     "Line": -7.5,
+     "Lean": 0.56,
+     "Probability": 0.511,
+     "Edge": 0.009,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Ohio St.",
+     "Odds": -325,
+     "Probability": 0.736,
+     "Edge": 0.003,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 153.5,
+     "Lean": 2.65,
+     "Probability": 0.501,
+     "Edge": -0.001,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 1.71,
+   "GapTotal": 0.1,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.729,
-   "AwayTeamWinProbability": 0.271
+   "Mix": null
   },
   "Markets": [
    {
@@ -13108,15 +13944,55 @@
   "ModelKP": {
    "HomeTeamScore": 68,
    "AwayTeamScore": 80,
-   "Spread": "-12.2 Wake Forest",
-   "SpreadValue": -12.2,
-   "Total": 147.4,
-   "GapMargin": -0.63,
-   "GapTotal": 0.2,
+   "HomeTeamWinProbability": 0.113,
+   "AwayTeamWinProbability": 0.887,
+   "Spread": "-11.6 Wake Forest",
+   "SpreadValue": -11.6,
+   "Total": 147.7,
+   "MarginRange80": [
+    -26.0,
+    1.0
+   ],
+   "TotalRange80": [
+    127.0,
+    168.0
+   ],
+   "Bet": {
+    "Side": "Wake Forest",
+    "Lean": 0.11,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Wake Forest",
+     "Line": -11.5,
+     "Lean": 0.11,
+     "Probability": 0.511,
+     "Edge": 0.022,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Wake Forest",
+     "Odds": -750,
+     "Probability": 0.862,
+     "Edge": 0.015,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 145.5,
+     "Lean": 2.16,
+     "Probability": 0.5,
+     "Edge": -0.002,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.05,
+   "GapTotal": 0.5,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.101,
-   "AwayTeamWinProbability": 0.899
+   "Mix": null
   },
   "Markets": [
    {
@@ -13682,16 +14558,56 @@
   },
   "ModelKP": {
    "HomeTeamScore": 80,
-   "AwayTeamScore": 60,
-   "Spread": "-20.5 North Texas",
-   "SpreadValue": 20.5,
-   "Total": 139.5,
-   "GapMargin": 1.72,
-   "GapTotal": 1.3,
+   "AwayTeamScore": 59,
+   "HomeTeamWinProbability": 0.97,
+   "AwayTeamWinProbability": 0.03,
+   "Spread": "-20.9 North Texas",
+   "SpreadValue": 20.9,
+   "Total": 139.6,
+   "MarginRange80": [
+    6.0,
+    36.0
+   ],
+   "TotalRange80": [
+    119.0,
+    160.0
+   ],
+   "Bet": {
+    "Side": "Mississippi Valley St.",
+    "Lean": 1.64,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Mississippi Valley St.",
+     "Line": 22.5,
+     "Lean": 1.64,
+     "Probability": 0.511,
+     "Edge": 0.013,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "North Texas",
+     "Odds": -8000,
+     "Probability": 0.963,
+     "Edge": 0.005,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 141.5,
+     "Lean": 1.88,
+     "Probability": 0.5,
+     "Edge": 0.006,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 2.09,
+   "GapTotal": 1.4,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.967,
-   "AwayTeamWinProbability": 0.033
+   "Mix": null
   },
   "Markets": [
    {
@@ -14280,17 +15196,57 @@
    "Total": 141.5
   },
   "ModelKP": {
-   "HomeTeamScore": 66,
-   "AwayTeamScore": 78,
-   "Spread": "-12.7 Tulsa",
-   "SpreadValue": -12.7,
-   "Total": 144.0,
-   "GapMargin": 0.49,
-   "GapTotal": 0.5,
+   "HomeTeamScore": 65,
+   "AwayTeamScore": 79,
+   "HomeTeamWinProbability": 0.089,
+   "AwayTeamWinProbability": 0.911,
+   "Spread": "-13.5 Tulsa",
+   "SpreadValue": -13.5,
+   "Total": 144.2,
+   "MarginRange80": [
+    -29.0,
+    0.0
+   ],
+   "TotalRange80": [
+    124.0,
+    165.0
+   ],
+   "Bet": {
+    "Side": "Tulsa",
+    "Lean": 2.99,
+    "CoverProbability": 0.511,
+    "Tier": "LEAN"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Tulsa",
+     "Line": -10.5,
+     "Lean": 2.99,
+     "Probability": 0.511,
+     "Edge": -0.002,
+     "Tier": "LEAN"
+    },
+    "Moneyline": {
+     "Side": "Tulsa",
+     "Odds": -650,
+     "Probability": 0.865,
+     "Edge": 0.033,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 141.5,
+     "Lean": 2.71,
+     "Probability": 0.501,
+     "Edge": 0.005,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.31,
+   "GapTotal": 0.7,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.102,
-   "AwayTeamWinProbability": 0.898
+   "Mix": null
   },
   "Markets": [
    {
@@ -14870,16 +15826,56 @@
   },
   "ModelKP": {
    "HomeTeamScore": 74,
-   "AwayTeamScore": 70,
+   "AwayTeamScore": 71,
+   "HomeTeamWinProbability": 0.615,
+   "AwayTeamWinProbability": 0.385,
    "Spread": "-3.6 Tennessee",
    "SpreadValue": 3.6,
-   "Total": 144.4,
-   "GapMargin": 1.14,
-   "GapTotal": -0.2,
+   "Total": 144.7,
+   "MarginRange80": [
+    -11.0,
+    18.0
+   ],
+   "TotalRange80": [
+    125.0,
+    166.0
+   ],
+   "Bet": {
+    "Side": "N.C. State",
+    "Lean": 0.91,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "N.C. State",
+     "Line": 4.5,
+     "Lean": 0.91,
+     "Probability": 0.511,
+     "Edge": 0.022,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "N.C. State",
+     "Odds": 180,
+     "Probability": 0.357,
+     "Edge": 0.015,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 146.5,
+     "Lean": 1.8,
+     "Probability": 0.5,
+     "Edge": -0.0,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 1.12,
+   "GapTotal": 0.1,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.623,
-   "AwayTeamWinProbability": 0.377
+   "Mix": null
   },
   "Markets": [
    {
@@ -15433,15 +16429,55 @@
   "ModelKP": {
    "HomeTeamScore": 72,
    "AwayTeamScore": 66,
-   "Spread": "-6.0 Niagara",
-   "SpreadValue": 6.0,
-   "Total": 138.7,
-   "GapMargin": -1.36,
-   "GapTotal": -1.0,
+   "HomeTeamWinProbability": 0.68,
+   "AwayTeamWinProbability": 0.32,
+   "Spread": "-5.9 Niagara",
+   "SpreadValue": 5.9,
+   "Total": 137.7,
+   "MarginRange80": [
+    -8.0,
+    21.0
+   ],
+   "TotalRange80": [
+    118.0,
+    159.0
+   ],
+   "Bet": {
+    "Side": "Niagara",
+    "Lean": 0.37,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Niagara",
+     "Line": -5.5,
+     "Lean": 0.37,
+     "Probability": 0.511,
+     "Edge": 0.009,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Rider",
+     "Odds": 205,
+     "Probability": 0.316,
+     "Edge": 0.002,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 140.5,
+     "Lean": 2.78,
+     "Probability": 0.501,
+     "Edge": -0.01,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -1.44,
+   "GapTotal": -2.0,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.679,
-   "AwayTeamWinProbability": 0.321
+   "Mix": null
   },
   "Markets": [
    {
@@ -16012,15 +17048,55 @@
   "ModelKP": {
    "HomeTeamScore": 78,
    "AwayTeamScore": 68,
-   "Spread": "-10.4 Washington St.",
-   "SpreadValue": 10.4,
-   "Total": 146.5,
-   "GapMargin": 1.29,
-   "GapTotal": 1.0,
+   "HomeTeamWinProbability": 0.821,
+   "AwayTeamWinProbability": 0.179,
+   "Spread": "-9.9 Washington St.",
+   "SpreadValue": 9.9,
+   "Total": 146.6,
+   "MarginRange80": [
+    -3.0,
+    25.0
+   ],
+   "TotalRange80": [
+    126.90000000000009,
+    167.0
+   ],
+   "Bet": {
+    "Side": "North Dakota St.",
+    "Lean": 0.61,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "North Dakota St.",
+     "Line": 10.5,
+     "Lean": 0.61,
+     "Probability": 0.511,
+     "Edge": 0.015,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "North Dakota St.",
+     "Odds": 455,
+     "Probability": 0.175,
+     "Edge": 0.002,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 148.5,
+     "Lean": 1.93,
+     "Probability": 0.5,
+     "Edge": -0.004,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.77,
+   "GapTotal": 1.1,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.829,
-   "AwayTeamWinProbability": 0.171
+   "Mix": null
   },
   "Markets": [
    {
@@ -16584,15 +17660,55 @@
   "ModelKP": {
    "HomeTeamScore": 72,
    "AwayTeamScore": 75,
-   "Spread": "-2.8 Princeton",
-   "SpreadValue": -2.8,
-   "Total": 146.9,
-   "GapMargin": -2.48,
-   "GapTotal": 0.4,
+   "HomeTeamWinProbability": 0.384,
+   "AwayTeamWinProbability": 0.616,
+   "Spread": "-2.7 Princeton",
+   "SpreadValue": -2.7,
+   "Total": 146.5,
+   "MarginRange80": [
+    -17.0,
+    11.0
+   ],
+   "TotalRange80": [
+    126.0,
+    167.0
+   ],
+   "Bet": {
+    "Side": "Princeton",
+    "Lean": 1.24,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Princeton",
+     "Line": -1.5,
+     "Lean": 1.24,
+     "Probability": 0.511,
+     "Edge": 0.037,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Princeton",
+     "Odds": -115,
+     "Probability": 0.548,
+     "Edge": 0.037,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 147.5,
+     "Lean": 1.01,
+     "Probability": 0.499,
+     "Edge": 0.005,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -2.45,
+   "GapTotal": 0.0,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.383,
-   "AwayTeamWinProbability": 0.617
+   "Mix": null
   },
   "Markets": [
    {
@@ -17149,15 +18265,55 @@
   "ModelKP": {
    "HomeTeamScore": 72,
    "AwayTeamScore": 60,
-   "Spread": "-11.9 Stanford",
-   "SpreadValue": 11.9,
-   "Total": 132.7,
-   "GapMargin": 0.99,
-   "GapTotal": 1.2,
+   "HomeTeamWinProbability": 0.849,
+   "AwayTeamWinProbability": 0.151,
+   "Spread": "-11.8 Stanford",
+   "SpreadValue": 11.8,
+   "Total": 132.6,
+   "MarginRange80": [
+    -2.0,
+    26.0
+   ],
+   "TotalRange80": [
+    112.0,
+    154.0
+   ],
+   "Bet": {
+    "Side": "Stanford",
+    "Lean": 0.3,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Stanford",
+     "Line": -11.5,
+     "Lean": 0.3,
+     "Probability": 0.511,
+     "Edge": 0.024,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Stanford",
+     "Odds": -650,
+     "Probability": 0.838,
+     "Edge": 0.006,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 134.5,
+     "Lean": 1.87,
+     "Probability": 0.5,
+     "Edge": -0.0,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.88,
+   "GapTotal": 1.1,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.853,
-   "AwayTeamWinProbability": 0.147
+   "Mix": null
   },
   "Markets": [
    {
@@ -17733,15 +18889,55 @@
   "ModelKP": {
    "HomeTeamScore": 80,
    "AwayTeamScore": 85,
-   "Spread": "-4.5 Siena",
-   "SpreadValue": -4.5,
-   "Total": 164.9,
-   "GapMargin": -0.13,
-   "GapTotal": 0.1,
+   "HomeTeamWinProbability": 0.321,
+   "AwayTeamWinProbability": 0.679,
+   "Spread": "-4.4 Siena",
+   "SpreadValue": -4.4,
+   "Total": 165.0,
+   "MarginRange80": [
+    -18.0,
+    9.100000000000364
+   ],
+   "TotalRange80": [
+    145.0,
+    186.0
+   ],
+   "Bet": {
+    "Side": "Quinnipiac",
+    "Lean": 0.07,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Quinnipiac",
+     "Line": 4.5,
+     "Lean": 0.07,
+     "Probability": 0.511,
+     "Edge": 0.011,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Siena",
+     "Odds": -205,
+     "Probability": 0.657,
+     "Edge": 0.012,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 165.5,
+     "Lean": 0.51,
+     "Probability": 0.498,
+     "Edge": -0.002,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -0.1,
+   "GapTotal": 0.2,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.316,
-   "AwayTeamWinProbability": 0.684
+   "Mix": null
   },
   "Markets": [
    {
@@ -18301,17 +19497,57 @@
    "Total": 135.5
   },
   "ModelKP": {
-   "HomeTeamScore": 65,
+   "HomeTeamScore": 66,
    "AwayTeamScore": 69,
-   "Spread": "-3.8 Sacred Heart",
-   "SpreadValue": -3.8,
-   "Total": 133.9,
-   "GapMargin": -0.2,
-   "GapTotal": 0.3,
+   "HomeTeamWinProbability": 0.369,
+   "AwayTeamWinProbability": 0.631,
+   "Spread": "-3.3 Sacred Heart",
+   "SpreadValue": -3.3,
+   "Total": 134.8,
+   "MarginRange80": [
+    -18.0,
+    11.0
+   ],
+   "TotalRange80": [
+    114.0,
+    156.0
+   ],
+   "Bet": {
+    "Side": "Sacred Heart",
+    "Lean": 1.81,
+    "CoverProbability": 0.511,
+    "Tier": "LEAN"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Sacred Heart",
+     "Line": -1.5,
+     "Lean": 1.81,
+     "Probability": 0.511,
+     "Edge": 0.043,
+     "Tier": "LEAN"
+    },
+    "Moneyline": {
+     "Side": "Sacred Heart",
+     "Odds": -112,
+     "Probability": 0.55,
+     "Edge": 0.045,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 135.5,
+     "Lean": 0.7,
+     "Probability": 0.498,
+     "Edge": -0.004,
+     "Tier": "PASS"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 0.32,
+   "GapTotal": 1.2,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.345,
-   "AwayTeamWinProbability": 0.655
+   "Mix": null
   },
   "Markets": [
    {
@@ -18870,17 +20106,57 @@
    "Total": 160.5
   },
   "ModelKP": {
-   "HomeTeamScore": 92,
+   "HomeTeamScore": 93,
    "AwayTeamScore": 71,
-   "Spread": "-20.9 Saint Louis",
-   "SpreadValue": 20.9,
-   "Total": 163.8,
-   "GapMargin": 1.44,
-   "GapTotal": 1.6,
+   "HomeTeamWinProbability": 0.975,
+   "AwayTeamWinProbability": 0.025,
+   "Spread": "-21.9 Saint Louis",
+   "SpreadValue": 21.9,
+   "Total": 163.5,
+   "MarginRange80": [
+    7.0,
+    38.0
+   ],
+   "TotalRange80": [
+    143.0,
+    185.0
+   ],
+   "Bet": {
+    "Side": "Southeast Missouri St.",
+    "Lean": 0.56,
+    "CoverProbability": 0.511,
+    "Tier": "PASS"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Southeast Missouri St.",
+     "Line": 22.5,
+     "Lean": 0.56,
+     "Probability": 0.511,
+     "Edge": 0.014,
+     "Tier": "PASS"
+    },
+    "Moneyline": {
+     "Side": "Saint Louis",
+     "Odds": -6500,
+     "Probability": 0.963,
+     "Edge": 0.009,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Over",
+     "Line": 160.5,
+     "Lean": 3.0,
+     "Probability": 0.501,
+     "Edge": -0.001,
+     "Tier": "BET"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": 2.44,
+   "GapTotal": 1.3,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.967,
-   "AwayTeamWinProbability": 0.033
+   "Mix": null
   },
   "Markets": [
    {
@@ -19475,15 +20751,55 @@
   "ModelKP": {
    "HomeTeamScore": 72,
    "AwayTeamScore": 61,
-   "Spread": "-11.2 South Carolina",
-   "SpreadValue": 11.2,
-   "Total": 133.4,
-   "GapMargin": -0.91,
-   "GapTotal": 0.1,
+   "HomeTeamWinProbability": 0.84,
+   "AwayTeamWinProbability": 0.16,
+   "Spread": "-10.8 South Carolina",
+   "SpreadValue": 10.8,
+   "Total": 133.6,
+   "MarginRange80": [
+    -2.0,
+    25.0
+   ],
+   "TotalRange80": [
+    113.0,
+    154.0
+   ],
+   "Bet": {
+    "Side": "Tennessee Martin",
+    "Lean": 3.66,
+    "CoverProbability": 0.515,
+    "Tier": "BET"
+   },
+   "Signals": {
+    "Spread": {
+     "Side": "Tennessee Martin",
+     "Line": 14.5,
+     "Lean": 3.66,
+     "Probability": 0.515,
+     "Edge": 0.009,
+     "Tier": "BET"
+    },
+    "Moneyline": {
+     "Side": "Tennessee Martin",
+     "Odds": 850,
+     "Probability": 0.119,
+     "Edge": 0.018,
+     "Tier": "PASS"
+    },
+    "Total": {
+     "Side": "Under",
+     "Line": 138.5,
+     "Lean": 4.88,
+     "Probability": 0.504,
+     "Edge": 0.004,
+     "Tier": "BET"
+    }
+   },
+   "Source": "framework",
+   "GapMargin": -1.23,
+   "GapTotal": 0.3,
    "Agreement": null,
-   "Source": "second_run",
-   "HomeTeamWinProbability": 0.847,
-   "AwayTeamWinProbability": 0.153
+   "Mix": null
   },
   "Markets": [
    {
