@@ -563,10 +563,10 @@
               const kpFramework = kpSource.Source === 'framework';
               const kpRow = document.createElement('tr');
               kpRow.title = (kpFramework ? 'Our model, trained on and fed KenPom\u2019s team ratings. This is NOT KenPom\u2019s prediction.'
-                                         : 'Our BART-trained model run a second time with KenPom\u2019s team ratings in place of BART\u2019s. This is NOT KenPom\u2019s prediction.')
+                                         : 'PLACEHOLDER until our KenPom-trained framework is online: our BART-trained model fed KenPom\u2019s team ratings. This is NOT KenPom\u2019s prediction.')
                             + (kpSource.Agreement ? ` \u00b7 spread pick: the two ${kpFramework ? 'frameworks' : 'runs'} ${kpSource.Agreement}` : '');
               kpRow.innerHTML = `
-                <td class="source-name">${kpFramework ? 'Our model \u00b7 KenPom inputs' : 'Model \u00b7 KenPom ratings'}</td>
+                <td class="source-name">Our model \u00b7 KenPom inputs</td>
                 <td class="team-name">${team1}</td>
                 <td class="score">${kpSource.HomeTeamScore}</td>
                 <td class="team-name">${team2}</td>
@@ -789,8 +789,14 @@
     // What our second framework (trained and run on KenPom's ratings) does with a bet the BART framework's rules make.
     // Only on those rows, and only when the publisher sent that framework's own signals (ModelKP.Source "framework").
     function kpFrameworkNote(r, info, stakedRow) {
-      const kp = info && info.ModelKP; if (!kp || kp.Source !== 'framework' || actionOf(r, stakedRow).label !== 'BET') return '';
+      const kp = info && info.ModelKP; if (!kp || actionOf(r, stakedRow).label !== 'BET') return '';
       const bet = String(r.bet || '');
+      if (kp.Source !== 'framework') {
+        // placeholder (user, 6 Dec 2026): the second run -- our BART-trained model fed KenPom's ratings -- stands in until the KenPom-trained
+        // framework is online.  Its agree / split is defined on exactly these rows: agree = it leans 3+ the same way, split = other side of the line.
+        if (r.market !== 'Spread') return '';
+        return 'KenPom framework: ' + (kp.Agreement === 'agree' ? 'same bet' : kp.Agreement === 'split' ? 'the other side' : 'same side, no bet');
+      }
       if (r.market === 'Spread') {
         const s = kp.Signals && kp.Signals.Spread; if (!s || !s.Side) return 'KenPom framework: no pick';
         const same = bet.indexOf(s.Side + ' ') === 0;
@@ -966,7 +972,7 @@
         const betTxt = r.market === '—' ? r.bet : betWords(r);
         const kpNote = r.market === '—' ? '' : kpFrameworkNote(r, info, b);
         // with the framework's own note on the row, the older second run's "ratings agree / split" label would say the same thing twice (it is still graded in the record)
-        const trackTxt = (r.track && info && info.ModelKP && info.ModelKP.Source === 'framework') ? String(r.track).split('; ').filter(t => !/^ratings (agree|split)$/.test(t)).join('; ') : (r.track || '');
+        const trackTxt = (r.track && info && info.ModelKP) ? String(r.track).split('; ').filter(t => !/^ratings (agree|split)$/.test(t)).join('; ') : (r.track || '');
         const subTxt = r.market === '—' ? '' : [r.note || '', trackTxt ? 'tracked: ' + trackTxt : '', kpNote].filter(Boolean).join(' \u00B7 ');
         [[betTxt, false], [game, false], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
           .forEach(([txt, num, books, isOpen]) => {
@@ -1185,7 +1191,10 @@
       if (!kg.length && !kt.length) return [wrap(t), note];
       const first = Math.min(...kg.concat(kt).map(g => g.date));
       const note2 = document.createElement('p'); note2.className = 'sub';
-      note2.textContent = `The same finished games for all four since ${dateLabel(String(first))} (${kg.length} with a spread, ${kt.length} with a total), each at its 8 AM forecast. "Our model \u00b7 KenPom inputs" is the same chain trained, fitted and run on KenPom\u2019s team ratings: it is our forecast, not KenPom\u2019s prediction. A few days of games say little; read it once it has a few hundred.`;
+      const placeholder = kg.concat(kt).every(g => g.kpf_source === 'second_run');
+      note2.textContent = `The same finished games for all four since ${dateLabel(String(first))} (${kg.length} with a spread, ${kt.length} with a total), each at its 8 AM forecast. ` + (placeholder
+        ? `PLACEHOLDER: until our KenPom-trained framework has graded games, the "Our model \u00b7 KenPom inputs" row is our BART-trained model fed KenPom\u2019s team ratings. Either way it is our forecast, not KenPom\u2019s prediction.`
+        : `"Our model \u00b7 KenPom inputs" is the same chain trained, fitted and run on KenPom\u2019s team ratings: it is our forecast, not KenPom\u2019s prediction. A few days of games say little; read it once it has a few hundred.`);
       return [wrap(t), note, sectionTitle('Both of our frameworks, on the same games'), wrap(build([VEGAS, BARTROW, OURS, OURSKP], kg, kt)), note2];
     }
     function renderResultsDays(season, body) {
