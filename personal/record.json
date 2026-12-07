@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T23:25:14Z",
+ "generated": "2026-12-07T07:25:08Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7257,14 +7257,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 11,
+  "days": 12,
   "won": 0,
-  "pending": 1,
-  "staked": 55.0,
-  "profit": -55.0,
+  "pending": 0,
+  "staked": 60.0,
+  "profit": -60.0,
   "roi": -1.0,
-  "legs_won": 28,
-  "legs": 55,
+  "legs_won": 31,
+  "legs": 60,
   "history": [
    {
     "date": 20261122,
@@ -7697,40 +7697,40 @@
    },
    {
     "date": 20261206,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 116.61,
-    "legs_won": 0,
+    "legs_won": 3,
     "legs": [
      {
       "bet": "Murray St. -8.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "77-88"
      },
      {
       "bet": "Sacred Heart +1.5",
       "odds": -130,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "79-64"
      },
      {
       "bet": "N.C. State +5.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "78-79"
      },
      {
       "bet": "Air Force -6.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "88-74"
      },
      {
       "bet": "Tulane -4.5",
       "odds": -115,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "73-78"
      }
     ]
    }
