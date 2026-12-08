@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T23:25:08Z",
+ "generated": "2026-12-08T07:25:17Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7265,14 +7265,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 12,
+  "days": 13,
   "won": 0,
-  "pending": 1,
-  "staked": 60.0,
-  "profit": -60.0,
+  "pending": 0,
+  "staked": 65.0,
+  "profit": -65.0,
   "roi": -1.0,
-  "legs_won": 31,
-  "legs": 60,
+  "legs_won": 35,
+  "legs": 65,
   "history": [
    {
     "date": 20261122,
@@ -7744,40 +7744,40 @@
    },
    {
     "date": 20261207,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 137.68,
-    "legs_won": 0,
+    "legs_won": 4,
     "legs": [
      {
       "bet": "New Orleans +3.5",
       "odds": -106,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "77-86"
      },
      {
       "bet": "Southeastern Louisiana +2.5",
       "odds": -114,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "84-77"
      },
      {
       "bet": "Coppin St. +2.5",
       "odds": -105,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "87-89"
      },
      {
       "bet": "Lamar -11.5",
       "odds": -104,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "90-74"
      },
      {
       "bet": "Indiana +1.5",
       "odds": -103,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "71-91"
      }
     ]
    }
