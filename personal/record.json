@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T23:25:15Z",
+ "generated": "2026-12-10T07:25:08Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7281,14 +7281,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 14,
+  "days": 15,
   "won": 1,
-  "pending": 1,
-  "staked": 70.0,
-  "profit": 59.16,
-  "roi": 0.8451,
-  "legs_won": 40,
-  "legs": 70,
+  "pending": 0,
+  "staked": 75.0,
+  "profit": 54.16,
+  "roi": 0.7221,
+  "legs_won": 42,
+  "legs": 75,
   "history": [
    {
     "date": 20261122,
@@ -7838,40 +7838,40 @@
    },
    {
     "date": 20261209,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 124.99,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Duquesne -10.5",
       "odds": -105,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "66-43"
      },
      {
       "bet": "Saint Mary's -17.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "77-73"
      },
      {
       "bet": "Utah -11.5",
       "odds": -118,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "77-80"
      },
      {
       "bet": "George Washington -13.5",
       "odds": -110,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "88-67"
      },
      {
       "bet": "Davidson -11.5",
       "odds": -113,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "80-70"
      }
     ]
    }
