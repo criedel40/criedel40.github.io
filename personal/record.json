@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T07:25:08Z",
+ "generated": "2026-12-10T14:25:08Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7283,7 +7283,7 @@
   "stake": 5.0,
   "days": 15,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 75.0,
   "profit": 54.16,
   "roi": 0.7221,
@@ -7872,6 +7872,45 @@
       "odds": -113,
       "result": "loss",
       "final": "80-70"
+     }
+    ]
+   },
+   {
+    "date": 20261210,
+    "result": "pending",
+    "profit": null,
+    "payout": 127.65,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Long Beach St. +13.5",
+      "odds": -103,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Coppin St. +1.5",
+      "odds": -123,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Lamar -1.5",
+      "odds": -109,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Vermont +4.5",
+      "odds": -106,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Austin Peay -7.5",
+      "odds": -109,
+      "result": "pending",
+      "final": null
      }
     ]
    }
