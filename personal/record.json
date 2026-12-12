@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T23:25:08Z",
+ "generated": "2026-12-12T07:25:32Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7297,14 +7297,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 16,
+  "days": 17,
   "won": 1,
-  "pending": 1,
-  "staked": 80.0,
-  "profit": 49.16,
-  "roi": 0.6145,
-  "legs_won": 45,
-  "legs": 80,
+  "pending": 0,
+  "staked": 85.0,
+  "profit": 44.16,
+  "roi": 0.5195,
+  "legs_won": 47,
+  "legs": 85,
   "history": [
    {
     "date": 20261122,
@@ -7932,40 +7932,40 @@
    },
    {
     "date": 20261211,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 135.01,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Purdue +2.5",
       "odds": -107,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "90-63"
      },
      {
       "bet": "Columbia -10.5",
       "odds": -106,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "88-82"
      },
      {
       "bet": "San Diego St. -14.5",
       "odds": -105,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "81-60"
      },
      {
       "bet": "Lamar +13.5",
       "odds": -112,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "117-90"
      },
      {
       "bet": "UC Irvine -11.5",
       "odds": -106,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "89-79"
      }
     ]
    }
