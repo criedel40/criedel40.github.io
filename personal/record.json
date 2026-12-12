@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:25:31Z",
+ "generated": "2026-12-12T23:25:31Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -160,56 +160,6 @@
       "pending": 0
      }
     },
-    "candidate: catboost-moneyline": {
-     "all": {
-      "bets": 326,
-      "wins": 186,
-      "losses": 139,
-      "pushes": 1,
-      "win_rate": 0.5723,
-      "units": -19.19,
-      "roi": -0.0589,
-      "clv": 0.001,
-      "clv_n": 326,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 326,
-      "wins": 186,
-      "losses": 139,
-      "pushes": 1,
-      "win_rate": 0.5723,
-      "units": -19.19,
-      "roi": -0.0589,
-      "clv": 0.001,
-      "clv_n": 326,
-      "pending": 0
-     }
-    },
     "candidate: neutral-under": {
      "all": {
       "bets": 243,
@@ -245,106 +195,6 @@
       "roi": -0.1522,
       "clv": 0.362,
       "clv_n": 243,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: dog-win": {
-     "all": {
-      "bets": 1,
-      "wins": 1,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": 1.0,
-      "units": 1.28,
-      "roi": 1.28,
-      "clv": -0.022,
-      "clv_n": 1,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 1,
-      "wins": 1,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": 1.0,
-      "units": 1.28,
-      "roi": 1.28,
-      "clv": -0.022,
-      "clv_n": 1,
-      "pending": 0
-     }
-    },
-    "candidate: bart-total-5": {
-     "all": {
-      "bets": 101,
-      "wins": 50,
-      "losses": 51,
-      "pushes": 0,
-      "win_rate": 0.495,
-      "units": -5.16,
-      "roi": -0.0511,
-      "clv": -0.03,
-      "clv_n": 101,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 101,
-      "wins": 50,
-      "losses": 51,
-      "pushes": 0,
-      "win_rate": 0.495,
-      "units": -5.16,
-      "roi": -0.0511,
-      "clv": -0.03,
-      "clv_n": 101,
       "pending": 0
      },
      "moneyline": {
@@ -460,56 +310,6 @@
       "pending": 0
      }
     },
-    "candidate: totals-model": {
-     "all": {
-      "bets": 91,
-      "wins": 47,
-      "losses": 44,
-      "pushes": 0,
-      "win_rate": 0.5165,
-      "units": -1.54,
-      "roi": -0.017,
-      "clv": 0.066,
-      "clv_n": 91,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 91,
-      "wins": 47,
-      "losses": 44,
-      "pushes": 0,
-      "win_rate": 0.5165,
-      "units": -1.54,
-      "roi": -0.017,
-      "clv": 0.066,
-      "clv_n": 91,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
     "candidate: totals-mix": {
      "all": {
       "bets": 24,
@@ -545,56 +345,6 @@
       "roi": 0.274,
       "clv": 0.542,
       "clv_n": 24,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: shift-spread": {
-     "all": {
-      "bets": 1,
-      "wins": 0,
-      "losses": 1,
-      "pushes": 0,
-      "win_rate": 0.0,
-      "units": -1.0,
-      "roi": -1.0,
-      "clv": 0.0,
-      "clv_n": 1,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 1,
-      "wins": 0,
-      "losses": 1,
-      "pushes": 0,
-      "win_rate": 0.0,
-      "units": -1.0,
-      "roi": -1.0,
-      "clv": 0.0,
-      "clv_n": 1,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
       "pending": 0
      },
      "moneyline": {
@@ -1510,156 +1260,6 @@
       "win_rate": 0.4881,
       "units": -38.33,
       "roi": -0.057,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: catboost-spread": {
-     "all": {
-      "bets": 201,
-      "wins": 129,
-      "losses": 72,
-      "pushes": 0,
-      "win_rate": 0.6418,
-      "units": 45.27,
-      "roi": 0.2252,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 201,
-      "wins": 129,
-      "losses": 72,
-      "pushes": 0,
-      "win_rate": 0.6418,
-      "units": 45.27,
-      "roi": 0.2252,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: agree-spread": {
-     "all": {
-      "bets": 1,
-      "wins": 1,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": 1.0,
-      "units": 0.91,
-      "roi": 0.9091,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 1,
-      "wins": 1,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": 1.0,
-      "units": 0.91,
-      "roi": 0.9091,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: catboost-moneyline": {
-     "all": {
-      "bets": 1414,
-      "wins": 827,
-      "losses": 587,
-      "pushes": 0,
-      "win_rate": 0.5849,
-      "units": 0.82,
-      "roi": 0.0006,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 1414,
-      "wins": 827,
-      "losses": 587,
-      "pushes": 0,
-      "win_rate": 0.5849,
-      "units": 0.82,
-      "roi": 0.0006,
       "clv": null,
       "clv_n": 0,
       "pending": 0
@@ -3634,156 +3234,6 @@
       "pending": 0
      }
     },
-    "candidate: catboost-spread": {
-     "all": {
-      "bets": 400,
-      "wins": 223,
-      "losses": 177,
-      "pushes": 0,
-      "win_rate": 0.5575,
-      "units": 25.73,
-      "roi": 0.0643,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 400,
-      "wins": 223,
-      "losses": 177,
-      "pushes": 0,
-      "win_rate": 0.5575,
-      "units": 25.73,
-      "roi": 0.0643,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: agree-spread": {
-     "all": {
-      "bets": 26,
-      "wins": 10,
-      "losses": 16,
-      "pushes": 0,
-      "win_rate": 0.3846,
-      "units": -6.91,
-      "roi": -0.2657,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 26,
-      "wins": 10,
-      "losses": 16,
-      "pushes": 0,
-      "win_rate": 0.3846,
-      "units": -6.91,
-      "roi": -0.2657,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: catboost-moneyline": {
-     "all": {
-      "bets": 1325,
-      "wins": 783,
-      "losses": 542,
-      "pushes": 0,
-      "win_rate": 0.5909,
-      "units": -8.96,
-      "roi": -0.0068,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 1325,
-      "wins": 783,
-      "losses": 542,
-      "pushes": 0,
-      "win_rate": 0.5909,
-      "units": -8.96,
-      "roi": -0.0068,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
     "candidate: neutral-under": {
      "all": {
       "bets": 684,
@@ -5724,106 +5174,6 @@
       "win_rate": 0.5036,
       "units": 1.22,
       "roi": 0.0018,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: catboost-spread": {
-     "all": {
-      "bets": 452,
-      "wins": 221,
-      "losses": 231,
-      "pushes": 0,
-      "win_rate": 0.4889,
-      "units": -31.68,
-      "roi": -0.0701,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 452,
-      "wins": 221,
-      "losses": 231,
-      "pushes": 0,
-      "win_rate": 0.4889,
-      "units": -31.68,
-      "roi": -0.0701,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     }
-    },
-    "candidate: catboost-moneyline": {
-     "all": {
-      "bets": 1668,
-      "wins": 999,
-      "losses": 669,
-      "pushes": 0,
-      "win_rate": 0.5989,
-      "units": -28.66,
-      "roi": -0.0172,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "spread": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "total": {
-      "bets": 0,
-      "wins": 0,
-      "losses": 0,
-      "pushes": 0,
-      "win_rate": null,
-      "units": 0,
-      "roi": null,
-      "clv": null,
-      "clv_n": 0,
-      "pending": 0
-     },
-     "moneyline": {
-      "bets": 1668,
-      "wins": 999,
-      "losses": 669,
-      "pushes": 0,
-      "win_rate": 0.5989,
-      "units": -28.66,
-      "roi": -0.0172,
       "clv": null,
       "clv_n": 0,
       "pending": 0
@@ -8117,5 +7467,25 @@
     ]
    }
   ]
+ },
+ "tease_parlays": {
+  "spreads": {
+   "days": 0,
+   "won": 0,
+   "pending": 0,
+   "est_profit": 0,
+   "legs_won": 0,
+   "legs": 0,
+   "history": []
+  },
+  "totals": {
+   "days": 0,
+   "won": 0,
+   "pending": 0,
+   "est_profit": 0,
+   "legs_won": 0,
+   "legs": 0,
+   "history": []
+  }
  }
 }
