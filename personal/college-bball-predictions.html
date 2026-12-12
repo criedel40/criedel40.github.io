@@ -871,6 +871,31 @@
         'Spread bets the sheet stakes go in first; the other legs are our spread picks that the public ratings back least. All at the 8:10 AM DraftKings prices. A fixed side bet, outside the bankroll rules; until both teams have 10 games it is expected to lose.';
       card.appendChild(note); box.appendChild(card);
     }
+    // The two teased parlays (12 Dec 2026, handoff 281): up to six legs, each leg teased; "pay at most" = our chance, the highest Predictions price with an edge
+    function renderTeaseParlay(p, title, box) {
+      if (!p) return;
+      const card = document.createElement('div'); card.className = 'parlay-card';
+      const h = document.createElement('div'); h.className = 'parlay-title'; card.appendChild(h);
+      if (!p.legs || !p.legs.length) { h.textContent = `${title}: ${p.note || 'none today'}`; box.appendChild(card); return; }
+      h.textContent = `${title} · ${p.legs.length} legs, each teased ${p.tease} points · $${p.stake.toFixed(0)}`;
+      const t = document.createElement('table'); t.className = 'prediction-table';
+      t.innerHTML = '<thead><tr><th>#</th><th>Bet</th><th>Game</th><th>Main line</th><th class="num">Our chance</th><th class="num">Pay at most</th></tr></thead>';
+      const tb = document.createElement('tbody');
+      p.legs.forEach((l, i) => {
+        const tr = document.createElement('tr');
+        const main = l.market === 'spread' ? (l.main_line > 0 ? '+' : '') + l.main_line.toFixed(1) : String(l.main_line);
+        [String(i + 1), l.bet, `${l.away} at ${l.home}`, main, (100 * l.p).toFixed(1) + '%', Math.floor(100 * l.p) + '\u00a2']
+          .forEach((c, j) => { const td = document.createElement('td'); if (j >= 4) td.className = 'num'; td.textContent = c; tr.appendChild(td); });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); card.appendChild(t);
+      const lad = document.createElement('div'); lad.className = 'parlay-note';
+      lad.textContent = 'Stop after: ' + (p.ladder || []).map(r => `${r.legs} legs ${(100 * r.p_all).toFixed(1)}% (~$${r.model_payout.toFixed(2)} on $${p.stake.toFixed(0)})`).join(' · ');
+      card.appendChild(lad);
+      const note = document.createElement('div'); note.className = 'parlay-note';
+      note.textContent = p.basis + '. Pay at most: skip a leg whose Predictions contract costs more. Payouts use typical DraftKings prices. A side bet, outside the bankroll rules.';
+      card.appendChild(note); box.appendChild(card);
+    }
     // Moneyline picks of the day: every moneyline the sheet staked first (25 Nov 2026), then filled to three with the two listed kinds (an underdog we have winning by 2+, a mid-size favourite we have beating the spread by 3+)
     function renderMlPicks(m, box) {
       if (!m) return;
@@ -950,6 +975,8 @@
       input.addEventListener('change', () => { const v = parseFloat(input.value); if (isFinite(v) && v >= 0) { sheetBankroll = v; try { localStorage.setItem('bball_bankroll', String(v)); } catch (e) {} renderSheet(key); } });
       box.appendChild(head);
       renderParlay(meta && meta.parlay, box);
+      renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.spreads, 'Teased spread parlay', box);
+      renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.totals, 'Teased totals parlay', box);
       renderMlPicks(meta && meta.ml_picks, box);
       if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing in this tier today.'; box.appendChild(e); return; }
       const t = document.createElement('table');
@@ -1004,6 +1031,13 @@
       const tabs = document.createElement('div'); tabs.className = 'tabs'; sec.appendChild(tabs);
       const body = document.createElement('div'); sec.appendChild(body);
       renderParlayRecord(rec.parlay, sec);
+      [['spreads', 'Teased spread parlay'], ['totals', 'Teased totals parlay']].forEach(([k, title]) => {
+        const r = rec.tease_parlays && rec.tease_parlays[k]; if (!r || !(r.days || r.pending)) return;
+        const h3 = document.createElement('h3'); h3.textContent = title; sec.appendChild(h3);
+        const sub = document.createElement('p'); sub.className = 'sub'; const est = r.est_profit;
+        sub.textContent = `From 13 Dec, $5 a day on the full parlay as listed. ${r.won} of ${r.days} day${r.days === 1 ? '' : 's'} hit; legs ${r.legs_won} of ${r.legs}; estimated result ${est >= 0 ? '+' : '\u2212'}$${Math.abs(est).toFixed(2)} at typical DraftKings prices` + (r.pending ? `; ${r.pending} pending.` : '.');
+        sec.appendChild(sub);
+      });
       const seasons = rec.seasons;
       const show = (i) => {
         tabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('active', i === j));
