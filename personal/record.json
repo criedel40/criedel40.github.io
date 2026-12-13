@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T23:25:31Z",
+ "generated": "2026-12-13T07:25:12Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6755,14 +6755,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 17,
+  "days": 18,
   "won": 1,
-  "pending": 1,
-  "staked": 85.0,
-  "profit": 44.16,
-  "roi": 0.5195,
-  "legs_won": 47,
-  "legs": 85,
+  "pending": 0,
+  "staked": 90.0,
+  "profit": 39.16,
+  "roi": 0.4351,
+  "legs_won": 50,
+  "legs": 90,
   "history": [
    {
     "date": 20261122,
@@ -7429,40 +7429,40 @@
    },
    {
     "date": 20261212,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 130.78,
-    "legs_won": 0,
+    "legs_won": 3,
     "legs": [
      {
       "bet": "SMU +1.5",
       "odds": -102,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "85-84"
      },
      {
       "bet": "Wisconsin +4.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "60-52"
      },
      {
       "bet": "Florida St. +5.5",
       "odds": -104,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "95-90"
      },
      {
       "bet": "DePaul +2.5",
       "odds": -113,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "86-84"
      },
      {
       "bet": "Fresno St. -1.5",
       "odds": -117,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "52-64"
      }
     ]
    }
