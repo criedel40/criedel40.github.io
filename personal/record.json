@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T07:25:08Z",
+ "generated": "2026-12-14T14:25:07Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6765,7 +6765,7 @@
   "stake": 5.0,
   "days": 19,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 95.0,
   "profit": 34.16,
   "roi": 0.3596,
@@ -7512,6 +7512,45 @@
       "final": "69-53"
      }
     ]
+   },
+   {
+    "date": 20261214,
+    "result": "pending",
+    "profit": null,
+    "payout": 110.22,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Denver +1.5",
+      "odds": -104,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Belmont +1.5",
+      "odds": -129,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Arizona St. +1.5",
+      "odds": -119,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "UC Davis -2.5",
+      "odds": -118,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Sacred Heart +6.5",
+      "odds": -116,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7519,7 +7558,7 @@
   "spreads": {
    "days": 1,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -5.0,
    "legs_won": 2,
    "legs": 6,
@@ -7560,13 +7599,40 @@
        "final": "86-48"
       }
      ]
+    },
+    {
+     "date": 20261214,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Denver +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Belmont +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Arizona St. +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "UC Davis +3.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ]
   },
   "totals": {
    "days": 1,
    "won": 1,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 85.63,
    "legs_won": 6,
    "legs": 6,
@@ -7605,6 +7671,43 @@
        "bet": "Over 132.5",
        "result": "win",
        "final": "76-57"
+      }
+     ]
+    },
+    {
+     "date": 20261214,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Over 133.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 138.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 151.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 170.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 126.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 136.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
