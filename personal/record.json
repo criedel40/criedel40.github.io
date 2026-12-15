@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T07:25:15Z",
+ "generated": "2026-12-15T14:25:15Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6773,7 +6773,7 @@
   "stake": 5.0,
   "days": 20,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 100.0,
   "profit": 29.16,
   "roi": 0.2916,
@@ -7559,6 +7559,45 @@
       "final": "85-89"
      }
     ]
+   },
+   {
+    "date": 20261215,
+    "result": "pending",
+    "profit": null,
+    "payout": 124.21,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "East Tennessee St. -7.5",
+      "odds": -110,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Milwaukee +4.5",
+      "odds": -108,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "St. Thomas -5.5",
+      "odds": -109,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Austin Peay +14.5",
+      "odds": -114,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Colorado -16.5",
+      "odds": -114,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7566,7 +7605,7 @@
   "spreads": {
    "days": 2,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -10.0,
    "legs_won": 5,
    "legs": 10,
@@ -7634,13 +7673,50 @@
        "final": "71-53"
       }
      ]
+    },
+    {
+     "date": 20261215,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "East Tennessee St. -1.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Milwaukee +10.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Austin Peay +20.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Stony Brook +25.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Indiana St. +17.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Pacific +7.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ]
   },
   "totals": {
    "days": 2,
    "won": 1,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 80.63,
    "legs_won": 8,
    "legs": 12,
@@ -7716,6 +7792,43 @@
        "bet": "Over 136.5",
        "result": "win",
        "final": "92-80"
+      }
+     ]
+    },
+    {
+     "date": 20261215,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Over 164.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 136.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 155.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 154.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 141.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 142.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
