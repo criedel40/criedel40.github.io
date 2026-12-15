@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T23:25:08Z",
+ "generated": "2026-12-15T07:25:15Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6771,14 +6771,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 19,
+  "days": 20,
   "won": 1,
-  "pending": 1,
-  "staked": 95.0,
-  "profit": 34.16,
-  "roi": 0.3596,
-  "legs_won": 51,
-  "legs": 95,
+  "pending": 0,
+  "staked": 100.0,
+  "profit": 29.16,
+  "roi": 0.2916,
+  "legs_won": 54,
+  "legs": 100,
   "history": [
    {
     "date": 20261122,
@@ -7523,40 +7523,40 @@
    },
    {
     "date": 20261214,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 110.22,
-    "legs_won": 0,
+    "legs_won": 3,
     "legs": [
      {
       "bet": "Denver +1.5",
       "odds": -104,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "89-78"
      },
      {
       "bet": "Belmont +1.5",
       "odds": -129,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "81-74"
      },
      {
       "bet": "Arizona St. +1.5",
       "odds": -119,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "83-81"
      },
      {
       "bet": "UC Davis -2.5",
       "odds": -118,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "71-53"
      },
      {
       "bet": "Sacred Heart +6.5",
       "odds": -116,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "85-89"
      }
     ]
    }
@@ -7564,12 +7564,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 1,
+   "days": 2,
    "won": 0,
-   "pending": 1,
-   "est_profit": -5.0,
-   "legs_won": 2,
-   "legs": 6,
+   "pending": 0,
+   "est_profit": -10.0,
+   "legs_won": 5,
+   "legs": 10,
    "history": [
     {
      "date": 20261213,
@@ -7610,40 +7610,40 @@
     },
     {
      "date": 20261214,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "legs": [
       {
        "bet": "Denver +7.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "89-78"
       },
       {
        "bet": "Belmont +7.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "81-74"
       },
       {
        "bet": "Arizona St. +7.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "83-81"
       },
       {
        "bet": "UC Davis +3.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "71-53"
       }
      ]
     }
    ]
   },
   "totals": {
-   "days": 1,
+   "days": 2,
    "won": 1,
-   "pending": 1,
-   "est_profit": 85.63,
-   "legs_won": 6,
-   "legs": 6,
+   "pending": 0,
+   "est_profit": 80.63,
+   "legs_won": 8,
+   "legs": 12,
    "history": [
     {
      "date": 20261213,
@@ -7684,38 +7684,38 @@
     },
     {
      "date": 20261214,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "legs": [
       {
        "bet": "Over 133.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "49-78"
       },
       {
        "bet": "Over 138.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "71-53"
       },
       {
        "bet": "Under 151.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "89-64"
       },
       {
        "bet": "Under 170.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "85-89"
       },
       {
        "bet": "Over 126.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "65-72"
       },
       {
        "bet": "Over 136.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "92-80"
       }
      ]
     }
