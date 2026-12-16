@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T07:25:18Z",
+ "generated": "2026-12-16T14:25:18Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6781,7 +6781,7 @@
   "stake": 5.0,
   "days": 21,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 105.0,
   "profit": 24.16,
   "roi": 0.2301,
@@ -7606,6 +7606,45 @@
       "final": "99-79"
      }
     ]
+   },
+   {
+    "date": 20261216,
+    "result": "pending",
+    "profit": null,
+    "payout": 121.72,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Texas -15.5",
+      "odds": -111,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Elon -2.5",
+      "odds": -115,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Troy +2.5",
+      "odds": -106,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Columbia -10.5",
+      "odds": -112,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Western Kentucky -14.5",
+      "odds": -116,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7613,7 +7652,7 @@
   "spreads": {
    "days": 3,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -15.0,
    "legs_won": 10,
    "legs": 16,
@@ -7718,13 +7757,50 @@
        "final": "55-52"
       }
      ]
+    },
+    {
+     "date": 20261216,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Troy +8.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Elon +3.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Columbia -4.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Texas -9.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Louisiana Monroe +15.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "South Florida +14.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ]
   },
   "totals": {
    "days": 3,
    "won": 1,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 75.63,
    "legs_won": 11,
    "legs": 18,
@@ -7837,6 +7913,43 @@
        "bet": "Over 142.5",
        "result": "win",
        "final": "94-64"
+      }
+     ]
+    },
+    {
+     "date": 20261216,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Under 139.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 165.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 160.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 151.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 149.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 157.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
