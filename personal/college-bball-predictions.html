@@ -896,6 +896,27 @@
       note.textContent = p.basis + '. Pay at most: skip a leg whose Predictions contract costs more. Payouts use typical DraftKings prices. A side bet, outside the bankroll rules.';
       card.appendChild(note); box.appendChild(card);
     }
+    // The better line at DraftKings (16 Dec 2026, handoff 286): sides where DraftKings' number beats the other books' median by 1+ point
+    function renderBetterLines(list, box) {
+      if (!list) return;
+      const card = document.createElement('div'); card.className = 'parlay-card';
+      const h = document.createElement('div'); h.className = 'parlay-title'; card.appendChild(h);
+      if (!list.length) { h.textContent = 'Better line at DraftKings: none today (no side 1+ point better than the other books)'; box.appendChild(card); return; }
+      h.textContent = `Better line at DraftKings · ${list.length} side${list.length === 1 ? '' : 's'} 1+ point better than the other books`;
+      const t = document.createElement('table'); t.className = 'prediction-table';
+      t.innerHTML = '<thead><tr><th>Bet</th><th>Game</th><th>Other books</th><th class="num">Better by</th><th class="num">DK price</th><th class="num">Fair %</th><th>Our pick?</th></tr></thead>';
+      const tb = document.createElement('tbody');
+      list.forEach(r => {
+        const tr = document.createElement('tr'); const odds = r.odds == null ? '\u2014' : (r.odds > 0 ? '+' : '') + r.odds;
+        [r.bet, `${r.away} at ${r.home}`, r.others, r.better_by.toFixed(1), odds + (r.price_pct == null ? '' : ` (${Math.round(100 * r.price_pct)}%)`), (100 * r.fair_pct).toFixed(1) + '%', r.our_pick ? 'yes' : '']
+          .forEach((c, j) => { const td = document.createElement('td'); if (j === 3 || j === 4 || j === 5) td.className = 'num'; td.textContent = c; tr.appendChild(td); });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); card.appendChild(t);
+      const note = document.createElement('div'); note.className = 'parlay-note';
+      note.textContent = 'Fair % = the chance this side wins at DraftKings\u2019 line if the other books\u2019 median is the fair line. On Predictions, a contract priced below the fair % is value. At the DraftKings sportsbook the better line usually comes at a worse price, so there it is information, not a bet. This season the better side beat the closing line by about +0.5 points (1-1.5 off) and +1 point (1.5+ off).';
+      card.appendChild(note); box.appendChild(card);
+    }
     // Moneyline picks of the day: every moneyline the sheet staked first (25 Nov 2026), then filled to three with the two listed kinds (an underdog we have winning by 2+, a mid-size favourite we have beating the spread by 3+)
     function renderMlPicks(m, box) {
       if (!m) return;
@@ -977,6 +998,7 @@
       renderParlay(meta && meta.parlay, box);
       renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.spreads, 'Teased spread parlay', box);
       renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.totals, 'Teased totals parlay', box);
+      renderBetterLines(meta && meta.better_lines, box);
       renderMlPicks(meta && meta.ml_picks, box);
       if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing in this tier today.'; box.appendChild(e); return; }
       const t = document.createElement('table');
