@@ -145,6 +145,16 @@
     .score-hist .dec{stroke:#c62828;stroke-width:1.5}
     .score-hist .dec-label{font-size:13px;fill:#c62828;font-weight:700}
     .score-hist .dec-band{fill:#c62828;fill-opacity:.06}
+    /* the KenPom framework's members over BART's bars (17 Dec 2026): an orange step outline, never filled */
+    .score-hist .kp-step{fill:none;stroke:#d9822b;stroke-width:2;stroke-linejoin:miter}
+    .score-hist .med-bart{fill:#1d5fb0}
+    .score-hist .med-kp{fill:#d9822b}
+    .score-hist .legend{font-size:14px;fill:#0b0b0b;font-weight:700}
+    .score-hist .legend-bart{fill:#2a78d6}
+    .score-hist .legend-kp{fill:none;stroke:#d9822b;stroke-width:2}
+    .score-hist .kp-text{fill:#b5651d}
+    .chart-tip .kp{color:#f3a65a}
+    .score-hist .kp-step,.score-hist .med-bart,.score-hist .med-kp,.score-hist .legend,.score-hist .legend-bart,.score-hist .legend-kp{pointer-events:none}
     /* markers and labels never intercept the pointer: the bars' hit targets beneath them keep the hover readout */
     .score-hist .dec-band,.score-hist .dec,.score-hist .dec-label,.score-hist .iqr-band,.score-hist .iqr,.score-hist .marker,.score-hist .marker-label,.score-hist .iqr-label,.score-hist .grid,.score-hist .axis,.score-hist .tick,.score-hist .caption,.score-hist .title,.score-hist .end-label{pointer-events:none}
     .sens-chart .grid,.sens-chart .zero,.sens-chart .tick,.sens-chart .title{pointer-events:none}
@@ -1514,17 +1524,57 @@
       const step = v > 2000 ? 500 : v > 400 ? 100 : v > 100 ? 50 : 10;
       return Math.max(step, Math.ceil(v / step) * step);
     }
+    // ---- the KenPom framework's ensemble on the same charts (17 Dec 2026, display only): the Histogram block's optional "KP"
+    //      entry holds its member counts on the SAME bins.  Drawn as an orange step outline over BART's blue bars, both scaled to
+    //      share of members so the heights compare; each model's median is a small triangle under the axis in its own colour.
+    //      No KP entry, or counts that do not line up with the bars: BART alone, exactly as before.
+    const KP_ROW = 14;   // the extra strip under the axis that holds the two median triangles
+    function kpCounts(kp, key, bart) {
+      const c = kp && (key === 'home' || key === 'away' ? kp[key] : kp[key] && kp[key].counts);
+      return Array.isArray(c) && Array.isArray(bart) && c.length === bart.length ? c : null;
+    }
+    function kpStep(counts, scale, x0, slot, base, plotH, yMax, parent) {
+      let d = `M${x0},${base}`;
+      counts.forEach((c, i) => { const y = base - plotH * c * scale / yMax; d += ` L${x0 + i * slot},${y} L${x0 + (i + 1) * slot},${y}`; });
+      d += ` L${x0 + counts.length * slot},${base}`;
+      return svgEl('path', { d: d, class: 'kp-step' }, parent);
+    }
+    function medianMarks(xBart, xKp, base, parent) {   // two rows of small upward triangles: BART, then KenPom
+      const tri = (x, y, cls) => svgEl('path', { d: `M${x},${y} L${x - 5},${y + 7} L${x + 5},${y + 7} Z`, class: cls }, parent);
+      if (xBart !== null) tri(xBart, base + 2, 'med-bart');
+      if (xKp !== null) tri(xKp, base + 9, 'med-kp');
+    }
+    function chartLegend(svg, W) {
+      // fixed slots: the svg is not on the page yet, so its text cannot be measured here
+      const g = svgEl('g', {}, svg); const x = W - 560, y = 20;
+      svgEl('rect', { x: x, y: y - 11, width: 16, height: 12, rx: 2, class: 'legend-bart' }, g);
+      svgText(x + 22, y, 'Our model \u00b7 BART inputs', 'legend', 'start', g);
+      svgEl('rect', { x: x + 228, y: y - 11, width: 16, height: 12, class: 'legend-kp' }, g);
+      svgText(x + 250, y, 'Our model \u00b7 KenPom inputs', 'legend', 'start', g);
+      svgText(W - 12, y, '\u25b2 median', 'legend', 'end', g);
+      return g;
+    }
+    function kpShareText(t, share) {   // "(85%" + orange " 83%" + ")" in a title
+      const s = document.createElementNS(SVG_NS, 'tspan'); s.setAttribute('class', 'kp-text'); s.textContent = ` ${Math.round(100 * share)}%`;
+      t.appendChild(s); t.appendChild(document.createTextNode(')'));
+    }
     function buildHistogram(hist, homeName, awayName) {
-      const W = 920, H = 430, left = 64, gap = 54, top = 74, bottom = 56;
+      const kp = hist.KP && kpCounts(hist.KP, 'home', hist.home) && kpCounts(hist.KP, 'away', hist.away) ? hist.KP : null;
+      const extra = kp ? KP_ROW : 0;
+      const W = 920, H = 430 + extra, left = 64, gap = 54, top = 74, bottom = 56 + extra;
       const panelW = (W - left - gap - 12) / 2, plotH = H - top - bottom, base = top + plotH;
       const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', class: 'score-hist' });
-      svg.setAttribute('aria-label', `Score distributions for ${homeName} (home) and ${awayName} (away)`);
-      const yMax = niceCeil(Math.max(...hist.home, ...hist.away, 1)) / 0.82;  // bars top out at 82% of the plot; the label rows own the rest
+      svg.setAttribute('aria-label', `Score distributions for ${homeName} (home) and ${awayName} (away)` + (kp ? ', BART-input and KenPom-input models' : ''));
       const start = Number(hist.start), members = Number(hist.members) || 1;
+      const kpMembers = kp ? (Number(kp.members) || members) : members, kpScale = members / kpMembers;   // KenPom counts in BART-member units
+      const yMax = niceCeil(Math.max(...hist.home, ...hist.away, ...(kp ? kp.home.concat(kp.away).map(c => c * kpScale) : []), 1)) / 0.82;  // bars top out at 82% of the plot; the label rows own the rest
       const panels = [
-        { label: 'Home', name: homeName, counts: hist.home, sum: hist.homeSummary || {}, share: hist.homeWinShare, x0: left },
-        { label: 'Away', name: awayName, counts: hist.away, sum: hist.awaySummary || {}, share: hist.homeWinShare === undefined ? undefined : 1 - hist.homeWinShare, x0: left + panelW + gap }
+        { label: 'Home', name: homeName, counts: hist.home, sum: hist.homeSummary || {}, share: hist.homeWinShare, x0: left,
+          kp: kp && kp.home, kpSum: (kp && kp.homeSummary) || {}, kpShare: kp ? kp.homeWinShare : undefined },
+        { label: 'Away', name: awayName, counts: hist.away, sum: hist.awaySummary || {}, share: hist.homeWinShare === undefined ? undefined : 1 - hist.homeWinShare, x0: left + panelW + gap,
+          kp: kp && kp.away, kpSum: (kp && kp.awaySummary) || {}, kpShare: kp && kp.homeWinShare !== undefined ? 1 - kp.homeWinShare : undefined }
       ];
+      if (kp) chartLegend(svg, W);
       panels.forEach((p, pi) => {
         const n = p.counts.length, slot = panelW / n, barW = Math.max(1, Math.min(24, slot - 2));
         // recessive gridlines with tick labels on the left panel only (shared scale)
@@ -1542,7 +1592,8 @@
           const x = p.x0 + i * slot + (slot - barW) / 2, h = plotH * c / yMax, y = base - h, r = Math.min(4, barW / 2, h);
           const g = svgEl('g', { class: 'slot' }, svg);
           const score = start + i;
-          attachTip(g, () => `<strong>${score} points</strong> <span class="muted">${p.name}</span><br>${c.toLocaleString()} members (${(100 * c / members).toFixed(1)}%)<br><span class="muted">P(score &le; ${score}) = ${(100 * cum[i] / members).toFixed(1)}%, P(score &ge; ${score}) = ${(100 * (members - (i > 0 ? cum[i - 1] : 0)) / members).toFixed(1)}%</span>`);
+          attachTip(g, () => `<strong>${score} points</strong> <span class="muted">${p.name}</span><br>${p.kp ? 'BART inputs: ' : ''}${c.toLocaleString()} members (${(100 * c / members).toFixed(1)}%)<br><span class="muted">P(score &le; ${score}) = ${(100 * cum[i] / members).toFixed(1)}%, P(score &ge; ${score}) = ${(100 * (members - (i > 0 ? cum[i - 1] : 0)) / members).toFixed(1)}%</span>`
+            + (p.kp ? `<br><span class="kp">KenPom inputs: ${Number(p.kp[i]).toLocaleString()} members (${(100 * p.kp[i] / kpMembers).toFixed(1)}%)</span>` : ''));
           if (h > 0) {
             const d = r > 0
               ? `M${x},${base} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + barW - r},${y} Q${x + barW},${y} ${x + barW},${y + r} L${x + barW},${base} Z`
@@ -1551,13 +1602,18 @@
           }
           svgEl('rect', { x: p.x0 + i * slot, y: top, width: slot, height: plotH, fill: 'transparent' }, g);  // hit target = the whole slot
         });
+        if (p.kp) {
+          kpStep(p.kp, kpScale, p.x0, slot, base, plotH, yMax, svg);
+          const xm = v => (v === undefined ? null : p.x0 + (v - start + 0.5) * slot);
+          medianMarks(xm(p.sum.median), xm(p.kpSum.median), base, svg);
+        }
         // x ticks every 10 points
         for (let v = Math.ceil(start / 10) * 10; v < start + n; v += 10) {
           const x = p.x0 + (v - start + 0.5) * slot;
           svgEl('line', { x1: x, x2: x, y1: base, y2: base + 4, class: 'axis' }, svg);
-          svgText(x, base + 20, String(v), 'tick', 'middle', svg);
+          svgText(x, base + 20 + extra, String(v), 'tick', 'middle', svg);
         }
-        svgText(p.x0 + panelW / 2, base + 40, 'Score', 'tick', 'middle', svg);
+        svgText(p.x0 + panelW / 2, base + 40 + extra, 'Score', 'tick', 'middle', svg);
         // 10th-90th percentile range: a faint red band and dashed red lines (behind the interquartile band)
         if (p.sum.p10 !== undefined && p.sum.p90 !== undefined) {
           const x10 = p.x0 + (p.sum.p10 - start) * slot, x90 = p.x0 + (p.sum.p90 - start + 1) * slot;
@@ -1584,8 +1640,12 @@
           svgEl('line', { x1: xm, x2: xm, y1: top + 16, y2: base, class: 'marker', 'stroke-dasharray': '3 3' }, svg);
           svgText(xm, top + 13, `median ${p.sum.median}`, 'marker-label', 'middle', svg);
         }
-        const share = p.share === undefined ? '' : ` (${Math.round(100 * p.share)}%)`;
-        svgText(p.x0, top - 30, `${p.label}: ${p.name}${share}`, 'title', 'start', svg);
+        if (p.kp && p.share !== undefined && p.kpShare !== undefined) {   // win shares: BART inputs, then KenPom inputs in orange
+          kpShareText(svgText(p.x0, top - 30, `${p.label}: ${p.name} (${Math.round(100 * p.share)}%`, 'title', 'start', svg), p.kpShare);
+        } else {
+          const share = p.share === undefined ? '' : ` (${Math.round(100 * p.share)}%)`;
+          svgText(p.x0, top - 30, `${p.label}: ${p.name}${share}`, 'title', 'start', svg);
+        }
       });
       svgText(16, top + plotH / 2, 'members', 'tick', 'middle', svg).setAttribute('transform', `rotate(-90 16 ${top + plotH / 2})`);
       return svg;
@@ -1593,11 +1653,15 @@
     
     // ---- margin and total distributions: two panels, each with its own range and y scale
     function buildMarginTotal(hist, homeName, awayName) {
-      const W = 920, H = 430, left = 64, gap = 72, top = 74, bottom = 56;
+      const kp = hist.KP && kpCounts(hist.KP, 'margin', hist.margin && hist.margin.counts) && kpCounts(hist.KP, 'total', hist.total && hist.total.counts) ? hist.KP : null;
+      const extra = kp ? KP_ROW : 0;
+      const W = 920, H = 430 + extra, left = 64, gap = 72, top = 74, bottom = 56 + extra;
       const panelW = (W - left - gap - 20) / 2, plotH = H - top - bottom, base = top + plotH;
       const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', class: 'score-hist' });
       svg.setAttribute('aria-label', `Margin and total distributions for ${homeName} versus ${awayName}`);
       const members = Number(hist.members) || 1;
+      const kpMembers = kp ? (Number(kp.members) || members) : members, kpScale = members / kpMembers;
+      if (kp) chartLegend(svg, W);
       const panels = [
         { key: 'margin', title: 'Margin', unit: 'margin', axis: null, signed: true, x0: left },
         { key: 'total', title: 'Total points', unit: 'total', axis: 'Total (points)', signed: false, x0: left + panelW + gap }
@@ -1606,8 +1670,9 @@
         const block = hist[p.key];
         if (!block || !block.counts || !block.counts.length) return;
         const counts = block.counts, sum = block.summary || {}, start = Number(block.start);
+        const kpc = kp ? kp[p.key].counts : null, kpSum = (kp && kp[p.key].summary) || {};
         const n = counts.length, slot = panelW / n, barW = Math.max(1, Math.min(24, slot - 2));
-        const yMax = niceCeil(Math.max(...counts, 1)) / 0.82, yTop = yMax * 0.82;
+        const yMax = niceCeil(Math.max(...counts, ...(kpc ? kpc.map(c => c * kpScale) : []), 1)) / 0.82, yTop = yMax * 0.82;
         const fmt = v => (p.signed && v > 0 ? '+' + v : String(v));
         const xAt = v => p.x0 + (v - start + 0.5) * slot;
         for (let k = 0; k <= 4; k++) {
@@ -1622,7 +1687,8 @@
           const g = svgEl('g', { class: 'slot' }, svg);
           const shown = fmt(start + i);
           const below = 100 * cum[i] / members, above = 100 * (members - (i > 0 ? cum[i - 1] : 0)) / members;
-          attachTip(g, () => `<strong>${shown} ${p.unit}</strong><br>${c.toLocaleString()} members (${(100 * c / members).toFixed(1)}%)<br><span class="muted">P(&le; ${shown}) = ${below.toFixed(1)}%, P(&ge; ${shown}) = ${above.toFixed(1)}%</span>`);
+          attachTip(g, () => `<strong>${shown} ${p.unit}</strong><br>${kpc ? 'BART inputs: ' : ''}${c.toLocaleString()} members (${(100 * c / members).toFixed(1)}%)<br><span class="muted">P(&le; ${shown}) = ${below.toFixed(1)}%, P(&ge; ${shown}) = ${above.toFixed(1)}%</span>`
+            + (kpc ? `<br><span class="kp">KenPom inputs: ${Number(kpc[i]).toLocaleString()} members (${(100 * kpc[i] / kpMembers).toFixed(1)}%)</span>` : ''));
           if (h > 0) {
             const d = r > 0
               ? `M${x},${base} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + barW - r},${y} Q${x + barW},${y} ${x + barW},${y + r} L${x + barW},${base} Z`
@@ -1631,22 +1697,26 @@
           }
           svgEl('rect', { x: p.x0 + i * slot, y: top, width: slot, height: plotH, fill: 'transparent' }, g);
         });
+        if (kpc) {
+          kpStep(kpc, kpScale, p.x0, slot, base, plotH, yMax, svg);
+          medianMarks(sum.median === undefined ? null : xAt(sum.median), kpSum.median === undefined ? null : xAt(kpSum.median), base, svg);
+        }
         const step = n > 50 ? 20 : 10;
         for (let v = Math.ceil(start / step) * step; v < start + n; v += step) {
           const x = xAt(v);
           svgEl('line', { x1: x, x2: x, y1: base, y2: base + 4, class: 'axis' }, svg);
-          svgText(x, base + 20, fmt(v), 'tick', 'middle', svg);
+          svgText(x, base + 20 + extra, fmt(v), 'tick', 'middle', svg);
         }
         if (p.axis) {
-          svgText(p.x0 + panelW / 2, base + 40, p.axis, 'tick', 'middle', svg);
+          svgText(p.x0 + panelW / 2, base + 40 + extra, p.axis, 'tick', 'middle', svg);
         } else {   // the margin axis says who is winning at each end instead of naming the subtraction
           // full team names where they fit; the pair shares one panel, so shrink the type rather than
           // clip a name, and only truncate past what any school is actually called
           const end = n => (n || '').length > 24 ? n.slice(0, 23) + '\u2026' : n;
           const lA = `\u25c0 ${end(awayName)} wins`, lH = `${end(homeName)} wins \u25b6`;
           const fs = Math.max(10.5, Math.min(15, 15 * (panelW - 12) / (0.56 * 15 * (lA.length + lH.length))));
-          svgText(p.x0, base + 42, lA, 'end-label', 'start', svg).setAttribute('font-size', fs.toFixed(1));
-          svgText(p.x0 + panelW, base + 42, lH, 'end-label', 'end', svg).setAttribute('font-size', fs.toFixed(1));
+          svgText(p.x0, base + 42 + extra, lA, 'end-label', 'start', svg).setAttribute('font-size', fs.toFixed(1));
+          svgText(p.x0 + panelW, base + 42 + extra, lH, 'end-label', 'end', svg).setAttribute('font-size', fs.toFixed(1));
         }
         if (sum.p10 !== undefined && sum.p90 !== undefined) {
           const x10 = p.x0 + (sum.p10 - start) * slot, x90 = p.x0 + (sum.p90 - start + 1) * slot;
@@ -1668,8 +1738,13 @@
           svgEl('line', { x1: xAt(sum.median), x2: xAt(sum.median), y1: top + 16, y2: base, class: 'marker', 'stroke-dasharray': '3 3' }, svg);
           svgText(xAt(sum.median), top + 13, `median ${fmt(sum.median)}`, 'marker-label', 'middle', svg);
         }
-        const share = p.signed && hist.homeWinShare !== undefined ? ` \u2014 home wins ${Math.round(100 * hist.homeWinShare)}%` : '';
-        svgText(p.x0, top - 30, p.title + share, 'title', 'start', svg);
+        if (p.signed && kp && hist.homeWinShare !== undefined && kp.homeWinShare !== undefined) {   // BART inputs, then KenPom inputs in orange
+          const t = svgText(p.x0, top - 30, `${p.title} \u2014 home wins ${Math.round(100 * hist.homeWinShare)}%`, 'title', 'start', svg);
+          const s2 = document.createElementNS(SVG_NS, 'tspan'); s2.setAttribute('class', 'kp-text'); s2.textContent = ` ${Math.round(100 * kp.homeWinShare)}%`; t.appendChild(s2);
+        } else {
+          const share = p.signed && hist.homeWinShare !== undefined ? ` \u2014 home wins ${Math.round(100 * hist.homeWinShare)}%` : '';
+          svgText(p.x0, top - 30, p.title + share, 'title', 'start', svg);
+        }
       });
       svgText(16, top + plotH / 2, 'members', 'tick', 'middle', svg).setAttribute('transform', `rotate(-90 16 ${top + plotH / 2})`);
       return svg;
