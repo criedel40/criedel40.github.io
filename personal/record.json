@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T07:25:09Z",
+ "generated": "2026-12-17T14:25:08Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7710,7 +7710,7 @@
   "spreads": {
    "days": 4,
    "won": 1,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 15.16,
    "legs_won": 16,
    "legs": 22,
@@ -7852,13 +7852,40 @@
        "final": "89-77"
       }
      ]
+    },
+    {
+     "date": 20261217,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Green Bay +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "UC Davis +0.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Murray St. -3.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "North Carolina A&T +13.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ]
   },
   "totals": {
    "days": 4,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -20.0,
    "legs_won": 11,
    "legs": 22,
@@ -7998,6 +8025,38 @@
        "bet": "Over 137.5",
        "result": "win",
        "final": "73-85"
+      }
+     ]
+    },
+    {
+     "date": 20261217,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Over 158.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 143.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 142.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 140.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 140.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
