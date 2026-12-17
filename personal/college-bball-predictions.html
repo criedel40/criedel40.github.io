@@ -187,6 +187,10 @@
     .parlay-legs{margin:.25rem 0 .35rem 1.25rem;padding:0}
     .parlay-legs li{margin:.1rem 0}
     .parlay-note{font-size:.85em;opacity:.8}
+    .night-card{margin:.5rem .75rem .75rem;padding:.6rem .8rem .2rem;border:1px solid rgba(128,128,128,.35);border-left:4px solid #3b3f8f;border-radius:6px;background:#f7f7fc}
+    .night-card>.parlay-card{margin:.5rem 0 .6rem;background:#fff}
+    .night-card .gain-good{color:#1b7f3b}
+    .night-card .gain-bad{color:#c62828}
     .plays-title{font-weight:700;color:#0b0b0b;font-size:1.05rem;margin-right:auto}
     .plays-head label{color:#555;font-weight:700;font-size:.9rem}
     .plays-head input{width:7rem;padding:.3rem .5rem;border:1px solid #cfd6e0;border-radius:6px;font-size:.95rem;font-variant-numeric:tabular-nums;text-align:right}
@@ -889,15 +893,20 @@
       if (!p.legs || !p.legs.length) { h.textContent = `${title}: ${p.note || 'none today'}`; box.appendChild(card); return; }
       h.textContent = `${title} · ${p.legs.length} legs, each teased ${p.tease} points · $${p.stake.toFixed(0)}`;
       const t = document.createElement('table'); t.className = 'prediction-table';
-      t.innerHTML = '<thead><tr><th>#</th><th>Bet</th><th>Game</th><th>Main line</th><th class="num">Our chance</th><th class="num">Market fair</th><th class="num">Pay at most</th></tr></thead>';
+      const amCol = p.legs.some(l => 'am_main_line' in l);   // the night card's legs carry the 8 AM main line (17 Dec 2026)
+      t.innerHTML = '<thead><tr><th>#</th><th>Bet</th><th>Game</th><th>Main line</th>' + (amCol ? '<th>8 AM main</th>' : '') + '<th class="num">Our chance</th><th class="num">Market fair</th><th class="num">Pay at most</th></tr></thead>';
       const tb = document.createElement('tbody');
+      const mainText = (l, v) => l.market === 'spread' ? (v > 0 ? '+' : '') + Number(v).toFixed(1) : String(v);
       p.legs.forEach((l, i) => {
         const tr = document.createElement('tr');
-        const main = l.market === 'spread' ? (l.main_line > 0 ? '+' : '') + l.main_line.toFixed(1) : String(l.main_line);
+        const main = mainText(l, l.main_line);
         const mf = l.market_fair == null ? null : l.market_fair;
         const most = Math.floor(100 * (mf == null ? l.p : Math.min(l.p, mf)));       // pay at most = the lower of our chance and the market's fair %
-        [String(i + 1), l.bet, `${l.away} at ${l.home}`, main, (100 * l.p).toFixed(1) + '%', mf == null ? '\u2014' : (100 * mf).toFixed(1) + '%', most + '\u00a2']
-          .forEach((c, j) => { const td = document.createElement('td'); if (j >= 4) td.className = 'num'; td.textContent = c; tr.appendChild(td); });
+        const cells = [String(i + 1), l.bet, `${l.away} at ${l.home}`, main];
+        if (amCol) cells.push(l.am_main_line == null ? '\u2014' : mainText(l, l.am_main_line));
+        cells.push((100 * l.p).toFixed(1) + '%', mf == null ? '\u2014' : (100 * mf).toFixed(1) + '%', most + '\u00a2');
+        const firstNum = amCol ? 5 : 4;
+        cells.forEach((c, j) => { const td = document.createElement('td'); if (j >= firstNum) td.className = 'num'; td.textContent = c; tr.appendChild(td); });
         tb.appendChild(tr);
       });
       t.appendChild(tb); card.appendChild(t);
@@ -907,6 +916,47 @@
       const note = document.createElement('div'); note.className = 'parlay-note';
       note.textContent = p.basis + '. Market fair = the leg\u2019s chance by the other books\u2019 median line. Pay at most = the lower of our chance and the market fair: skip a leg whose Predictions contract costs more. Payouts use typical DraftKings prices. A side bet, outside the bankroll rules.';
       card.appendChild(note); box.appendChild(card);
+    }
+    // The night card (17 Dec 2026, owner): the 1 AM sheet's spread picks and teased legs at the 1 AM DraftKings line.  DISPLAY ONLY:
+    // not the bet of record (the ledger, stakes and grading use the 8:10 AM sheet).  Rebuilt from the 1 AM sheet at every publish, so it
+    // stays all day; once the 8 AM sheet exists each pick shows its 8 AM line beside the 1 AM one.
+    function renderNightCard(n, box) {
+      if (!n) return;
+      const wrap = document.createElement('div'); wrap.className = 'night-card';
+      const h = document.createElement('div'); h.className = 'parlay-title'; wrap.appendChild(h);
+      const when = n.sheet_generated ? new Date(n.sheet_generated).toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) : '1 AM';
+      h.textContent = `Night card \u2014 1 AM lines (bet before they move) \u00b7 sheet of ${when} CT`;
+      const picks = n.picks || [];
+      const sign = v => (v > 0 ? '+' : '') + Number(v).toFixed(1);
+      const price = o => o == null ? '\u2014' : (o > 0 ? '+' : '') + o;
+      if (!picks.length) {
+        const e = document.createElement('div'); e.className = 'parlay-note'; e.textContent = 'No spread pick (BET or LEAN) on the 1 AM sheet.'; wrap.appendChild(e);
+      } else {
+        const t = document.createElement('table'); t.className = 'prediction-table';
+        t.innerHTML = '<thead><tr><th>Bet at 1 AM</th><th>Game</th><th class="num">Odds</th><th class="num">Lean</th><th>Rec (1 AM)</th><th>8 AM line</th><th>Line since</th></tr></thead>';
+        const tb = document.createElement('tbody');
+        picks.forEach(r => {
+          const tr = document.createElement('tr');
+          const rec = r.staked ? 'BET' : r.tier === 'BET' ? 'BET \u00b7 no stake' : 'LEAN';
+          const am = r.am_line == null ? (n.morning_sheet ? 'off the board' : 'after 8:10') : `${sign(r.am_line)} (${price(r.am_odds)})` + (r.am_tier && r.am_tier !== r.tier ? ` \u00b7 8 AM: ${r.am_tier}` : '');
+          let gain = '\u2014', cls = '';
+          if (r.line_gain != null) {
+            gain = r.line_gain === 0 ? 'same' : r.line_gain > 0 ? `1 AM better by ${r.line_gain.toFixed(1)}` : `8 AM better by ${(-r.line_gain).toFixed(1)}`;
+            cls = r.line_gain > 0 ? 'gain-good' : r.line_gain < 0 ? 'gain-bad' : '';
+          }
+          [r.bet, `${r.away} at ${r.home}`, price(r.odds), r.lean == null ? '\u2014' : r.lean.toFixed(1), rec, am, gain].forEach((c, j) => {
+            const td = document.createElement('td'); if (j === 2 || j === 3) td.className = 'num'; if (j === 6 && cls) td.className = cls; td.textContent = c; tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+        t.appendChild(tb); wrap.appendChild(t);
+      }
+      const tp = n.tease_parlays || {};
+      renderTeaseParlay(tp.spreads, 'Night card \u00b7 teased spreads (1 AM lines)', wrap);
+      renderTeaseParlay(tp.totals, 'Night card \u00b7 teased totals (1 AM lines)', wrap);
+      const note = document.createElement('div'); note.className = 'parlay-note'; note.style.paddingBottom = '.5rem';
+      note.textContent = 'Display only: this is NOT the bet of record. The ledger, the stakes and the grading use the 8:10 AM sheet. Rec is what the 1 AM sheet said; "BET \u00b7 no stake" = a rule-grade pick the sheet did not stake (e.g. a team under 10 games). This season the 1 AM line has carried almost twice the closing-line value of the 8 AM line (+0.58 v +0.33 points).';
+      wrap.appendChild(note); box.appendChild(wrap);
     }
     // The better line at DraftKings (16 Dec 2026, handoff 286): sides where DraftKings' number beats the other books' median by 1+ point
     function renderBetterLines(list, box) {
@@ -1008,6 +1058,7 @@
       const input = document.createElement('input'); input.type = 'number'; input.min = '0'; input.step = '50'; input.inputMode = 'decimal'; input.id = 'bankroll-input'; input.value = String(sheetBankroll); label.appendChild(input);
       input.addEventListener('change', () => { const v = parseFloat(input.value); if (isFinite(v) && v >= 0) { sheetBankroll = v; try { localStorage.setItem('bball_bankroll', String(v)); } catch (e) {} renderSheet(key); } });
       box.appendChild(head);
+      renderNightCard(meta && meta.night_card, box);
       renderParlay(meta && meta.parlay, box);
       renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.spreads, 'Teased spread parlay', box);
       renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.totals, 'Teased totals parlay', box);
