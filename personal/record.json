@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T07:25:30Z",
+ "generated": "2026-12-19T14:25:30Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6855,7 +6855,7 @@
   "stake": 5.0,
   "days": 23,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 115.0,
   "profit": 14.16,
   "roi": 0.1231,
@@ -7758,6 +7758,45 @@
       "final": "68-75"
      }
     ]
+   },
+   {
+    "date": 20261219,
+    "result": "pending",
+    "profit": null,
+    "payout": 111.52,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Butler -7.5",
+      "odds": -115,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "St. Bonaventure -14.5",
+      "odds": -118,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Creighton -5.5",
+      "odds": -114,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Clemson +8.5",
+      "odds": -116,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Tulsa +12.5",
+      "odds": -118,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7765,7 +7804,7 @@
   "spreads": {
    "days": 6,
    "won": 1,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 5.16,
    "legs_won": 22,
    "legs": 32,
@@ -7971,13 +8010,50 @@
        "final": "88-83"
       }
      ]
+    },
+    {
+     "date": 20261219,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Denver +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Tulsa +18.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Creighton +0.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Liberty +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Southeastern Louisiana +7.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Alabama A&M +19.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ]
   },
   "totals": {
    "days": 6,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -30.0,
    "legs_won": 17,
    "legs": 33,
@@ -8186,6 +8262,43 @@
        "bet": "Over 133.5",
        "result": "loss",
        "final": "60-68"
+      }
+     ]
+    },
+    {
+     "date": 20261219,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Over 137.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 160.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 173.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 138.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 142.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 146.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
