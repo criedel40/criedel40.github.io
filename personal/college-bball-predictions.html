@@ -182,6 +182,9 @@
     .rec-why{display:block;font-size:.72rem;color:#777;margin-top:.2rem;line-height:1.15;white-space:normal}
     .plays{max-width:1000px;margin:0 auto 1rem;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow-x:auto;border-top:4px solid #1b7f3b}
     .plays-head{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.75rem .75rem .25rem}
+    .more-card{margin:.5rem .75rem;border:1px solid rgba(128,128,128,.35);border-radius:6px;padding:.1rem .6rem}
+    .more-card>summary{cursor:pointer;font-weight:700;padding:.5rem .2rem;min-height:44px;display:flex;align-items:center}
+    .more-card>.parlay-card,.more-card>.night-card{margin:.25rem 0 .6rem}
     .parlay-card{margin:.5rem .75rem .75rem;padding:.6rem .8rem;border:1px solid rgba(128,128,128,.35);border-left:4px solid #b8860b;border-radius:6px}
     .parlay-title{font-weight:700;margin-bottom:.25rem}
     .parlay-legs{margin:.25rem 0 .35rem 1.25rem;padding:0}
@@ -483,7 +486,7 @@
         }
         const legend = document.createElement('p');
         legend.style.cssText = 'text-align:center;color:#666;font-size:.9rem;margin:0 0 1rem 0';
-        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games (5 for a totals-mix under, from 2 Dec), and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> a signal we track but never bet, with the reason &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 24 Nov 2026 every staked spread bet is quarter size, at any stage of the season, and the half-stake rule for the two runs is off: on three more past seasons the spread rule won about 51.5%, not the 56% it was chosen on. From 25 Nov 2026 one total is staked: the totals mix (three total forecasts weighed against the line) when it lands 1.5 or more points UNDER the DraftKings total and both teams have 5 games (10 before 2 Dec), at quarter size with no more than 5% of the bankroll a day. Its overs are tracked, not staked: on eight past seasons it was not built on, the unders won 56.5% and the overs 50.7%. The parlay of the day is a fixed $5 outside these rules.';
+        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs): lean 3+ points against the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). Teased parlays, the night card and the $5 parlay are optional side bets outside these rules.';
         toolbar.appendChild(legend);
         // Show the actionable games first: BET, then LEAN, then PASS, then games without a market
         const tierRank = { BET: 0, LEAN: 1, PASS: 2 };
@@ -826,7 +829,7 @@
       if (stakedRow || r.selected) return { label: 'BET', cls: 'BET', why: '', rank: 0 };
       const mixUnder = r.market === 'Total' && /^Under /.test(String(r.bet || '')) && /totals mix/.test(String(r.track || ''));
       if (r.market === 'Spread' && r.rec === 'BET') return { label: 'BET', cls: 'BET', why: 'no stake yet: both teams need 10 games', rank: 1 };
-      if (mixUnder) return { label: 'BET', cls: 'BET', why: 'no stake yet: a team has too few games', rank: 1 };
+      if (mixUnder) return { label: 'NO BET', cls: 'PASS', why: 'totals-mix unders: stakes paused (17 Dec)', rank: 2 };   // paused by the user, handoff 298
       if (r.rec === 'BET') return { label: 'NO BET', cls: 'PASS', why: r.market === 'Total' ? 'our own total is 3+ from the line: tracked, never bet' : 'tracked, not a bet our rules make', rank: 2 };
       if (r.rec === 'LEAN') return { label: 'NO BET', cls: 'PASS', why: 'lean only', rank: 3 };
       if (r.track) return { label: 'NO BET', cls: 'PASS', why: 'tracked only', rank: 4 };
@@ -1058,55 +1061,74 @@
       const input = document.createElement('input'); input.type = 'number'; input.min = '0'; input.step = '50'; input.inputMode = 'decimal'; input.id = 'bankroll-input'; input.value = String(sheetBankroll); label.appendChild(input);
       input.addEventListener('change', () => { const v = parseFloat(input.value); if (isFinite(v) && v >= 0) { sheetBankroll = v; try { localStorage.setItem('bball_bankroll', String(v)); } catch (e) {} renderSheet(key); } });
       box.appendChild(head);
-      renderNightCard(meta && meta.night_card, box);
-      renderParlay(meta && meta.parlay, box);
-      renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.spreads, 'Teased spread parlay', box);
-      renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.totals, 'Teased totals parlay', box);
-      renderBetterLines(meta && meta.better_lines, box);
-      renderMlPicks(meta && meta.ml_picks, box);
-      if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing in this tier today.'; box.appendChild(e); return; }
-      const t = document.createElement('table');
-      const th = document.createElement('thead'); th.innerHTML = '<tr><th title="The side our forecast is on. The Rec column says whether it is a bet, and why or why not.">Bet</th><th>Game</th><th class="num">Odds now</th><th class="num" title="The first DraftKings line our pulls saw, and how it has moved since. The line to bet is the one in the first column.">Opened at</th><th class="num" title="Points the DraftKings number is better (+) or worse (-) for this side than the median of the other books">vs books</th><th class="num">Model</th><th class="num">Edge</th><th class="mid">Confidence</th><th class="mid">Rec</th><th class="num">Stake</th></tr>'; t.appendChild(th);
-      const tb = document.createElement('tbody');
-      rows.forEach(({ game, r, info, b }) => {
-        const tr = document.createElement('tr'); if (b) tr.className = 'selected';
-        const odds = (r.odds === null || r.odds === undefined) ? '—' : (r.odds > 0 ? '+' : '') + r.odds;
-        const edge = (r.edge === null || r.edge === undefined) ? '—' : `${r.edge >= 0 ? '+' : ''}${(100 * r.edge).toFixed(1)}%`;
-        const model = b ? `${(100 * b.probability).toFixed(1)}%` : (r.model === null || r.model === undefined) ? '—' : `${(100 * r.model).toFixed(1)}%`;
-        const open0 = (b && b.open) || r.open || '—';
-        // what DraftKings' spread has done since it opened, from our side (handoff 247): tracked as a check, not a rule
-        const lm = (r.market === 'Spread' && r.line_move !== null && r.line_move !== undefined) ? Number(r.line_move) : null;
-        const mvTxt = lm === null ? '' : (lm === 0 ? 'unmoved' : lm > 0 ? `toward us ${lm}` : `away ${Math.abs(lm)}`);
-        const open = open0 + (mvTxt ? ' \u00B7 ' + mvTxt : '');
-        const hasBooks = r.books !== null && r.books !== undefined;
-        const booksTxt = (hasBooks ? `${r.books > 0 ? '+' : ''}${Number(r.books).toFixed(1)}` : '—') + (r.warn ? ' \u26A0' : '');
-        // the Bet column names the side our framework is on, for every row; the Rec column says whether to bet it and why
-        // (user, 28 Nov 2026: "in the Bet column just put what the individual should bet based on our framework, then the user looks at the Rec column")
-        const betTxt = r.market === '—' ? r.bet : betWords(r);
-        const kpNote = r.market === '—' ? '' : kpFrameworkNote(r, info, b);
-        // with the framework's own note on the row, the older second run's "ratings agree / split" label would say the same thing twice (it is still graded in the record)
-        const trackTxt = (r.track && info && info.ModelKP) ? String(r.track).split('; ').filter(t => !/^ratings (agree|split)$/.test(t)).join('; ') : (r.track || '');
-        const subTxt = r.market === '—' ? '' : [r.note || '', trackTxt ? 'tracked: ' + trackTxt : '', kpNote].filter(Boolean).join(' \u00B7 ');
-        [[betTxt, false], [game, false], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
-          .forEach(([txt, num, books, isOpen]) => {
-            const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = txt;
-            if (isOpen && lm !== null) { td.style.color = lm === 0 ? '#1a7f37' : '#9a6700'; td.title = lm === 0 ? 'DraftKings has not moved this spread since it opened' : lm > 0 ? 'The market has already moved toward this pick since it opened: we are getting a worse number than the opener' : 'The market has moved away from this pick since it opened'; }
-            if (books && hasBooks) { if (r.books >= 0.5) td.style.color = '#1a7f37'; else if (r.books <= -0.5) td.style.color = '#b42318'; }
-            if (books && r.warn) td.title = 'The line has moved a point or more against this pick since it opened';
-            tr.appendChild(td);
-          });
-        if (subTxt) { const w = document.createElement('span'); w.className = 'rec-why'; w.style.fontWeight = '400'; w.textContent = subTxt; tr.firstChild.appendChild(w); }
-        tr.appendChild(confCell(confOf({ r, b }) < 0 ? null : confOf({ r, b })));
-        tr.appendChild(actionCell(r, b));
-        const st = document.createElement('td'); st.className = 'num' + (b ? ' stake' : ''); st.textContent = b ? `${money(sheetBankroll * b.bankroll_fraction)} (${(100 * b.bankroll_fraction).toFixed(1)}%)` : '—';
-        if (b && b.size_note) { const sn = document.createElement('div'); sn.className = 'note'; sn.style.margin = '0'; sn.textContent = b.size_note; st.appendChild(sn); }   // pick-em half stake (handoff 86, shown from 12 Dec 2026)
-        tr.appendChild(st);
-        tb.appendChild(tr);
-      });
-      t.appendChild(tb); box.appendChild(t);
-      const note = document.createElement('div'); note.className = 'note'; note.textContent = 'Stakes are the sheet\'s bankroll fractions (quarter-Kelly, capped; half that when the spread is inside 3.5 points) times the bankroll above, remembered in this browser only. Open is the first DraftKings line the hourly pull saw. Staked bets come first, then the bets our rules make that have no stake yet, then the rows we only track (NO BET), each by confidence; rows with the same confidence (every row until both teams have played 10 games) run by how far our number is from the line, biggest gap first. Confidence rates the evidence behind a signal at its price, not whether we staked it \u2014 a blank stake means no bet. Totals top out lower than spreads and moneylines on purpose: their strongest case is a weaker one.'; box.appendChild(note);
-      const note2 = document.createElement('div'); note2.className = 'note'; note2.textContent = 'vs books: how many points better (+) or worse (\u2212) the DraftKings number is for that side than the middle of the other books at the same pull. When they differ, DraftKings usually moves to the others, so a green + is a number worth taking now and a red \u2212 is one that tends to improve. \u26A0 marks a spread pick the line has moved a point or more against since it opened \u2014 the market disagreeing twice. The under at a neutral site is paused since 24 Nov 2026 (it has lost this season while scoring runs high): it is tracked, not staked, until it is switched back on. Open column, spread picks: "unmoved" means DraftKings has the same spread it opened with; "toward us" means the market has already moved to our side, so the number is worse than the opener; "away" means it has moved against the pick. Through 24 Nov our spread signals went 77-56 unmoved, 19-25 after a move toward us and 45-47 after a move away \u2014 a check to weigh, not a rule yet.'; box.appendChild(note2);
-      const note3 = document.createElement('div'); note3.className = 'note'; note3.textContent = '"KenPom framework" under a bet says what our second framework (the same chain trained and run on KenPom\u2019s ratings) does with that game; it is tracked, not staked. Rows marked "tracked only" are watched, not bet: for example "totals mix" (three total forecasts weighed against the line), "totals model", "BART 5+ from the line", and "underdog to win by 2+" (a short-priced underdog our forecast has winning outright). All are graded on the Season Record tab.'; box.appendChild(note3);
+      // layout (user, 20 Dec 2026: "too many tables"): today's bets first; every other card folds away under it
+      const extras = () => {
+        const fold = (label, open, fill) => {
+          const d = document.createElement('details'); d.className = 'more-card'; if (open) d.open = true;
+          const s = document.createElement('summary'); s.textContent = label; d.appendChild(s);
+          fill(d); if (d.children.length > 1) box.appendChild(d);
+        };
+        fold('Teased spread parlay', false, d => renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.spreads, 'Teased spread parlay', d));
+        fold('Night card: the same picks at the 1 AM lines', false, d => renderNightCard(meta && meta.night_card, d));
+        fold('More: moneyline list, better line at DraftKings, teased totals, $5 parlay of the day', false, d => {
+          renderMlPicks(meta && meta.ml_picks, d);
+          renderBetterLines(meta && meta.better_lines, d);
+          renderTeaseParlay(meta && meta.tease_parlays && meta.tease_parlays.totals, 'Teased totals parlay', d);
+          renderParlay(meta && meta.parlay, d);
+        });
+      };
+      if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing in this tier today.'; box.appendChild(e); extras(); return; }
+      // the bets you act on stay in the main table; rows we only track (NO BET) fold underneath (user, 20 Dec 2026)
+      const makeTable = (list, parent) => {
+        const t = document.createElement('table');
+        const th = document.createElement('thead'); th.innerHTML = '<tr><th title="The side our forecast is on. The Rec column says whether it is a bet, and why or why not.">Bet</th><th>Game</th><th class="num">Odds now</th><th class="num" title="The first DraftKings line our pulls saw, and how it has moved since. The line to bet is the one in the first column.">Opened at</th><th class="num" title="Points the DraftKings number is better (+) or worse (-) for this side than the median of the other books">vs books</th><th class="num">Model</th><th class="num">Edge</th><th class="mid">Confidence</th><th class="mid">Rec</th><th class="num">Stake</th></tr>'; t.appendChild(th);
+        const tb = document.createElement('tbody');
+        list.forEach(({ game, r, info, b }) => {
+          const tr = document.createElement('tr'); if (b) tr.className = 'selected';
+          const odds = (r.odds === null || r.odds === undefined) ? '—' : (r.odds > 0 ? '+' : '') + r.odds;
+          const edge = (r.edge === null || r.edge === undefined) ? '—' : `${r.edge >= 0 ? '+' : ''}${(100 * r.edge).toFixed(1)}%`;
+          const model = b ? `${(100 * b.probability).toFixed(1)}%` : (r.model === null || r.model === undefined) ? '—' : `${(100 * r.model).toFixed(1)}%`;
+          const open0 = (b && b.open) || r.open || '—';
+          // what DraftKings' spread has done since it opened, from our side (handoff 247): tracked as a check, not a rule
+          const lm = (r.market === 'Spread' && r.line_move !== null && r.line_move !== undefined) ? Number(r.line_move) : null;
+          const mvTxt = lm === null ? '' : (lm === 0 ? 'unmoved' : lm > 0 ? `toward us ${lm}` : `away ${Math.abs(lm)}`);
+          const open = open0 + (mvTxt ? ' \u00B7 ' + mvTxt : '');
+          const hasBooks = r.books !== null && r.books !== undefined;
+          const booksTxt = (hasBooks ? `${r.books > 0 ? '+' : ''}${Number(r.books).toFixed(1)}` : '—') + (r.warn ? ' \u26A0' : '');
+          // the Bet column names the side our framework is on, for every row; the Rec column says whether to bet it and why
+          // (user, 28 Nov 2026: "in the Bet column just put what the individual should bet based on our framework, then the user looks at the Rec column")
+          const betTxt = r.market === '—' ? r.bet : betWords(r);
+          const kpNote = r.market === '—' ? '' : kpFrameworkNote(r, info, b);
+          // with the framework's own note on the row, the older second run's "ratings agree / split" label would say the same thing twice (it is still graded in the record)
+          const trackTxt = (r.track && info && info.ModelKP) ? String(r.track).split('; ').filter(t => !/^ratings (agree|split)$/.test(t)).join('; ') : (r.track || '');
+          const subTxt = r.market === '—' ? '' : [r.note || '', trackTxt ? 'tracked: ' + trackTxt : '', kpNote].filter(Boolean).join(' \u00B7 ');
+          [[betTxt, false], [game, false], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
+            .forEach(([txt, num, books, isOpen]) => {
+              const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = txt;
+              if (isOpen && lm !== null) { td.style.color = lm === 0 ? '#1a7f37' : '#9a6700'; td.title = lm === 0 ? 'DraftKings has not moved this spread since it opened' : lm > 0 ? 'The market has already moved toward this pick since it opened: we are getting a worse number than the opener' : 'The market has moved away from this pick since it opened'; }
+              if (books && hasBooks) { if (r.books >= 0.5) td.style.color = '#1a7f37'; else if (r.books <= -0.5) td.style.color = '#b42318'; }
+              if (books && r.warn) td.title = 'The line has moved a point or more against this pick since it opened';
+              tr.appendChild(td);
+            });
+          if (subTxt) { const w = document.createElement('span'); w.className = 'rec-why'; w.style.fontWeight = '400'; w.textContent = subTxt; tr.firstChild.appendChild(w); }
+          tr.appendChild(confCell(confOf({ r, b }) < 0 ? null : confOf({ r, b })));
+          tr.appendChild(actionCell(r, b));
+          const st = document.createElement('td'); st.className = 'num' + (b ? ' stake' : ''); st.textContent = b ? `${money(sheetBankroll * b.bankroll_fraction)} (${(100 * b.bankroll_fraction).toFixed(1)}%)` : '—';
+          if (b && b.size_note) { const sn = document.createElement('div'); sn.className = 'note'; sn.style.margin = '0'; sn.textContent = b.size_note; st.appendChild(sn); }   // pick-em half stake (handoff 86, shown from 12 Dec 2026)
+          tr.appendChild(st);
+          tb.appendChild(tr);
+        });
+        t.appendChild(tb); parent.appendChild(t);
+      };
+      const isAct = x => actionOf(x.r, x.b).label === 'BET'; const acted = rows.filter(isAct); const watched = rows.filter(x => !isAct(x));
+      if (acted.length) makeTable(acted, box); else { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'No bets in this tier today.'; box.appendChild(e); }
+      if (watched.length) { const w = document.createElement('details'); w.className = 'more-card'; const ws = document.createElement('summary'); ws.textContent = `Tracked, not bet (${watched.length})`; w.appendChild(ws); makeTable(watched, w); box.appendChild(w); }
+      const help = document.createElement('details'); help.className = 'more-card'; const hs = document.createElement('summary'); hs.textContent = 'How to read this table'; help.appendChild(hs);
+      const note = document.createElement('div'); note.className = 'note'; note.textContent = 'Stakes are the sheet\'s bankroll fractions (quarter-Kelly, capped; half that when the spread is inside 3.5 points) times the bankroll above, remembered in this browser only. Open is the first DraftKings line the hourly pull saw. Staked bets come first, then the bets our rules make that have no stake yet, then the rows we only track (NO BET), each by confidence; rows with the same confidence (every row until both teams have played 10 games) run by how far our number is from the line, biggest gap first. Confidence rates the evidence behind a signal at its price, not whether we staked it \u2014 a blank stake means no bet. Totals top out lower than spreads and moneylines on purpose: their strongest case is a weaker one.'; help.appendChild(note);
+      const note2 = document.createElement('div'); note2.className = 'note'; note2.textContent = 'vs books: how many points better (+) or worse (\u2212) the DraftKings number is for that side than the middle of the other books at the same pull. When they differ, DraftKings usually moves to the others, so a green + is a number worth taking now and a red \u2212 is one that tends to improve. \u26A0 marks a spread pick the line has moved a point or more against since it opened \u2014 the market disagreeing twice. The under at a neutral site is paused since 24 Nov 2026 (it has lost this season while scoring runs high): it is tracked, not staked, until it is switched back on. Open column, spread picks: "unmoved" means DraftKings has the same spread it opened with; "toward us" means the market has already moved to our side, so the number is worse than the opener; "away" means it has moved against the pick. Through 24 Nov our spread signals went 77-56 unmoved, 19-25 after a move toward us and 45-47 after a move away \u2014 a check to weigh, not a rule yet.'; help.appendChild(note2);
+      const note3 = document.createElement('div'); note3.className = 'note'; note3.textContent = '"KenPom framework" under a bet says what our second framework (the same chain trained and run on KenPom\u2019s ratings) does with that game; it is tracked, not staked. Rows marked "tracked only" are watched, not bet: for example "totals mix" (three total forecasts weighed against the line), "totals model", "BART 5+ from the line", and "underdog to win by 2+" (a short-priced underdog our forecast has winning outright). All are graded on the Season Record tab.'; help.appendChild(note3);
+      box.appendChild(help);
+      extras();
     }
 
     // ---- the season record: every graded signal from the ledger, staked bets first
