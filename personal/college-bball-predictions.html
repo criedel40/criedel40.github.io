@@ -194,8 +194,6 @@
     .night-card>.parlay-card{margin:.5rem 0 .6rem;background:#fff}
     .night-card .gain-good{color:#1b7f3b}
     .night-card .gain-bad{color:#c62828}
-    .night-card.evening-card{border-left-color:#c05621;background:#fff8f1}
-    .more-card.evening-fold{border-color:#c05621}
     .plays-title{font-weight:700;color:#0b0b0b;font-size:1.05rem;margin-right:auto}
     .plays-head label{color:#555;font-weight:700;font-size:.9rem}
     .plays-head input{width:7rem;padding:.3rem .5rem;border:1px solid #cfd6e0;border-radius:6px;font-size:.95rem;font-variant-numeric:tabular-nums;text-align:right}
@@ -488,7 +486,7 @@
         }
         const legend = document.createElement('p');
         legend.style.cssText = 'text-align:center;color:#666;font-size:.9rem;margin:0 0 1rem 0';
-        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs): lean 3+ points against the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). The evening card (tomorrow\u2019s bets at DraftKings\u2019 5 PM lines, same rules) is graded on its own line. Teased spreads (3 legs, 4 points), the night card and the $5 parlay are optional side bets outside these rules.';
+        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs): lean 3+ points against the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). Teased spreads (3 legs, 4 points), the night card and the $5 parlay are optional side bets outside these rules.';
         toolbar.appendChild(legend);
         // Show the actionable games first: BET, then LEAN, then PASS, then games without a market
         const tierRank = { BET: 0, LEAN: 1, PASS: 2 };
@@ -962,52 +960,6 @@
       note.textContent = 'Display only: this is NOT the bet of record. The ledger, the stakes and the grading use the 8:10 AM sheet. Rec is what the 1 AM sheet said; "BET \u00b7 no stake" = a rule-grade pick the sheet did not stake (e.g. a team under 10 games). This season the 1 AM line has carried almost twice the closing-line value of the 8 AM line (+0.58 v +0.33 points).';
       wrap.appendChild(note); box.appendChild(wrap);
     }
-    // The evening card (20 Dec 2026, owner, handoff 302): TOMORROW's bets at DraftKings' opening numbers (the 17:00 pull), from both
-    // frameworks run for tomorrow after the 5 PM sheet.  Not the bet of record (the ledger grades the 8:10 AM sheet), but a version to bet:
-    // graded on the Season Record as its own line.  Open in the evening; the next morning it folds and shows the 8 AM line beside each pick.
-    function renderEveningCard(e, box) {
-      if (!e) return;
-      const wrap = document.createElement('div'); wrap.className = 'night-card evening-card';
-      const h = document.createElement('div'); h.className = 'parlay-title'; wrap.appendChild(h);
-      const ds = String(e.for_date || e.date); const day = new Date(+ds.slice(0, 4), +ds.slice(4, 6) - 1, +ds.slice(6, 8)).toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
-      const when = e.sheet_generated ? new Date(e.sheet_generated).toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) : '5 PM';
-      h.textContent = `Evening card \u2014 ${day} bets at the opening lines \u00b7 sheet of ${when} CT (5 PM DraftKings lines)`;
-      const sign = v => (v > 0 ? '+' : '') + Number(v).toFixed(1);
-      const price = o => o == null ? '\u2014' : (o > 0 ? '+' : '') + o;
-      const bets = e.bets || [];
-      const sa = e.stake_average || {};
-      if (!bets.length) {
-        const m = document.createElement('div'); m.className = 'parlay-note'; m.textContent = `No staked spread or moneyline at the 5 PM lines (${e.dk_lined || 0} of ${e.games || 0} games lined by DraftKings so far).`; wrap.appendChild(m);
-      } else {
-        const t = document.createElement('table'); t.className = 'prediction-table';
-        t.innerHTML = '<thead><tr><th>Bet (5 PM line)</th><th>Game</th><th class="num">Odds</th><th class="num">Stake</th><th>8 AM line</th><th>Line since</th></tr></thead>';
-        const tb = document.createElement('tbody');
-        bets.forEach(b => {
-          const tr = document.createElement('tr'); if (b.staked) tr.className = 'selected';
-          const stake = b.stale ? 'no stake: plays tonight (stale stats)' : `${money(sheetBankroll * b.bankroll_fraction)} (${(100 * b.bankroll_fraction).toFixed(1)}%)` + (b.size_note ? ' \u00b7 half: inside 3.5' : '');
-          let am = '\u2014', gain = '\u2014', cls = '';
-          if (b.market === 'spread') {
-            am = b.am_line == null ? (e.morning_sheet ? 'off the board' : 'after 8:10') : `${sign(b.am_line)} (${price(b.am_odds)})`;
-            if (b.line_gain != null) { gain = b.line_gain === 0 ? 'same' : b.line_gain > 0 ? `evening better by ${b.line_gain.toFixed(1)}` : `8 AM better by ${(-b.line_gain).toFixed(1)}`; cls = b.line_gain > 0 ? 'gain-good' : b.line_gain < 0 ? 'gain-bad' : ''; }
-          } else {
-            am = b.am_odds == null ? (e.morning_sheet ? 'off the board' : 'after 8:10') : `ML ${price(b.am_odds)}`;
-            if (b.line_gain != null) { gain = b.line_gain === 0 ? 'same price' : b.line_gain > 0 ? 'evening price better' : '8 AM price better'; cls = b.line_gain > 0 ? 'gain-good' : b.line_gain < 0 ? 'gain-bad' : ''; }
-          }
-          [b.bet, `${b.away} at ${b.home}`, price(b.odds), stake, am, gain].forEach((c, j) => {
-            const td = document.createElement('td'); if (j === 2 || j === 3) td.className = 'num'; if (j === 5 && cls) td.className = cls; td.textContent = c; tr.appendChild(td);
-          });
-          tb.appendChild(tr);
-        });
-        t.appendChild(tb); wrap.appendChild(t);
-      }
-      renderTeaseParlay((e.tease_parlays || {}).spreads, 'Evening card \u00b7 teased spreads (5 PM lines)', wrap);
-      const note = document.createElement('div'); note.className = 'parlay-note'; note.style.paddingBottom = '.5rem';
-      const stale = (e.stale_games || []).length;
-      note.textContent = 'Both models run for tomorrow right after the 5 PM sheet, with the same rules as the 8:10 AM sheet (spread stakes on the average of the two models), at DraftKings\u2019 first numbers. This season our spread picks beat the close by +0.51 points at DraftKings\u2019 first number and +0.58 at 1 AM, against +0.33 at 8 AM. Not the bet of record: the ledger still grades the 8:10 AM sheet; this card is graded on its own line on the Season Record.' +
-        (stale ? ` ${stale} game${stale === 1 ? '' : 's'} with a team playing tonight carr${stale === 1 ? 'ies' : 'y'} no stake: tonight\u2019s game is not in its stats yet.` : '') +
-        (sa.status && sa.status !== 'average' ? ' The KenPom model\u2019s run was missing: stakes on the BART model alone.' : '') + (e.stakes_paused ? ' Stakes paused on this run.' : '');
-      wrap.appendChild(note); box.appendChild(wrap);
-    }
     // The better line at DraftKings (16 Dec 2026, handoff 286): sides where DraftKings' number beats the other books' median by 1+ point
     function renderBetterLines(list, box) {
       if (!list) return;
@@ -1051,32 +1003,6 @@
         'The other picks are a list only, not staked. Past seasons, both teams at 10+ games: underdogs we have winning by 2+ won 52.8% (+9% return), favourites of the listed kind 87.9% (+6%). Before 10 games neither has paid, and the underdogs lost.' +
         (m.staked ? '' : ' Once the sheet stakes a moneyline (both teams at 10 games), it is listed here first.');
       card.appendChild(note); box.appendChild(card);
-    }
-    // The evening card's own line (handoff 302): every staked evening pick at its 5 PM price, graded by result and by CLV against the true close
-    function renderEveningRecord(e, sec) {
-      if (!e || !(e.bets)) return;
-      const h = document.createElement('h3'); h.textContent = 'Evening card (bets made the evening before)'; sec.appendChild(h);
-      const sub = document.createElement('p'); sub.className = 'sub';
-      const pts = (v, n) => v == null ? '\u2014' : `${v >= 0 ? '+' : ''}${v.toFixed(2)} pts (${n})`;
-      const t = e.tease || {};
-      sub.textContent = `From ${dateLabel(e.first_date)}: tomorrow\u2019s staked spreads and moneylines at DraftKings\u2019 5 PM numbers. ${e.won}-${e.lost}${e.push ? '-' + e.push : ''}, ${fmtUnits(e.units)} units` +
-        (e.roi == null ? '' : ` (${(100 * e.roi).toFixed(1)}% a bet)`) + (e.pending ? `; ${e.pending} pending` : '') + `. CLV against the true close: spreads ${pts(e.clv_spread, e.clv_spread_n)}` +
-        (e.clv_moneyline_n ? `, moneylines ${(100 * e.clv_moneyline).toFixed(1)} probability points (${e.clv_moneyline_n})` : '') + `. Line v the 8 AM sheet: ${pts(e.vs_8am, e.vs_8am_n)} (+ = the evening number was better).` +
-        (t.days || t.pending ? ` Teased spreads (3 legs, 4 points): ${t.won} of ${t.days} hit, estimated ${t.est_profit >= 0 ? '+' : '\u2212'}$${Math.abs(t.est_profit || 0).toFixed(2)}${t.pending ? `, ${t.pending} pending` : ''}.` : '');
-      sec.appendChild(sub);
-      if (!(e.history || []).length) return;
-      const tbl = document.createElement('table'); tbl.className = 'prediction-table';
-      tbl.innerHTML = '<thead><tr><th>Date</th><th>Bet (5 PM)</th><th class="num">Odds</th><th class="num">Close</th><th class="num">CLV</th><th>8 AM line</th><th>Result</th></tr></thead>';
-      const tb = document.createElement('tbody'); const price = o => o == null ? '\u2014' : (o > 0 ? '+' : '') + o;
-      e.history.slice().reverse().forEach(r => {
-        const tr = document.createElement('tr');
-        const close = r.market === 'moneyline' ? price(r.close_odds) : (r.close_line == null ? '\u2014' : (r.close_line > 0 ? '+' : '') + Number(r.close_line).toFixed(1));
-        const clv = r.clv == null ? '\u2014' : r.market === 'moneyline' ? `${(100 * r.clv).toFixed(1)} pp` : `${r.clv >= 0 ? '+' : ''}${Number(r.clv).toFixed(1)}`;
-        const am = r.am_line == null ? '\u2014' : (r.am_line > 0 ? '+' : '') + Number(r.am_line).toFixed(1);
-        [dateLabel(r.date), r.bet, price(r.odds), close, clv, am, r.result].forEach((c, j) => { const td = document.createElement('td'); if (j >= 2 && j <= 4) td.className = 'num'; td.textContent = c; tr.appendChild(td); });
-        tb.appendChild(tr);
-      });
-      tbl.appendChild(tb); sec.appendChild(tbl);
     }
     function renderParlayRecord(p, sec) {
       if (!p || !(p.days || p.pending)) return;
@@ -1150,15 +1076,7 @@
           renderParlay(meta && meta.parlay, d);
         });
       };
-      // the evening card (handoff 302), right under the bets table: open in the evening (tomorrow's card), folded the next morning
-      const eveningFold = () => {
-        const ev = meta && meta.evening_card; if (!ev) return;
-        const d = document.createElement('details'); d.className = 'more-card evening-fold'; if (ev.open) d.open = true;
-        const s = document.createElement('summary'); const n = (ev.bets || []).filter(b => b.staked).length;
-        s.textContent = ev.when === 'evening' ? `Evening card \u2014 tomorrow\u2019s bets at the opening lines (${n} staked)` : `Evening card \u2014 last evening\u2019s bets for today, at the 5 PM lines (${n} staked)`;
-        d.appendChild(s); renderEveningCard(ev, d); box.appendChild(d);
-      };
-      if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing in this tier today.'; box.appendChild(e); eveningFold(); extras(); return; }
+      if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing in this tier today.'; box.appendChild(e); extras(); return; }
       // the bets you act on stay in the main table; rows we only track (NO BET) fold underneath (user, 20 Dec 2026)
       const makeTable = (list, parent) => {
         const t = document.createElement('table');
@@ -1203,7 +1121,6 @@
       };
       const isAct = x => actionOf(x.r, x.b).label === 'BET'; const acted = rows.filter(isAct); const watched = rows.filter(x => !isAct(x));
       if (acted.length) makeTable(acted, box); else { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'No bets in this tier today.'; box.appendChild(e); }
-      eveningFold();
       if (watched.length) { const w = document.createElement('details'); w.className = 'more-card'; const ws = document.createElement('summary'); ws.textContent = `Tracked, not bet (${watched.length})`; w.appendChild(ws); makeTable(watched, w); box.appendChild(w); }
       const help = document.createElement('details'); help.className = 'more-card'; const hs = document.createElement('summary'); hs.textContent = 'How to read this table'; help.appendChild(hs);
       const note = document.createElement('div'); note.className = 'note'; note.textContent = 'Stakes are the sheet\'s bankroll fractions (quarter-Kelly, capped; half that when the spread is inside 3.5 points) times the bankroll above, remembered in this browser only. Open is the first DraftKings line the hourly pull saw. Staked bets come first, then the bets our rules make that have no stake yet, then the rows we only track (NO BET), each by confidence; rows with the same confidence (every row until both teams have played 10 games) run by how far our number is from the line, biggest gap first. Confidence rates the evidence behind a signal at its price, not whether we staked it \u2014 a blank stake means no bet. Totals top out lower than spreads and moneylines on purpose: their strongest case is a weaker one.'; help.appendChild(note);
@@ -1230,7 +1147,6 @@
         sub.textContent = `From 13 Dec, $5 a day on the full parlay as listed. ${r.won} of ${r.days} day${r.days === 1 ? '' : 's'} hit; legs ${r.legs_won} of ${r.legs}; estimated result ${est >= 0 ? '+' : '\u2212'}$${Math.abs(est).toFixed(2)} at typical DraftKings prices` + (r.pending ? `; ${r.pending} pending.` : '.') + fc + dropped;
         sec.appendChild(sub);
       });
-      renderEveningRecord(rec.evening_card, sec);
       const seasons = rec.seasons;
       const show = (i) => {
         tabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('active', i === j));
