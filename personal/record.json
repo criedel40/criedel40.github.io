@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T15:45:03Z",
+ "generated": "2026-12-20T19:25:14Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -7869,6 +7869,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 6.0,
+     "p_all": 0.1448,
+     "format": "old",
      "legs": [
       {
        "bet": "Sacramento St. +10.5",
@@ -7907,6 +7909,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 6.0,
+     "p_all": 0.2816,
+     "format": "old",
      "legs": [
       {
        "bet": "UC Davis +3.5",
@@ -7935,6 +7939,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 6.0,
+     "p_all": 0.1412,
+     "format": "old",
      "legs": [
       {
        "bet": "Austin Peay +20.5",
@@ -7973,6 +7979,8 @@
      "result": "win",
      "est_profit": 30.16,
      "tease": 6.0,
+     "p_all": 0.1482,
+     "format": "old",
      "legs": [
       {
        "bet": "Texas -9.5",
@@ -8011,6 +8019,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 6.0,
+     "p_all": 0.2782,
+     "format": "old",
      "legs": [
       {
        "bet": "Green Bay +7.5",
@@ -8039,6 +8049,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 6.0,
+     "p_all": 0.1478,
+     "format": "old",
      "legs": [
       {
        "bet": "UC Irvine +10.5",
@@ -8077,6 +8089,8 @@
      "result": "win",
      "est_profit": 31.96,
      "tease": 6.0,
+     "p_all": 0.1587,
+     "format": "old",
      "legs": [
       {
        "bet": "Denver +7.5",
@@ -8115,6 +8129,8 @@
      "result": "pending",
      "est_profit": null,
      "tease": 6.0,
+     "p_all": 0.1502,
+     "format": "old",
      "legs": [
       {
        "bet": "New Hampshire +4.5",
@@ -8149,10 +8165,16 @@
      ]
     }
    ],
+   "calibration": {
+    "cards": 7,
+    "won": 2,
+    "mean_p": 0.1858,
+    "won_share": 0.2857
+   },
    "format_change": {
     "date": 20261221,
     "before": "up to 6 legs teased 6 points",
-    "after": "3 legs teased 4 points"
+    "after": "built to pay at least 6x the stake (3-6 legs, one depth of 2-8 points, the highest chance of winning)"
    }
   },
   "totals": {
@@ -8168,6 +8190,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.0522,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 132.5",
@@ -8206,6 +8230,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.1444,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 133.5",
@@ -8234,6 +8260,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.0546,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 164.5",
@@ -8272,6 +8300,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.0561,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 151.5",
@@ -8310,6 +8340,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.0875,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 158.5",
@@ -8343,6 +8375,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.0547,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 129.5",
@@ -8381,6 +8415,8 @@
      "result": "loss",
      "est_profit": -5.0,
      "tease": 4.0,
+     "p_all": 0.0556,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 137.5",
@@ -8419,6 +8455,8 @@
      "result": "pending",
      "est_profit": null,
      "tease": 4.0,
+     "p_all": 0.0513,
+     "format": "old",
      "legs": [
       {
        "bet": "Over 134.5",
@@ -8453,6 +8491,12 @@
      ]
     }
    ],
+   "calibration": {
+    "cards": 7,
+    "won": 0,
+    "mean_p": 0.0722,
+    "won_share": 0.0
+   },
    "dropped": 20261221
   }
  }
