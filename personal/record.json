@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T23:25:29Z",
+ "generated": "2026-12-20T07:25:15Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6861,14 +6861,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 23,
+  "days": 24,
   "won": 1,
-  "pending": 1,
-  "staked": 115.0,
-  "profit": 14.16,
-  "roi": 0.1231,
-  "legs_won": 61,
-  "legs": 115,
+  "pending": 0,
+  "staked": 120.0,
+  "profit": 9.16,
+  "roi": 0.0763,
+  "legs_won": 64,
+  "legs": 120,
   "history": [
    {
     "date": 20261122,
@@ -7769,40 +7769,40 @@
    },
    {
     "date": 20261219,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 111.52,
-    "legs_won": 0,
+    "legs_won": 3,
     "legs": [
      {
       "bet": "Butler -7.5",
       "odds": -115,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "68-76"
      },
      {
       "bet": "St. Bonaventure -14.5",
       "odds": -118,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "64-67"
      },
      {
       "bet": "Creighton -5.5",
       "odds": -114,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "86-77"
      },
      {
       "bet": "Clemson +8.5",
       "odds": -116,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "50-63"
      },
      {
       "bet": "Tulsa +12.5",
       "odds": -118,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "69-80"
      }
     ]
    }
@@ -7810,12 +7810,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 6,
-   "won": 1,
-   "pending": 1,
-   "est_profit": 5.16,
-   "legs_won": 22,
-   "legs": 32,
+   "days": 7,
+   "won": 2,
+   "pending": 0,
+   "est_profit": 37.12,
+   "legs_won": 28,
+   "legs": 38,
    "history": [
     {
      "date": 20261213,
@@ -8021,50 +8021,50 @@
     },
     {
      "date": 20261219,
-     "result": "pending",
-     "est_profit": null,
+     "result": "win",
+     "est_profit": 31.96,
      "legs": [
       {
        "bet": "Denver +7.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "83-81"
       },
       {
        "bet": "Tulsa +18.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "69-80"
       },
       {
        "bet": "Creighton +0.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "86-77"
       },
       {
        "bet": "Liberty +7.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "85-81"
       },
       {
        "bet": "Southeastern Louisiana +7.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "79-96"
       },
       {
        "bet": "Alabama A&M +19.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "81-63"
       }
      ]
     }
    ]
   },
   "totals": {
-   "days": 6,
+   "days": 7,
    "won": 0,
-   "pending": 1,
-   "est_profit": -30.0,
-   "legs_won": 17,
-   "legs": 33,
+   "pending": 0,
+   "est_profit": -35.0,
+   "legs_won": 20,
+   "legs": 39,
    "history": [
     {
      "date": 20261213,
@@ -8275,38 +8275,38 @@
     },
     {
      "date": 20261219,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "legs": [
       {
        "bet": "Over 137.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "74-70"
       },
       {
        "bet": "Over 160.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "82-90"
       },
       {
        "bet": "Over 173.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "93-69"
       },
       {
        "bet": "Over 138.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "69-57"
       },
       {
        "bet": "Over 142.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "99-68"
       },
       {
        "bet": "Over 146.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "59-63"
       }
      ]
     }
