@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T07:25:15Z",
+ "generated": "2026-12-20T14:25:15Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6863,7 +6863,7 @@
   "stake": 5.0,
   "days": 24,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 120.0,
   "profit": 9.16,
   "roi": 0.0763,
@@ -7805,6 +7805,45 @@
       "final": "69-80"
      }
     ]
+   },
+   {
+    "date": 20261220,
+    "result": "pending",
+    "profit": null,
+    "payout": 128.14,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Vermont -1.5",
+      "odds": -105,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "New Hampshire -1.5",
+      "odds": -108,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Bethune Cookman +11.5",
+      "odds": -112,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Florida St. +12.5",
+      "odds": -108,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Oregon -13.5",
+      "odds": -115,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7812,7 +7851,7 @@
   "spreads": {
    "days": 7,
    "won": 2,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 37.12,
    "legs_won": 28,
    "legs": 38,
@@ -8055,13 +8094,50 @@
        "final": "81-63"
       }
      ]
+    },
+    {
+     "date": 20261220,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "New Hampshire +4.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Vermont +4.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Florida St. +18.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Central Connecticut +23.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Bethune Cookman +17.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Northwestern +21.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ]
   },
   "totals": {
    "days": 7,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -35.0,
    "legs_won": 20,
    "legs": 39,
@@ -8307,6 +8383,43 @@
        "bet": "Over 146.5",
        "result": "loss",
        "final": "59-63"
+      }
+     ]
+    },
+    {
+     "date": 20261220,
+     "result": "pending",
+     "est_profit": null,
+     "legs": [
+      {
+       "bet": "Over 134.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 135.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 152.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 163.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 136.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 157.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
