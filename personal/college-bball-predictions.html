@@ -486,7 +486,7 @@
         }
         const legend = document.createElement('p');
         legend.style.cssText = 'text-align:center;color:#666;font-size:.9rem;margin:0 0 1rem 0';
-        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs): lean 3+ points against the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). Teased spreads (3 legs, 4 points), the night card and the $5 parlay are optional side bets outside these rules.';
+        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs): lean 3+ points against the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). Teased spreads (built to pay about 6x the stake), the night card and the $5 parlay are optional side bets outside these rules.';
         toolbar.appendChild(legend);
         // Show the actionable games first: BET, then LEAN, then PASS, then games without a market
         const tierRank = { BET: 0, LEAN: 1, PASS: 2 };
@@ -913,9 +913,16 @@
         tb.appendChild(tr);
       });
       t.appendChild(tb); card.appendChild(t);
-      const lad = document.createElement('div'); lad.className = 'parlay-note';
-      lad.textContent = 'Stop after: ' + (p.ladder || []).map(r => `${r.legs} legs ${(100 * r.p_all).toFixed(1)}% (~$${r.model_payout.toFixed(2)} on $${p.stake.toFixed(0)})`).join(' · ');
-      card.appendChild(lad);
+      if (p.format === 'target') {   // the target-payout card (owner, 20 Dec 2026; handoff 306): what it pays, our chance, the market's, the break-even
+        const sum = document.createElement('div'); sum.className = 'parlay-title'; sum.style.marginTop = '.35rem';
+        sum.textContent = `$${p.stake.toFixed(0)} pays about $${p.model_payout.toFixed(2)} \u00b7 our chance it wins ${(100 * p.p_all).toFixed(1)}% \u00b7 the market\u2019s ${(100 * p.market_p_all).toFixed(1)}% \u00b7 worth taking if it pays at least $${p.worth_if_pays.toFixed(2)} on $${p.stake.toFixed(0)}`;
+        card.appendChild(sum);
+        if (!p.meets_target) { const w = document.createElement('div'); w.className = 'parlay-note'; w.textContent = `Too few legs today to reach ${p.target_return}x the stake: this is the best-paying card.`; card.appendChild(w); }
+      } else if ((p.ladder || []).length) {
+        const lad = document.createElement('div'); lad.className = 'parlay-note';
+        lad.textContent = 'Stop after: ' + p.ladder.map(r => `${r.legs} legs ${(100 * r.p_all).toFixed(1)}% (~$${r.model_payout.toFixed(2)} on $${p.stake.toFixed(0)})`).join(' · ');
+        card.appendChild(lad);
+      }
       const note = document.createElement('div'); note.className = 'parlay-note';
       note.textContent = p.basis + '. Market fair = the leg\u2019s chance by the other books\u2019 median line. Pay at most = the lower of our chance and the market fair: skip a leg whose Predictions contract costs more. Payouts use typical DraftKings prices. A side bet, outside the bankroll rules.';
       card.appendChild(note); box.appendChild(card);
@@ -1068,7 +1075,7 @@
           fill(d); if (d.children.length > 1) box.appendChild(d);
         };
         const tsp = meta && meta.tease_parlays && meta.tease_parlays.spreads;
-        fold('Teased spread parlay' + (tsp && tsp.legs && tsp.legs.length ? ` (${tsp.legs.length} legs, ${tsp.tease} points)` : ''), false, d => renderTeaseParlay(tsp, 'Teased spread parlay', d));
+        fold('Teased spread parlay' + (tsp && tsp.legs && tsp.legs.length ? ` (${tsp.legs.length} legs, ${tsp.tease} points` + (tsp.format === 'target' ? `, $${tsp.stake.toFixed(0)} pays ~$${tsp.model_payout.toFixed(0)})` : ')') : ''), false, d => renderTeaseParlay(tsp, 'Teased spread parlay', d));
         fold('Night card: the same picks at the 1 AM lines', false, d => renderNightCard(meta && meta.night_card, d));
         fold('More: moneyline list, better line at DraftKings, $5 parlay of the day', false, d => {   // teased totals card dropped 21 Dec 2026
           renderMlPicks(meta && meta.ml_picks, d);
@@ -1142,9 +1149,10 @@
         const r = rec.tease_parlays && rec.tease_parlays[k]; if (!r || !(r.days || r.pending)) return;
         const h3 = document.createElement('h3'); h3.textContent = title; sec.appendChild(h3);
         const sub = document.createElement('p'); sub.className = 'sub'; const est = r.est_profit;
-        const fc = r.format_change ? ` Format: ${r.format_change.before} through ${dateLabel(r.format_change.date - 1)}; ${r.format_change.after} from ${dateLabel(r.format_change.date)} (the edge lives at a 0-4 point tease).` : '';
+        const fc = r.format_change ? ` Format: ${r.format_change.before} through ${dateLabel(r.format_change.date - 1)}; from ${dateLabel(r.format_change.date)} ${r.format_change.after}.` : '';
+        const cal = r.calibration && r.calibration.cards ? ` Our chance on the cards so far averaged ${(100 * r.calibration.mean_p).toFixed(1)}%; ${(100 * r.calibration.won_share).toFixed(1)}% won (${r.calibration.won} of ${r.calibration.cards}) \u2014 raise the $5 only once these agree over many cards.` : '';
         const dropped = r.dropped ? ` Dropped from ${dateLabel(r.dropped)}: no edge on totals at any tease depth; record through ${dateLabel(r.dropped - 1)}.` : '';
-        sub.textContent = `From 13 Dec, $5 a day on the full parlay as listed. ${r.won} of ${r.days} day${r.days === 1 ? '' : 's'} hit; legs ${r.legs_won} of ${r.legs}; estimated result ${est >= 0 ? '+' : '\u2212'}$${Math.abs(est).toFixed(2)} at typical DraftKings prices` + (r.pending ? `; ${r.pending} pending.` : '.') + fc + dropped;
+        sub.textContent = `From 13 Dec, $5 a day on the full parlay as listed. ${r.won} of ${r.days} day${r.days === 1 ? '' : 's'} hit; legs ${r.legs_won} of ${r.legs}; estimated result ${est >= 0 ? '+' : '\u2212'}$${Math.abs(est).toFixed(2)} at typical DraftKings prices` + (r.pending ? `; ${r.pending} pending.` : '.') + fc + cal + dropped;
         sec.appendChild(sub);
       });
       const seasons = rec.seasons;
