@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T23:25:14Z",
+ "generated": "2026-12-21T07:25:19Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6869,14 +6869,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 24,
+  "days": 25,
   "won": 1,
-  "pending": 1,
-  "staked": 120.0,
-  "profit": 9.16,
-  "roi": 0.0763,
-  "legs_won": 64,
-  "legs": 120,
+  "pending": 0,
+  "staked": 125.0,
+  "profit": 4.16,
+  "roi": 0.0333,
+  "legs_won": 67,
+  "legs": 125,
   "history": [
    {
     "date": 20261122,
@@ -7816,40 +7816,40 @@
    },
    {
     "date": 20261220,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 128.14,
-    "legs_won": 0,
+    "legs_won": 3,
     "legs": [
      {
       "bet": "Vermont -1.5",
       "odds": -105,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "43-74"
      },
      {
       "bet": "New Hampshire -1.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "55-64"
      },
      {
       "bet": "Bethune Cookman +11.5",
       "odds": -112,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "62-66"
      },
      {
       "bet": "Florida St. +12.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "70-81"
      },
      {
       "bet": "Oregon -13.5",
       "odds": -115,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "86-76"
      }
     ]
    }
@@ -7857,12 +7857,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 7,
+   "days": 8,
    "won": 2,
-   "pending": 1,
-   "est_profit": 37.12,
-   "legs_won": 28,
-   "legs": 38,
+   "pending": 0,
+   "est_profit": 32.12,
+   "legs_won": 32,
+   "legs": 44,
    "history": [
     {
      "date": 20261213,
@@ -8126,50 +8126,50 @@
     },
     {
      "date": 20261220,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 6.0,
      "p_all": 0.1502,
      "format": "old",
      "legs": [
       {
        "bet": "New Hampshire +4.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "55-64"
       },
       {
        "bet": "Vermont +4.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "43-74"
       },
       {
        "bet": "Florida St. +18.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "70-81"
       },
       {
        "bet": "Central Connecticut +23.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "75-57"
       },
       {
        "bet": "Bethune Cookman +17.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "62-66"
       },
       {
        "bet": "Northwestern +21.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "96-71"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 7,
+    "cards": 8,
     "won": 2,
-    "mean_p": 0.1858,
-    "won_share": 0.2857
+    "mean_p": 0.1813,
+    "won_share": 0.25
    },
    "format_change": {
     "date": 20261221,
@@ -8178,12 +8178,12 @@
    }
   },
   "totals": {
-   "days": 7,
+   "days": 8,
    "won": 0,
-   "pending": 1,
-   "est_profit": -35.0,
-   "legs_won": 20,
-   "legs": 39,
+   "pending": 0,
+   "est_profit": -40.0,
+   "legs_won": 25,
+   "legs": 45,
    "history": [
     {
      "date": 20261213,
@@ -8452,49 +8452,49 @@
     },
     {
      "date": 20261220,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 4.0,
      "p_all": 0.0513,
      "format": "old",
      "legs": [
       {
        "bet": "Over 134.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "58-66"
       },
       {
        "bet": "Over 135.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "61-84"
       },
       {
        "bet": "Over 152.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "93-71"
       },
       {
        "bet": "Over 163.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "96-74"
       },
       {
        "bet": "Over 136.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "78-59"
       },
       {
        "bet": "Over 157.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "102-82"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 7,
+    "cards": 8,
     "won": 0,
-    "mean_p": 0.0722,
+    "mean_p": 0.0696,
     "won_share": 0.0
    },
    "dropped": 20261221
