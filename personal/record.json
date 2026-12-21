@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T07:25:19Z",
+ "generated": "2026-12-21T14:25:19Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6871,7 +6871,7 @@
   "stake": 5.0,
   "days": 25,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 125.0,
   "profit": 4.16,
   "roi": 0.0333,
@@ -7852,6 +7852,45 @@
       "final": "86-76"
      }
     ]
+   },
+   {
+    "date": 20261221,
+    "result": "pending",
+    "profit": null,
+    "payout": 122.46,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Wichita St. -14.5",
+      "odds": -116,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Hofstra -6.5",
+      "odds": -108,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Missouri St. +8.5",
+      "odds": -104,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "McNeese St. -10.5",
+      "odds": -114,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Boise St. -3.5",
+      "odds": -117,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7859,7 +7898,7 @@
   "spreads": {
    "days": 8,
    "won": 2,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 32.12,
    "legs_won": 32,
    "legs": 44,
@@ -8161,6 +8200,46 @@
        "bet": "Northwestern +21.5",
        "result": "loss",
        "final": "96-71"
+      }
+     ]
+    },
+    {
+     "date": 20261221,
+     "result": "pending",
+     "est_profit": null,
+     "tease": 6.5,
+     "p_all": 0.1705,
+     "format": "target",
+     "legs": [
+      {
+       "bet": "Hofstra +0.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Missouri St. +15.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Quinnipiac +21.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Texas A&M Corpus Chris +8.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Stetson +8.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "San Francisco +10.0",
+       "result": "pending",
+       "final": null
       }
      ]
     }
