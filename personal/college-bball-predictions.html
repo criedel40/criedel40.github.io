@@ -194,6 +194,10 @@
     .night-card>.parlay-card{margin:.5rem 0 .6rem;background:#fff}
     .night-card .gain-good{color:#1b7f3b}
     .night-card .gain-bad{color:#c62828}
+    .sheet-notice{max-width:1000px;margin:0 auto 1rem;padding:.7rem .9rem;border-radius:6px;border:1px solid #9a6700;border-left-width:6px;background:#fff8e6;color:#5c3d00;font-weight:600;font-size:.95rem;line-height:1.35;text-align:left}
+    .sheet-notice.alert{border-color:#b42318;background:#fdecea;color:#7a1410;font-weight:700}
+    .sheet-notice.info{border-color:#57606a;background:#f3f4f6;color:#333;font-weight:400}
+    .prediction-table tr.stake-row td{background:#eef8f0}
     .plays-title{font-weight:700;color:#0b0b0b;font-size:1.05rem;margin-right:auto}
     .plays-head label{color:#555;font-weight:700;font-size:.9rem}
     .plays-head input{width:7rem;padding:.3rem .5rem;border:1px solid #cfd6e0;border-radius:6px;font-size:.95rem;font-variant-numeric:tabular-nums;text-align:right}
@@ -433,12 +437,15 @@
         // forecast/betting/publish_site.py on game day (cache-busted so a
         // same-day republish shows up without a hard refresh)
         const bust = `?v=${Date.now()}`;
-        const [imagesResponse, predictionsResponse, recordResponse, resultsResponse] = await Promise.all([
+        const [imagesResponse, predictionsResponse, recordResponse, resultsResponse, statusResponse] = await Promise.all([
           fetch('bball-images.json' + bust),
           fetch('latest.json' + bust).catch(() => null),
           fetch('record.json' + bust).catch(() => null),
-          fetch('results.json' + bust).catch(() => null)
+          fetch('results.json' + bust).catch(() => null),
+          fetch('sheet_status.json' + bust).catch(() => null)
         ]);
+        let sheetStatus = null;   // what the last publish found (also written when there was no sheet to publish); absent on an old site copy
+        if (statusResponse && statusResponse.ok) { try { sheetStatus = await statusResponse.json(); } catch (e) { sheetStatus = null; } }
         if (resultsResponse && resultsResponse.ok) { try { resultsData = await resultsResponse.json(); } catch (e) { resultsData = null; } }
         let recordData = null;
         if (recordResponse && recordResponse.ok) { try { recordData = await recordResponse.json(); } catch (e) { recordData = null; } }
@@ -484,9 +491,15 @@
             document.getElementById('bball-stamp').appendChild(run);
           }
         }
+        // a sheet that is missing or late is said in words above everything else (21 Dec 2026)
+        const notice = sheetNotice(predictionsData._meta, sheetStatus, (typeof window.BBALL_NOW === 'number') ? window.BBALL_NOW : Date.now());
+        if (notice) {
+          const banner = document.createElement('div'); banner.className = 'sheet-notice ' + notice.level; banner.id = 'sheet-notice'; banner.setAttribute('role', notice.level === 'info' ? 'status' : 'alert');
+          banner.textContent = notice.text; document.getElementById('bball-stamp').appendChild(banner);
+        }
         const legend = document.createElement('p');
         legend.style.cssText = 'text-align:center;color:#666;font-size:.9rem;margin:0 0 1rem 0';
-        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs): lean 3+ points against the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). Teased spreads (built to pay about 6x the stake), the night card and the $5 parlay are optional side bets outside these rules.';
+        legend.innerHTML = '<span class="tier tier-BET">BET</span> a bet our rules make: it has a dollar amount once both teams have played 10 games, and says "no stake yet" before that &nbsp; <span class="tier tier-PASS">NO BET</span> tracked, not bet (folded under the table) &nbsp; <span class="tier tier-PASS">PASS</span> nothing there.<br>From 19 Dec 2026 spread bets come from the average of our two models (BART inputs and KenPom inputs) \u2014 the \u201cOur number\u201d column: 3+ points better than the DraftKings line, quarter size, half that when the line is inside 3.5. Underdog moneylines follow a staked spread bet at +250 or shorter. No totals are staked (paused 17 Dec). Teased spreads (built to pay about 6x the stake) and the $5 parlay are optional side bets outside these rules.';
         toolbar.appendChild(legend);
         // Show the actionable games first: BET, then LEAN, then PASS, then games without a market
         const tierRank = { BET: 0, LEAN: 1, PASS: 2 };
@@ -559,7 +572,7 @@
               // Your model row
               const yourModelRow = document.createElement('tr');
               // two frameworks (6 Dec 2026): this row is the one trained, fitted and run on BART's ratings -- the one the bets are made from
-              yourModelRow.title = 'Our model, trained on and fed BART\u2019s team ratings. The bets on this page are made from this row.';
+              yourModelRow.title = 'Our model, trained on and fed BART\u2019s team ratings. Since 19 Dec 2026 spread bets are made from the average of this row\u2019s margin and the KenPom-inputs row\u2019s (the staking number below), not from this row alone.';
               yourModelRow.innerHTML = `
                 <td class="source-name">Our model \u00b7 BART inputs</td>
                 <td class="team-name">${team1}</td>
@@ -593,6 +606,25 @@
               `;
               tbody.appendChild(kpRow);
             }
+
+            // The staking number (the publisher's Stake block; 19 Dec 2026): the spread rule bets from the AVERAGE of the two model
+            // rows' margins, so on a close game the pick can sit on the other side of the line from one row alone.  Its own row,
+            // right under the two it is made from.
+            const stakeInfo = predictionInfo.Stake;
+            if (stakeInfo && stakeInfo.Spread) {
+              const stakeRow = document.createElement('tr'); stakeRow.className = 'stake-row';
+              stakeRow.title = (stakeInfo.Label || 'Staking number') + '. Spread picks and their lean are made from this number.';
+              stakeRow.innerHTML = `
+                <td class="source-name">Staking number \u00b7 ${stakeInfo.Source === 'average' ? 'average of the two rows above' : 'BART inputs alone (no KenPom margin)'}</td>
+                <td class="team-name">${team1}</td>
+                <td class="score">\u2014</td>
+                <td class="team-name">${team2}</td>
+                <td class="score">\u2014</td>
+                <td class="spread">${stakeInfo.Spread}</td>
+                <td class="total">\u2014</td>
+              `;
+              tbody.appendChild(stakeRow);
+            }
             
             // Other source row (new format: "BART", old format: "otherSource")
             const otherSource = predictionInfo.BART || predictionInfo.otherSource;
@@ -608,6 +640,8 @@
               const otherSpreadStr = otherSource.Spread !== undefined ? otherSource.Spread : (otherSpread > 0 ? `+${otherSpread}` : `${otherSpread}`);
               
               const otherSourceRow = document.createElement('tr');
+              // his file re-computes a game's line after it is played, so the publisher keeps the number it saw at the 8 AM publish (21 Dec 2026)
+              if (otherSource.Frozen) { const at = new Date(otherSource.Frozen); otherSourceRow.title = 'BART\u2019s own projection as we published it' + (isNaN(at) ? '' : ' at ' + at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }) + ' Central') + ', kept from then: his file re-computes a line once the game is played.'; }
               otherSourceRow.innerHTML = `
                 <td class="source-name">${otherSourceName}</td>
                 <td class="team-name">${team1}</td>
@@ -676,7 +710,7 @@
           tableContainer.appendChild(table);
           if (predictionInfo && predictionInfo.ModelKP) {
             const own = document.createElement('div'); own.className = 'rec-why'; own.style.margin = '.15rem 0 .5rem';
-            own.textContent = 'Both model rows are our own forecasts. KenPom\u2019s own predictions are not shown.';
+            own.textContent = 'Both model rows are our own forecasts. KenPom\u2019s own predictions are not shown.' + (predictionInfo.Stake ? ' Spread picks are made from the staking number, not from either row alone.' : '');
             tableContainer.appendChild(own);
           }
           // Markets: one row per bettable side (model probability vs the price's break-even), as in the old figures' bet table
@@ -780,12 +814,13 @@
         const row = add(tile, 'tile-team'); add(row, 'tile-name', name); add(row, 'tile-score', score === undefined ? '—' : score);
       });
       const lines = add(tile, 'tile-lines');
-      [['Vegas', info && info.Vegas], ['Model\u00b7BART', model], ['Model\u00b7KP', info && info.ModelKP], ['BART', info && info.BART]].filter(([label, source]) => label !== 'Model\u00b7KP' || source).forEach(([label, source]) => {
+      [['Vegas', info && info.Vegas], ['Model\u00b7BART', model], ['Model\u00b7KP', info && info.ModelKP], ['Staking #', info && info.Stake], ['BART', info && info.BART]].filter(([label, source]) => (label !== 'Model\u00b7KP' && label !== 'Staking #') || source).forEach(([label, source]) => {
         const row = add(lines, 'tile-line'); const tag = add(row, 'tile-label', label);
         if (label === 'Model\u00b7BART') tag.title = 'Our model on BART\u2019s ratings';
         if (label === 'Model\u00b7KP') tag.title = 'Our model on KenPom\u2019s ratings (not KenPom\u2019s prediction)';
         if (label === 'BART') tag.title = 'BART\u2019s own projection';
-        add(row, 'tile-value', source && source.Spread ? `${lineText(source)} ${totalText(source)}` : '—');
+        if (label === 'Staking #') tag.title = ((source && source.Label) || 'The staking number') + '. The pick below is made from this number.';
+        add(row, 'tile-value', source && source.Spread ? (label === 'Staking #' ? lineText(source) : `${lineText(source)} ${totalText(source)}`) : '—');
       });
       add(tile, 'tile-pick', bet && bet.Side ? `${bet.Side} (${Number(bet.Lean).toFixed(1)} pts)` : 'No pick');
       const detail = add(card, 'game-detail'); detail.hidden = true;
@@ -824,6 +859,60 @@
         return 'KenPom framework: ' + (bet.toLowerCase().indexOf(String(m.Side).toLowerCase() + ' ') === 0 ? 'same bet' : 'the other side');
       }
       return '';
+    }
+    // The number a pick is made from, for the side named in the row (E1, 21 Dec 2026).  Since 19 Dec 2026 that is the average of our two
+    // models' margins (the publisher's Stake block); before that, and on a sheet without the block, the BART-inputs model's own margin.
+    // Spread rows: written as a spread for that side -- "Hofstra -10.4" against a bet of "Hofstra -6.5" = 3.9 points better at the book --
+    // so a pick can never look as if it disagrees with the number beside it.  Moneyline rows: "to win by" / "to lose by".  Totals: none.
+    function stakeNumber(r, info) {
+      if (!info || (r.market !== 'Spread' && r.market !== 'Moneyline')) return null;
+      const home = info['Home Team'], away = info['Away Team']; const bet = String(r.bet || '');
+      const team = r.market === 'Moneyline' ? bet.replace(/ ML$/, '') : bet.slice(0, bet.lastIndexOf(' '));
+      if (team !== home && team !== away) return null;
+      const num = v => (v === null || v === undefined || v === '' || !isFinite(Number(v))) ? null : Number(v);
+      const st = info.Stake || null; const bart = num((info['Beyond the Arc DL'] || {}).SpreadValue);
+      const margin = st && num(st.Margin) !== null ? num(st.Margin) : bart;      // home minus away
+      if (margin === null) return null;
+      const side = v => team === home ? v : -v;                                // this side's margin: + = it wins by
+      const line = v => Math.abs(v) < 0.05 ? 'PK' : (v > 0 ? '-' : '+') + Math.abs(v).toFixed(1);   // a margin of +10.4 is a spread of -10.4
+      const kp = st ? num(st.KenPomMargin) : null;
+      const from = !st ? 'BART-inputs model' : (st.Source === 'average' && kp !== null && bart !== null) ? `average of BART ${line(side(bart))} and KenPom ${line(side(kp))}` : st.Source === 'average' ? 'average of our two models' : 'BART inputs alone (no KenPom margin)';
+      const own = side(margin);
+      if (r.market === 'Moneyline') return { main: own >= 0 ? `${team} by ${own.toFixed(1)}` : `${team} loses by ${(-own).toFixed(1)}`, sub: from };
+      const book = num(bet.slice(bet.lastIndexOf(' ') + 1)); const gap = book === null ? null : book + own;   // book line minus our line, for this side
+      return { main: `${team} ${line(own)}`, sub: from + (gap === null ? '' : ` \u00b7 ${Math.abs(gap).toFixed(1)} ${gap >= 0 ? 'better' : 'worse'} at the book`) };
+    }
+    // ---- a notice above the tabs when the sheet on this page is not the one the clock says it should be (E6, 21 Dec 2026): the 8 AM
+    //      sheet missing (the page then still shows the 1 AM sheet, which is not the bet of record), a later update that did not
+    //      publish, or no sheet for today at all.  sheet_status.json (written by every publish, also when it finds no sheet) tells
+    //      "no games today" from "the run failed"; without it the notice says it cannot tell.  Twenty minutes of grace after each
+    //      scheduled publish (1:25 AM, 8:25 AM, 1:25 PM, 5:25 PM Central).  Returns { level: 'alert' | 'warn' | 'info', text } or null.
+    function sheetNotice(meta, status, nowMs) {
+      if (!meta || !meta.date) return null;
+      const part = (opts, d) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Chicago' }, opts)).format(d);
+      const ymdOf = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
+      const minutesOf = d => parseInt(part({ hour: 'numeric', hourCycle: 'h23' }, d), 10) % 24 * 60 + parseInt(part({ minute: 'numeric' }, d), 10);
+      const clock = iso => { const t = new Date(iso || ''); return isNaN(t) ? 'time unknown' : part({ hour: 'numeric', minute: '2-digit' }, t); };
+      const md = s => `${s.slice(4, 6)}/${s.slice(6, 8)}`;
+      const now = new Date(nowMs); const today = ymdOf(now), mins = minutesOf(now), d = String(meta.date);
+      if (d < today) {
+        if (mins < 100) return null;                                           // before 1:40 AM the night's first sheet is not due
+        const st = (status && String(status.date) === today && status.sheet === false) ? status : null;
+        if (st && st.slate_games === 0) return { level: 'info', text: `No games on today\u2019s slate (${md(today)}; checked ${clock(st.checked)} Central). The forecasts below are the last ones published, for ${md(d)}.` };
+        if (st) return { level: 'alert', text: `TODAY\u2019S SHEET IS MISSING (${md(today)}): ` + (st.slate_games ? `the slate has ${st.slate_games} games but the forecast run wrote no sheet` : 'the slate file is missing, so no forecast ran') + ` (checked ${clock(st.checked)} Central). The forecasts below are for ${md(d)}: do not bet today\u2019s games from this page.` };
+        return { level: 'alert', text: `No sheet has been published for today (${md(today)}): either there are no games today or today\u2019s run failed. The forecasts below are for ${md(d)}.` };
+      }
+      if (d !== today) return null;
+      const made = new Date(meta.sheet_generated || meta.generated || ''); if (isNaN(made) || ymdOf(made) !== today) return null;
+      const names = ['1 AM', '8 AM', '1 PM', '5 PM'];
+      const made_m = minutesOf(made); const shown = made_m < 300 ? 0 : made_m < 660 ? 1 : made_m < 900 ? 2 : 3;   // the same split the run tag uses
+      const due = mins >= 1060 ? 3 : mins >= 820 ? 2 : mins >= 520 ? 1 : mins >= 100 ? 0 : -1;
+      if (due > shown) {
+        if (shown < 1) return { level: 'alert', text: `THE 8 AM SHEET IS MISSING. This page still shows the 1 AM sheet (written ${clock(made)} Central), which is NOT the bet of record: its lines and picks are from 1 AM.` };
+        return { level: 'warn', text: `The ${names[due]} update did not publish: this page still shows the ${names[shown]} sheet (written ${clock(made)} Central)` + (shown === 1 ? ', which is the bet of record' : '') + '. The lines may have moved since.' };
+      }
+      if (meta.record_sheet === false && due >= 1 && shown >= 1) return { level: 'warn', text: 'No bet-of-record copy of the 8 AM sheet was written today: the record will be graded from the last sheet of the day.' };
+      return null;
     }
     function actionOf(r, stakedRow) {
       if (stakedRow || r.selected) return { label: 'BET', cls: 'BET', why: '', rank: 0 };
@@ -1087,7 +1176,7 @@
       // the bets you act on stay in the main table; rows we only track (NO BET) fold underneath (user, 20 Dec 2026)
       const makeTable = (list, parent) => {
         const t = document.createElement('table');
-        const th = document.createElement('thead'); th.innerHTML = '<tr><th title="The side our forecast is on. The Rec column says whether it is a bet, and why or why not.">Bet</th><th>Game</th><th class="num">Odds now</th><th class="num" title="The first DraftKings line our pulls saw, and how it has moved since. The line to bet is the one in the first column.">Opened at</th><th class="num" title="Points the DraftKings number is better (+) or worse (-) for this side than the median of the other books">vs books</th><th class="num">Model</th><th class="num">Edge</th><th class="mid">Confidence</th><th class="mid">Rec</th><th class="num">Stake</th></tr>'; t.appendChild(th);
+        const th = document.createElement('thead'); th.innerHTML = '<tr><th title="The side our forecast is on. The Rec column says whether it is a bet, and why or why not.">Bet</th><th>Game</th><th title="The staking number: the average of our two models\u2019 margins (BART inputs and KenPom inputs), written for the side in the Bet column. A spread bet needs it 3+ points better than the DraftKings line.">Our number</th><th class="num">Odds now</th><th class="num" title="The first DraftKings line our pulls saw, and how it has moved since. The line to bet is the one in the first column.">Opened at</th><th class="num" title="Points the DraftKings number is better (+) or worse (-) for this side than the median of the other books">vs books</th><th class="num">Model</th><th class="num">Edge</th><th class="mid">Confidence</th><th class="mid">Rec</th><th class="num">Stake</th></tr>'; t.appendChild(th);
         const tb = document.createElement('tbody');
         list.forEach(({ game, r, info, b }) => {
           const tr = document.createElement('tr'); if (b) tr.className = 'selected';
@@ -1108,9 +1197,12 @@
           // with the framework's own note on the row, the older second run's "ratings agree / split" label would say the same thing twice (it is still graded in the record)
           const trackTxt = (r.track && info && info.ModelKP) ? String(r.track).split('; ').filter(t => !/^ratings (agree|split)$/.test(t)).join('; ') : (r.track || '');
           const subTxt = r.market === '—' ? '' : [r.note || '', trackTxt ? 'tracked: ' + trackTxt : '', kpNote].filter(Boolean).join(' \u00B7 ');
-          [[betTxt, false], [game, false], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
-            .forEach(([txt, num, books, isOpen]) => {
+          // the staking number for this row's side, beside the pick it was made from (E1, 21 Dec 2026)
+          const our = r.market === '—' ? null : stakeNumber(r, info);
+          [[betTxt, false], [game, false], [our ? our.main : '—', false, false, false, true], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
+            .forEach(([txt, num, books, isOpen, isOur]) => {
               const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = txt;
+              if (isOur && our) { const w = document.createElement('span'); w.className = 'rec-why'; w.style.fontWeight = '400'; w.textContent = our.sub; td.appendChild(w); }
               if (isOpen && lm !== null) { td.style.color = lm === 0 ? '#1a7f37' : '#9a6700'; td.title = lm === 0 ? 'DraftKings has not moved this spread since it opened' : lm > 0 ? 'The market has already moved toward this pick since it opened: we are getting a worse number than the opener' : 'The market has moved away from this pick since it opened'; }
               if (books && hasBooks) { if (r.books >= 0.5) td.style.color = '#1a7f37'; else if (r.books <= -0.5) td.style.color = '#b42318'; }
               if (books && r.warn) td.title = 'The line has moved a point or more against this pick since it opened';
@@ -1132,7 +1224,8 @@
       const help = document.createElement('details'); help.className = 'more-card'; const hs = document.createElement('summary'); hs.textContent = 'How to read this table'; help.appendChild(hs);
       const note = document.createElement('div'); note.className = 'note'; note.textContent = 'Stakes are the sheet\'s bankroll fractions (quarter-Kelly, capped; half that when the spread is inside 3.5 points) times the bankroll above, remembered in this browser only. Open is the first DraftKings line the hourly pull saw. Staked bets come first, then the bets our rules make that have no stake yet, then the rows we only track (NO BET), each by confidence; rows with the same confidence (every row until both teams have played 10 games) run by how far our number is from the line, biggest gap first. Confidence rates the evidence behind a signal at its price, not whether we staked it \u2014 a blank stake means no bet. Totals top out lower than spreads and moneylines on purpose: their strongest case is a weaker one.'; help.appendChild(note);
       const note2 = document.createElement('div'); note2.className = 'note'; note2.textContent = 'vs books: how many points better (+) or worse (\u2212) the DraftKings number is for that side than the middle of the other books at the same pull. When they differ, DraftKings usually moves to the others, so a green + is a number worth taking now and a red \u2212 is one that tends to improve. \u26A0 marks a spread pick the line has moved a point or more against since it opened \u2014 the market disagreeing twice. The under at a neutral site is paused since 24 Nov 2026 (it has lost this season while scoring runs high): it is tracked, not staked, until it is switched back on. Open column, spread picks: "unmoved" means DraftKings has the same spread it opened with; "toward us" means the market has already moved to our side, so the number is worse than the opener; "away" means it has moved against the pick. Through 24 Nov our spread signals went 77-56 unmoved, 19-25 after a move toward us and 45-47 after a move away \u2014 a check to weigh, not a rule yet.'; help.appendChild(note2);
-      const note3 = document.createElement('div'); note3.className = 'note'; note3.textContent = '"KenPom framework" under a bet says what our second framework (the same chain trained and run on KenPom\u2019s ratings) does with that game; it is tracked, not staked. Rows marked "tracked only" are watched, not bet: for example "totals mix" (three total forecasts weighed against the line), "totals model", "BART 5+ from the line", and "underdog to win by 2+" (a short-priced underdog our forecast has winning outright). All are graded on the Season Record tab.'; help.appendChild(note3);
+      const note4 = document.createElement('div'); note4.className = 'note'; note4.textContent = 'Our number is the staking number: since 19 Dec 2026 the average of our two models\u2019 margins (BART inputs and KenPom inputs), written as a spread for the side in the Bet column. "Hofstra -10.4" beside a bet of "Hofstra -6.5" means we make Hofstra 3.9 points better than the line; a spread bet needs 3 or more. Spread picks are made from this number, so on a close game the pick can differ from what one model alone shows on the Games tab. Moneyline rows show the same number as a margin ("by 4.2").'; help.appendChild(note4);
+      const note3 = document.createElement('div'); note3.className = 'note'; note3.textContent = '"KenPom framework" under a bet says what our second framework (the same chain trained and run on KenPom\u2019s ratings) would do with that game on its own; since 19 Dec 2026 its margin is half of the staking number. Rows marked "tracked only" are watched, not bet: "totals mix" (three total forecasts weighed against the line; its unders are paused since 17 Dec) and "favourite by 3+ more than the spread". Both are graded on the Season Record tab.'; help.appendChild(note3);
       box.appendChild(help);
       extras();
     }
