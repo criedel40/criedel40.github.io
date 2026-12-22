@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:25:19Z",
+ "generated": "2026-12-22T07:25:29Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -830,9 +830,9 @@
     },
     {
      "bin": "0.70-1.00",
-     "n": 139,
-     "mean_p": 0.774,
-     "realized": 0.763
+     "n": 140,
+     "mean_p": 0.775,
+     "realized": 0.764
     }
    ],
    "recent": [
@@ -6877,14 +6877,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 25,
+  "days": 26,
   "won": 1,
-  "pending": 1,
-  "staked": 125.0,
-  "profit": 4.16,
-  "roi": 0.0333,
+  "pending": 0,
+  "staked": 130.0,
+  "profit": -0.84,
+  "roi": -0.0065,
   "legs_won": 67,
-  "legs": 125,
+  "legs": 130,
   "history": [
    {
     "date": 20261122,
@@ -7863,40 +7863,40 @@
    },
    {
     "date": 20261221,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 122.46,
     "legs_won": 0,
     "legs": [
      {
       "bet": "Wichita St. -14.5",
       "odds": -116,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "79-80"
      },
      {
       "bet": "Hofstra -6.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "68-72"
      },
      {
       "bet": "Missouri St. +8.5",
       "odds": -104,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "49-71"
      },
      {
       "bet": "McNeese St. -10.5",
       "odds": -114,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "69-78"
      },
      {
       "bet": "Boise St. -3.5",
       "odds": -117,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "75-83"
      }
     ]
    }
@@ -7904,12 +7904,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 8,
+   "days": 9,
    "won": 2,
-   "pending": 1,
-   "est_profit": 32.12,
-   "legs_won": 32,
-   "legs": 44,
+   "pending": 0,
+   "est_profit": 27.12,
+   "legs_won": 34,
+   "legs": 50,
    "history": [
     {
      "date": 20261213,
@@ -8213,50 +8213,50 @@
     },
     {
      "date": 20261221,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 6.5,
      "p_all": 0.1705,
      "format": "target",
      "legs": [
       {
        "bet": "Hofstra +0.0",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "68-72"
       },
       {
        "bet": "Missouri St. +15.0",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "49-71"
       },
       {
        "bet": "Quinnipiac +21.0",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "88-63"
       },
       {
        "bet": "Texas A&M Corpus Chris +8.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "81-78"
       },
       {
        "bet": "Stetson +8.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "76-83"
       },
       {
        "bet": "San Francisco +10.0",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "48-77"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 8,
+    "cards": 9,
     "won": 2,
-    "mean_p": 0.1813,
-    "won_share": 0.25
+    "mean_p": 0.1801,
+    "won_share": 0.2222
    },
    "format_change": {
     "date": 20261221,
