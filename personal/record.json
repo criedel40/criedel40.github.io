@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T07:25:29Z",
+ "generated": "2026-12-22T14:25:28Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6879,7 +6879,7 @@
   "stake": 5.0,
   "days": 26,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 130.0,
   "profit": -0.84,
   "roi": -0.0065,
@@ -7899,6 +7899,45 @@
       "final": "75-83"
      }
     ]
+   },
+   {
+    "date": 20261222,
+    "result": "pending",
+    "profit": null,
+    "payout": 123.34,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Louisiana Tech -13.5",
+      "odds": -110,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Stanford -10.5",
+      "odds": -108,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "James Madison -18.5",
+      "odds": -112,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Furman +1.5",
+      "odds": -108,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Loyola Marymount +7.5",
+      "odds": -119,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -7906,7 +7945,7 @@
   "spreads": {
    "days": 9,
    "won": 2,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 27.12,
    "legs_won": 34,
    "legs": 50,
@@ -8248,6 +8287,41 @@
        "bet": "San Francisco +10.0",
        "result": "loss",
        "final": "48-77"
+      }
+     ]
+    },
+    {
+     "date": 20261222,
+     "result": "pending",
+     "est_profit": null,
+     "tease": 5.0,
+     "p_all": 0.1751,
+     "format": "target",
+     "legs": [
+      {
+       "bet": "Furman +6.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Radford +6.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "James Madison -13.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Louisiana Tech -8.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Memphis -11.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
