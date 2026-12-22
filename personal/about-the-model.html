@@ -45,176 +45,242 @@
     <a class="back" href="college-bball-predictions.html">&larr; Back to today's predictions</a>
     <div class="card">
       <h2 style="margin-top:.25rem">What this is</h2>
-      <p>Beyond the Arc DL is a college basketball forecasting and betting system. Two neural networks produce a score forecast for every game between two Division I teams from pregame information only. A separate decision layer then compares that forecast with the market and decides whether a bet has value, on which side, and how much to stake. The forecast never sees the betting line. The line enters exactly once, as an input to the decision, so the model is always betting against the market rather than blending with it.</p>
+      <p>Beyond the Arc DL is a college basketball forecasting and betting system. For every game between two Division I teams it forecasts the score from pregame information only, then compares that forecast with the sportsbook's line to decide whether a bet has value, on which side, and how much to stake.</p>
+      <p>Two complete forecasts are made for every game. One is built on Bart Torvik's T-Rank team ratings, the other on KenPom's team ratings. The spread bets are made on the <strong>average of the two</strong>, which the Bet Sheet shows beside each pick as <strong>&ldquo;Our number&rdquo;</strong>. Neither forecast ever sees today's betting line: the line enters only at the moment of deciding the bet, so the system is always betting against the market rather than copying it.</p>
+      <!-- (settled 21 Dec 17:44: the "Our number" column is live on the Bet Sheet, row E1) -->
     </div>
 
     <h2>The workflow</h2>
     <figure style="margin:0">
-      <div class="diagram"><svg viewBox="0 0 1180 980" role="img" aria-label="Flow from pregame inputs through the IC hedge model, pace form, ensemble generation and the Oracle to the score ensemble; calibration and pregame shifts; the book's line; the spread rule, the moneyline that follows it and the one staked totals pattern; fractional Kelly sizing with caps; sheet, ledger and review." xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram"><svg viewBox="0 0 1180 980" role="img" aria-label="Two forecasts, one on Torvik ratings and one on KenPom ratings, each from a matchup model and ten thousand simulated games; calibration, pregame shifts and the totals correction; odds pulls and the book's line; our number as the average of the two margins; the spread rule, the moneyline that follows it, and totals shown without a stake; a fractional-Kelly stake with caps; the 8:10 AM sheet, the ledger and review." xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
           <marker id="arr-stake" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--stake)"/></marker>
         </defs>
         <g font-family="IBM Plex Sans, Segoe UI, system-ui, sans-serif" fill="currentColor">
-<rect x="0" y="30" width="1180" height="214" rx="5" fill="var(--band)"/>
-<text x="14" y="50" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">1 · FORECAST — no market yet</text>
-<rect x="0" y="258" width="1180" height="108" rx="5" fill="var(--band)"/>
-<text x="14" y="278" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">2 · PREGAME ADJUSTMENTS — no market yet</text>
-<rect x="0" y="380" width="1180" height="98" rx="5" fill="var(--band)"/>
-<text x="14" y="400" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">3 · THE MARKET ENTERS</text>
-<rect x="0" y="494" width="1180" height="170" rx="5" fill="var(--band)"/>
-<text x="14" y="514" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">4 · DECIDE EACH MARKET</text>
-<rect x="0" y="680" width="1180" height="104" rx="5" fill="var(--band)"/>
-<text x="14" y="700" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">5 · SIZE AND CAP</text>
-<rect x="0" y="800" width="1180" height="126" rx="5" fill="var(--band)"/>
-<text x="14" y="820" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">6 · PUBLISH, GRADE, REVIEW</text>
-<rect x="8" y="64" width="214" height="76" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="115.0" y="89" text-anchor="middle" font-size="16" font-weight="600">Pregame inputs</text>
-<text x="115.0" y="109" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">season stats, roster,</text>
-<text x="115.0" y="126" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">rest, site, time of season</text>
-<rect x="246" y="64" width="214" height="76" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="353.0" y="89" text-anchor="middle" font-size="16" font-weight="600">IC hedge model</text>
-<text x="353.0" y="109" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">matchup-adjusted profiles</text>
-<text x="353.0" y="126" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">both teams + pace, bounded</text>
-<rect x="484" y="64" width="214" height="76" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="591.0" y="89" text-anchor="middle" font-size="16" font-weight="600">Pace</text>
-<text x="591.0" y="109" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">recent tempo for the margin,</text>
-<text x="591.0" y="126" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">a pace forecast for the total</text>
-<rect x="722" y="64" width="214" height="76" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="829.0" y="89" text-anchor="middle" font-size="16" font-weight="600">Ensemble generation</text>
-<text x="829.0" y="109" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">10,000 stat sets jittered</text>
-<text x="829.0" y="126" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">around the profiles</text>
-<rect x="960" y="64" width="214" height="76" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="1067.0" y="89" text-anchor="middle" font-size="16" font-weight="600">Oracle</text>
-<text x="1067.0" y="109" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">scores every stat set:</text>
-<text x="1067.0" y="126" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">a margin and a total each</text>
-<path d="M222,102 L246,102" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M460,102 L484,102" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M698,102 L722,102" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M936,102 L960,102" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<rect x="600" y="168" width="574" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="887.0" y="193" text-anchor="middle" font-size="16" font-weight="600">Score ensemble: 10,000 predictions per game</text>
-<text x="887.0" y="213" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">its mean is the forecast on the sheet; its shares are the probabilities</text>
-<path d="M1067.0,140 L1067.0,168" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<rect x="290" y="290" width="250" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="415.0" y="315" text-anchor="middle" font-size="16" font-weight="600">Score calibration</text>
-<text x="415.0" y="335" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">running level, calibrated spread</text>
-<rect x="588" y="290" width="250" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="713.0" y="315" text-anchor="middle" font-size="16" font-weight="600">Availability shift</text>
-<text x="713.0" y="335" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">who sat the last game</text>
-<rect x="886" y="290" width="250" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="1011.0" y="315" text-anchor="middle" font-size="16" font-weight="600">Situational shifts</text>
-<text x="1011.0" y="335" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">early season, altitude, fatigue</text>
-<path d="M700,234 L700,262 L415.0,262 L415.0,290" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M540,323 L588,323" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<text x="564" y="315" text-anchor="middle" font-size="13.5" fill="currentColor" >both</text>
-<path d="M838,323 L886,323" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<text x="862" y="315" text-anchor="middle" font-size="13.5" fill="currentColor" >both</text>
-<rect x="290" y="412" width="270" height="62" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="425.0" y="437" text-anchor="middle" font-size="16" font-weight="600">Odds pulls through the day</text>
-<text x="425.0" y="457" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">today's slate only, pregame only</text>
-<rect x="600" y="412" width="270" height="62" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="735.0" y="437" text-anchor="middle" font-size="16" font-weight="600">The book's line</text>
-<text x="735.0" y="457" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">spread, total, moneyline, opener</text>
-<path d="M560,443 L600,443" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M1011.0,356 L1011.0,504 L735,504" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<circle cx="735" cy="504" r="4" fill="currentColor"/>
-<text x="1021.0" y="408" text-anchor="start" font-size="13.5" fill="currentColor" >adjusted ensemble:</text>
-<text x="1021.0" y="424" text-anchor="start" font-size="13.5" fill="currentColor" >mean margin,</text>
-<text x="1021.0" y="440" text-anchor="start" font-size="13.5" fill="currentColor" >mean total,</text>
-<text x="1021.0" y="456" text-anchor="start" font-size="13.5" fill="currentColor" >P(win), P(cover),</text>
-<text x="1021.0" y="472" text-anchor="start" font-size="13.5" fill="currentColor" >P(under)</text>
-<path d="M735,474 L735,538" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M205.0,540 L975.0,540" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<path d="M205.0,540 L205.0,568" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<text x="213.0" y="558" text-anchor="start" font-size="13.5" fill="currentColor" >lean = mean margin − spread</text>
-<path d="M590.0,540 L590.0,568" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<text x="598.0" y="558" text-anchor="start" font-size="13.5" fill="currentColor" >lean = mean total − line</text>
-<path d="M975.0,540 L975.0,568" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<text x="983.0" y="558" text-anchor="start" font-size="13.5" fill="currentColor" >P(win) vs the price</text>
-<rect x="30" y="568" width="350" height="72" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
-<text x="205.0" y="593" text-anchor="middle" font-size="16" font-weight="600">SPREAD · the forecast's own gap</text>
-<text x="205.0" y="613" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">our margin disagrees with the spread</text>
-<text x="205.0" y="630" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">by enough; phased in as teams play</text>
-<rect x="415" y="568" width="350" height="72" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
-<text x="590.0" y="593" text-anchor="middle" font-size="16" font-weight="600">TOTAL · a market pattern only</text>
-<text x="590.0" y="613" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">our own total is shown, not staked;</text>
-<text x="590.0" y="630" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">unders at neutral sites: paused for now</text>
-<rect x="800" y="568" width="350" height="72" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
-<text x="975.0" y="593" text-anchor="middle" font-size="16" font-weight="600">MONEYLINE · follows the spread bet</text>
-<text x="975.0" y="613" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">only the underdog the spread rule</text>
-<text x="975.0" y="630" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">already backs, at a reduced size</text>
-<text x="590.0" y="657" text-anchor="middle" font-size="13.5" fill="currentColor" >two more signals are tracked and graded with no money on them</text>
-<rect x="330" y="712" width="520" height="66" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
-<text x="590.0" y="737" text-anchor="middle" font-size="16" font-weight="600">Stake</text>
-<text x="590.0" y="757" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">fractional Kelly on the probability</text>
-<text x="590.0" y="774" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">per-bet, per-game and daily caps</text>
-<path d="M205.0,640 L205.0,745 L330,745" fill="none" stroke="var(--stake)" stroke-width="2.2" marker-end="url(#arr-stake)"/>
-<path d="M590.0,640 L590.0,712" fill="none" stroke="var(--stake)" stroke-width="2.2" marker-end="url(#arr-stake)"/>
-<path d="M975.0,640 L975.0,745 L850,745" fill="none" stroke="var(--stake)" stroke-width="2.2" marker-end="url(#arr-stake)"/>
-<rect x="30" y="838" width="350" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="205.0" y="863" text-anchor="middle" font-size="16" font-weight="600">Sheet and site</text>
-<text x="205.0" y="883" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">plays with dollar stakes, sheet, cards, opens</text>
-<rect x="415" y="838" width="350" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="590.0" y="863" text-anchor="middle" font-size="16" font-weight="600">Ledger, next morning</text>
-<text x="590.0" y="883" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">grades every bet vs finals, closing-line value</text>
-<rect x="800" y="838" width="350" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
-<text x="975.0" y="863" text-anchor="middle" font-size="16" font-weight="600">Review before any change</text>
-<text x="975.0" y="883" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">rules move only on clean, graded results</text>
-<path d="M370,778 L370,812 L205.0,812 L205.0,838" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<text x="300" y="806" text-anchor="middle" font-size="13.5" fill="currentColor" >stakes</text>
-<path d="M380,871 L415,871" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
-<path d="M765,871 L800,871" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="0" y="30" width="1180" height="250" rx="5" fill="var(--band)"/>
+<text x="14" y="50" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">1 · TWO FORECASTS — no market yet</text>
+<rect x="0" y="294" width="1180" height="108" rx="5" fill="var(--band)"/>
+<text x="14" y="314" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">2 · ADJUSTMENTS — still no line for today</text>
+<rect x="0" y="416" width="1180" height="98" rx="5" fill="var(--band)"/>
+<text x="14" y="436" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">3 · THE MARKET ENTERS</text>
+<rect x="0" y="530" width="1180" height="170" rx="5" fill="var(--band)"/>
+<text x="14" y="550" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">4 · DECIDE EACH MARKET</text>
+<rect x="0" y="716" width="1180" height="104" rx="5" fill="var(--band)"/>
+<text x="14" y="736" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">5 · SIZE AND CAP</text>
+<rect x="0" y="836" width="1180" height="126" rx="5" fill="var(--band)"/>
+<text x="14" y="856" font-size="13" font-weight="700" fill="var(--ink-2)" letter-spacing="0.06">6 · PUBLISH, GRADE, REVIEW</text>
+<rect x="8" y="64" width="250" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="133.0" y="92" text-anchor="middle" font-size="16" font-weight="600">Torvik (T-Rank) ratings</text>
+<text x="133.0" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">plus box scores, rest, site</text>
+<rect x="290" y="64" width="250" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="415.0" y="92" text-anchor="middle" font-size="16" font-weight="600">Matchup model</text>
+<text x="415.0" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">expected stats for this game</text>
+<rect x="572" y="64" width="250" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="697.0" y="92" text-anchor="middle" font-size="16" font-weight="600">10,000 simulated games</text>
+<text x="697.0" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">each scored by the model</text>
+<rect x="854" y="64" width="318" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="1013.0" y="92" text-anchor="middle" font-size="16" font-weight="600">Torvik-ratings forecast</text>
+<text x="1013.0" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">margin, total, win chance</text>
+<path d="M258,99 L290,99" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M540,99 L572,99" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M822,99 L854,99" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="8" y="150" width="250" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="133.0" y="178" text-anchor="middle" font-size="16" font-weight="600">KenPom ratings</text>
+<text x="133.0" y="198" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">plus box scores, rest, site</text>
+<rect x="290" y="150" width="250" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="415.0" y="178" text-anchor="middle" font-size="16" font-weight="600">Matchup model</text>
+<text x="415.0" y="198" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">expected stats for this game</text>
+<rect x="572" y="150" width="250" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="697.0" y="178" text-anchor="middle" font-size="16" font-weight="600">10,000 simulated games</text>
+<text x="697.0" y="198" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">each scored by the model</text>
+<rect x="854" y="150" width="318" height="70" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="1013.0" y="178" text-anchor="middle" font-size="16" font-weight="600">KenPom-ratings forecast</text>
+<text x="1013.0" y="198" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">margin, total, win chance</text>
+<path d="M258,185 L290,185" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M540,185 L572,185" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M822,185 L854,185" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="590.0" y="256" text-anchor="middle" font-size="13.5" fill="currentColor">both use only what was known before the game; neither sees today's line</text>
+<path d="M1013.0,134 L1013.0,150" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<path d="M1013.0,220 L1013.0,287 L505.0,287 L505.0,326" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1021.0" y="242" text-anchor="start" font-size="13.5" fill="currentColor">each forecast, separately</text>
+<rect x="380" y="326" width="250" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="505.0" y="351" text-anchor="middle" font-size="16" font-weight="600">Calibration</text>
+<text x="505.0" y="371" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">running level, honest width</text>
+<rect x="650" y="326" width="250" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="775.0" y="351" text-anchor="middle" font-size="16" font-weight="600">Pregame shifts</text>
+<text x="775.0" y="371" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">who sat, altitude, fatigue</text>
+<rect x="920" y="326" width="252" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="1046.0" y="351" text-anchor="middle" font-size="16" font-weight="600">Totals correction</text>
+<text x="1046.0" y="371" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">earlier games' closing totals</text>
+<path d="M630,359 L650,359" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M900,359 L920,359" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="380" y="448" width="250" height="58" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="505.0" y="472" text-anchor="middle" font-size="16" font-weight="600">Odds pulls</text>
+<text x="505.0" y="492" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">1 AM, 8 AM, 1 PM, 5 PM CT</text>
+<rect x="650" y="448" width="250" height="58" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="775.0" y="472" text-anchor="middle" font-size="16" font-weight="600">The book's line</text>
+<text x="775.0" y="492" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">DraftKings; other books shown</text>
+<rect x="920" y="448" width="252" height="58" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
+<text x="1046.0" y="472" text-anchor="middle" font-size="16" font-weight="600">Our number</text>
+<text x="1046.0" y="492" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">average of the two margins</text>
+<path d="M630,477 L650,477" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1046.0,392 L1046.0,448" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M205.0,576 L1046.0,576" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<path d="M775.0,506 L775.0,576" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="775" cy="576" r="4" fill="currentColor"/>
+<path d="M1046.0,506 L1046.0,576" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="1046" cy="576" r="4" fill="currentColor"/>
+<path d="M205.0,576 L205.0,604" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="213.0" y="596" text-anchor="start" font-size="13.5" fill="currentColor">our number against the spread</text>
+<path d="M590.0,576 L590.0,604" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="598.0" y="596" text-anchor="start" font-size="13.5" fill="currentColor">our total against the line</text>
+<path d="M975.0,576 L975.0,604" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="983.0" y="596" text-anchor="start" font-size="13.5" fill="currentColor">win chance against the price</text>
+<rect x="30" y="604" width="350" height="72" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
+<text x="205.0" y="629" text-anchor="middle" font-size="16" font-weight="600">SPREAD · the main bet</text>
+<text x="205.0" y="649" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">our number clearly away from the spread,</text>
+<text x="205.0" y="666" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">no huge spreads, established teams</text>
+<rect x="415" y="604" width="350" height="72" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="590.0" y="629" text-anchor="middle" font-size="16" font-weight="600">TOTALS · shown, not staked</text>
+<text x="590.0" y="649" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">our total is on every game;</text>
+<text x="590.0" y="666" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">both unders bets are paused for now</text>
+<rect x="800" y="604" width="350" height="72" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
+<text x="975.0" y="629" text-anchor="middle" font-size="16" font-weight="600">MONEYLINE · follows the spread bet</text>
+<text x="975.0" y="649" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">only the underdog the spread rule</text>
+<text x="975.0" y="666" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">backs, up to a capped price</text>
+<text x="590.0" y="693" text-anchor="middle" font-size="13.5" fill="currentColor">a few more signals are tracked and graded with no money on them</text>
+<rect x="330" y="748" width="520" height="66" rx="5" stroke="var(--stake)" stroke-width="2.2" fill="var(--stake-soft)"/>
+<text x="590.0" y="771" text-anchor="middle" font-size="16" font-weight="600">Stake</text>
+<text x="590.0" y="790" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">a fraction of the Kelly stake on the probability</text>
+<text x="590.0" y="807" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">smaller on near coin flips; per-bet, per-game and daily caps</text>
+<path d="M205.0,676 L205.0,781 L330,781" fill="none" stroke="var(--stake)" stroke-width="2.2" marker-end="url(#arr-stake)"/>
+<path d="M975.0,676 L975.0,781 L850,781" fill="none" stroke="var(--stake)" stroke-width="2.2" marker-end="url(#arr-stake)"/>
+<rect x="30" y="874" width="350" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="205.0" y="899" text-anchor="middle" font-size="16" font-weight="600">The 8:10 AM sheet</text>
+<text x="205.0" y="919" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">the bet of record, on the site</text>
+<rect x="415" y="874" width="350" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="590.0" y="899" text-anchor="middle" font-size="16" font-weight="600">Ledger, next morning</text>
+<text x="590.0" y="919" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">finals and closing-line value</text>
+<rect x="800" y="874" width="350" height="66" rx="5" stroke="currentColor" stroke-width="1.3" fill="var(--panel)"/>
+<text x="975.0" y="899" text-anchor="middle" font-size="16" font-weight="600">Review before any change</text>
+<text x="975.0" y="919" text-anchor="middle" font-size="13.5" fill="var(--ink-2)">rules move only on clean, graded results</text>
+<path d="M370,814 L370,874" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="380" y="850" text-anchor="start" font-size="13.5" fill="currentColor">stakes</text>
+<path d="M380,907 L415,907" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M765,907 L800,907" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr)"/>
         </g>
       </svg></div>
       <div class="legend"><span class="stake">staked path</span><span>forecast and plumbing</span></div>
-      <figcaption class="muted" style="margin:.6rem .25rem 0">Spreads carry the bets. A moneyline only follows a spread bet, and the model&rsquo;s own total is shown without a stake. Every signal is graded against the final score and the book&rsquo;s own number, and those results are what any later change to a rule has to beat.</figcaption>
+      <figcaption class="muted" style="margin:.6rem .25rem 0">Spreads carry the bets, on the average of the two forecasts. A moneyline only follows a spread bet. Totals are forecast for every game and shown without a stake. Every signal is graded against the final score and the book&rsquo;s closing number, and those results are what any later change to a rule has to beat.</figcaption>
     </figure>
 
-    <h2>The forecast</h2>
+    <h2>Two forecasts, side by side</h2>
+    <div class="card">
+      <p>Since the evening of 18 December 2026 two complete forecasting systems run for every game, each with its own models and its own fitted adjustments:</p>
+      <ul>
+        <li><strong>The Torvik forecast</strong> (the row labelled BART on the Games tab) is built on Bart Torvik's T-Rank team ratings.</li>
+        <li><strong>The KenPom forecast</strong> is built the same way, but on KenPom's team ratings. KenPom's ratings are only an input here: the numbers on this site are always our own forecast, never KenPom's own predictions.</li>
+      </ul>
+      <p>Both run four times a day, a few minutes apart, on the same odds pull. Averaging two forecasts built on different ratings smooths out the quirks of either one. On the three most recent seasons the average was the best of the choices tested for picking spread bets (Torvik alone, KenPom alone, or only when both agree).</p>
+    </div>
+
+    <h2>How each forecast is made</h2>
     <div class="card">
       <ul>
-        <li><strong>Inputs are strictly pregame.</strong> Season-to-date team statistics, roster context, rest, site and the point in the season, built so that nothing from the game itself or from later games can leak in. Before a team has played, its statistical profile starts from a preseason prior built from its previous season, the prior-season lines of its returning roster and the preseason ratings; its own results take over from its first game. A team in its first Division I season has none of that history, so its games are forecast only once it has played, and are shown without a stake until it has a run of its own results.</li>
-        <li><strong>An IC hedge model</strong> adjusts each team's season-to-date profile toward what the matchup implies, with bounded moves. It predicts the inputs the game will be played with, not the score.</li>
-        <li><strong>An ensemble of ten thousand members</strong> is generated around those hedged profiles, after a recent-tempo adjustment, within each team's recent variability. The scoring model scores every member. The ensemble's mean is the forecast on the sheet and its shares are the probabilities; there is no separate point forecast. The width of the ensemble is then matched, game by game, to how far forecasts like it have really missed, so a probability on the sheet is neither bolder nor more timid than the record supports.</li>
-        <li><strong>Early in the season</strong> a team's own box scores are too thin to carry a forecast. In a team's first few games the margin leans mostly on a simple ratings formula built from the same pregame inputs, and the full model takes over as the games accumulate.</li>
-        <li><strong>The total gets its own pace forecast.</strong> How many possessions a game will have is forecast separately, from team ratings, box scores and play-by-play, and blended with the main model's pace before the total is scored. The margin does not use it.</li>
-        <li><strong>Calibration and pregame adjustments</strong> correct the score level through the season and account for who sat a team's last game, for altitude and for postseason back-to-backs.</li>
+        <li><strong>Inputs are strictly pregame.</strong> Season-to-date team statistics, roster context, rest, travel, site and the point in the season, built so that nothing from the game itself or from later games can leak in. Before a team has played, it starts from a preseason estimate built from its previous season, its returning players and the preseason ratings; its own results take over from its first game. A team in its first Division I season has none of that history, so its games are forecast only once it has played, and are shown without a stake until it has a run of its own results.</li>
+        <li><strong>A matchup model</strong> adjusts each team's season-to-date profile toward what this particular matchup implies, within limits. It predicts the statistics the game will be played with, not the score.</li>
+        <li><strong>Ten thousand simulated games.</strong> Around those expected statistics, ten thousand slightly different versions of the game are generated, within each team's recent ups and downs, and the scoring model scores every one. Their average is the forecast on the sheet, and the share of them that go a given way is the probability. The spread of those outcomes is then matched to how far forecasts like it have really missed, so a probability on the sheet is neither bolder nor more timid than the record supports.</li>
+        <li><strong>Early in the season</strong> a team's own box scores are too thin to carry a forecast, so in its first few games the margin leans mostly on a simple ratings formula, and the full model takes over as games accumulate.</li>
+        <li><strong>Pregame adjustments</strong> keep the score level honest through the season and account for who sat a team's last game, for altitude and for back-to-back games in the postseason.</li>
+        <li><strong>The total has its own pace forecast.</strong> How many possessions a game will have is forecast separately and blended in before the total is scored. Since 21 December the total also uses a newer pace forecast and each team's free-throw shooting.</li>
+        <li><strong>A totals correction (from 21 December).</strong> Our totals had been running a little low compared with the market. The total is now corrected using <em>earlier</em> games: how the league and each team have finished against the market's closing totals, and against our own past numbers. Today's line is never used for today's game. The correction touches only the total &mdash; margins, win chances and every spread and moneyline decision are unaffected.</li>
       </ul>
     </div>
 
-    <h2>The decision</h2>
+    <h2>Our number: what the bets are made on</h2>
     <div class="card">
-      <p>The rules follow one measurement: how the forecast's error compares with the market's on the same games. On margins the forecast starts the season well behind the market and has nearly caught it by midseason. On totals it never catches it. So spreads carry the bets, they are phased in as teams play games, and the model's own totals are shown without a stake.</p>
+      <p>For every game the Bet Sheet shows <strong>Our number</strong>: the average of the Torvik forecast's margin and the KenPom forecast's margin, written as a spread for the side we would bet. The spread rule, the moneyline that follows it, the cover chance and the confidence bar all read this number.</p>
+      <p>The two forecasts are still shown separately on the Games tab, so you can see when they agree and when they do not. If the KenPom forecast is not ready in time, or has no number for a game, Our number for that game is the Torvik forecast alone.</p>
+    </div>
+
+    <h2>The bets</h2>
+    <div class="card">
+      <p>The rules follow one measurement: how the forecast's error compares with the market's on the same games. On margins the forecast starts the season well behind the market and has nearly caught it by midseason. On totals it has not been good enough to beat the price. So spreads carry the bets, they wait until teams have played enough games, and totals are shown without a stake.</p>
       <ul>
-        <li><strong>Spreads.</strong> One rule. Our margin has to disagree with the spread by enough points to matter, and games with very large spreads are left alone. Nothing is staked until both teams have played enough games for the forecast to have caught up with the market; stakes are kept small at every stage, because on further seasons the rule was not chosen on it won clearly less often than on the ones it was. Every forecast is also run a second time on an independent set of team ratings. The second run never makes or changes a pick or a stake; it is shown beside the first and feeds one of the tracked signals.</li>
-        <li><strong>Moneylines.</strong> No moneyline rule of its own survived testing. The forecast picks the same winner as the market in the great majority of games, and its disagreements on price alone did not pay. A moneyline is staked only on an underdog the spread rule already backs, at a short enough price and a reduced size. No moneyline signal is shown at all until both teams have played enough games.</li>
-        <li><strong>Totals.</strong> The model's total is on the sheet for every game and is not staked. Across the seasons tested, its disagreements with the market's total did not win often enough to cover the price, and no second opinion changed that. One totals bet is staked at a small size: a weighted reading of several total forecasts against the market's line, taken on the under side only. On seasons it was not built on, its unders kept winning and its overs did not, so the overs are tracked with no money on them. It waits, like the spread bets, until both teams have played enough games. Another totals bet does not come from the model: the under at neutral sites, a market pattern that has held over many seasons and is strongest late in the season. It is paused for now and tracked with no money on it while this season's scoring runs high; when it is on, it is a small fixed size under its own daily cap. A total is either bet or passed; there is no middle tier.</li>
-        <li><strong>Tracked, not staked.</strong> Several more signals are recorded on every sheet and graded with no money on them: a short-priced underdog the forecast has winning outright; a combined reading of several total forecasts against the market's line; the total from a widely used public ratings projection when it sits far from the market's; whether the forecast's two runs agree on a spread pick; and a second version of the margin that is allowed to read the market's line, which the displayed forecast never does. Any of them gets a stake only if its live record earns it.</li>
-        <li><strong>Sizing.</strong> Fractional Kelly on the probability the staking rule settles on, with per-bet, per-game and daily caps. Games the market prices as near coin flips are staked at a reduced size. A confidence score from 0 to 100 accompanies every staked bet: it is where that bet ranks among past bets of the same kind, so a high score marks the bets that have historically been the strongest. It reads zero until a bet can be staked.</li>
-        <li><strong>Parlay of the day.</strong> One five-leg parlay a day, built from the sheet's spread picks at a small fixed stake. It is there for interest, sits outside the bankroll and the staking rules, and is graded every morning like everything else. A parlay multiplies whatever edge its legs have, in either direction, so early in the season, before the spread picks have shown an edge, it is expected to lose. The sheet says so beside it.</li>
+        <li><strong>Spreads.</strong> One rule: Our number has to differ from the book's spread by a set margin, very large spreads are skipped, and both teams have to have played enough games. Stakes are kept small &mdash; a fraction of the full Kelly stake &mdash; at every stage, because on seasons the rule was not chosen on it won clearly less often than on the ones it was.</li>
+        <li><strong>Moneylines.</strong> No moneyline rule of its own survived testing: the forecast picks the same winner as the market in the great majority of games, and its disagreements on price alone did not pay. A moneyline is staked only on an underdog the spread rule already backs, up to a capped price, at the same small size. Before comparing with the price, our win chance is pulled partway toward the market's, and the book's built-in margin is taken out of the price. No moneyline signal is shown until both teams have played enough games.</li>
+        <li><strong>Totals.</strong> Our total is on the sheet for every game and is not staked. Two unders bets existed and both are <strong>paused</strong>: the under at neutral sites (a market pattern, paused since late November) and the under from a combined reading of several total forecasts (paused on 17 December, when a fuller test with overtime included showed no edge). Both are still tracked with no money on them. The combined-reading unders will be re-checked after this week's refit; the neutral-site unders later in the season.</li>
+        <li><strong>Sizing.</strong> A fraction of the Kelly stake on the probability, with per-bet, per-game and daily caps. Games the market prices as near coin flips are staked at a reduced size. Games where the site is in dispute or the odds are stale are not staked.</li>
+        <li><strong>Confidence bar.</strong> A score from 0 to 100 beside every staked bet: where that bet ranks among past bets of the same kind, so 67 or more is the top third. It reads zero until a bet can be staked.</li>
+      </ul>
+    </div>
+
+    <h2>The two $5 parlays</h2>
+    <div class="card">
+      <p>Both parlays sit outside the bankroll and the staking rules, at a fixed $5, and are graded every morning like everything else. A parlay multiplies whatever edge its legs have, in either direction.</p>
+      <ul>
+        <li><strong>Parlay of the day.</strong> Five of the sheet's spread picks at the 8:10 AM prices.</li>
+        <li><strong>Teased spread parlay (from 21 December).</strong> Built to a target payout rather than a fixed shape. From the sheet's spread leans it tries 3 to 6 legs, each teased by the same number of points (anywhere from 2 to 8), and keeps the combination with the best chance of winning among those that pay at least six times the stake. The card shows the teased lines, about what $5 pays, our chance, the market's chance, and the smallest payout at which it is worth taking. The teased totals card was dropped on 20 December: no teased total beat a fair price at any depth.</li>
+      </ul>
+    </div>
+
+    <h2>The 8 AM sheet and the page through the day</h2>
+    <div class="card">
+      <ul>
+        <li><strong>The bet of record is the 8:10 AM Central sheet</strong> on game day. That is the one the bets are placed from, and the one the ledger grades &mdash; not whichever sheet came last.</li>
+        <li>The page updates again after the 1 PM and 5 PM odds pulls with later lines. Those updates are for reference; they do not change the record.</li>
+        <li>On the Games tab, the Torvik (BART) row is <strong>frozen at the morning number</strong> once the 8 AM sheet exists, so the row you bet from does not shift under you later in the day.</li>
+        <li>If the 8 AM sheet is missing, or a later update fails, a <strong>notice</strong> appears at the top of the page saying so &mdash; for example that the page is still showing the overnight run, which is not the bet of record.</li>
+        <li>There is <strong>no night card and no evening card</strong>. The 1 AM card was removed on 21 December: bets are made once, at about 8 AM on game day, and tomorrow's games are not shown before game day.</li>
+      </ul>
+      <!-- (settled 21 Dec 17:44: the frozen BART row, the missing-sheet notice and the night-card removal are live, rows E5, E6, E8; the night card leaves the page at the 01:25 publish of 22 Dec) -->
+    </div>
+
+    <h2>Tracked, and retired</h2>
+    <div class="card">
+      <p>A few more signals are recorded on every sheet and graded with no money on them. Any of them gets a stake only if its live record earns it:</p>
+      <ul>
+        <li>the two paused unders bets described above;</li>
+        <li>whether a re-run of the Torvik forecast on the other set of ratings agrees with a spread pick;</li>
+        <li>a solid favourite the forecast has winning by 3 or more points beyond the spread (graded on its moneyline).</li>
+      </ul>
+      <p>Many earlier signals were <strong>retired</strong> because they showed no edge once tested honestly. They are no longer shown or graded, though their old rows stay in the ledger:</p>
+      <ul>
+        <li><strong>24 November:</strong> four totals readings &mdash; a general lean toward unders, Torvik's own projected total sitting 7 or more points from the line or 3 or more under it, and Torvik's total and ours agreeing.</li>
+        <li><strong>12 December:</strong> the spread and moneyline picks from a second family of models (decision-tree models), including the &ldquo;both models agree&rdquo; spread pick; our own totals model as a separate signal (the combined reading replaced it); Torvik's total 5 or more from the line; a version of the spread pick that was allowed to read the market's line; an underdog to win by 2 or more; and the top-25 road underdog.</li>
+        <li><strong>20&ndash;21 December:</strong> the teased totals card and the night card.</li>
       </ul>
     </div>
 
     <h2>How it is kept honest</h2>
     <div class="card">
-      <p>Two things are structural and hold everywhere. <strong>The forecast never sees the betting line</strong> &mdash; it cannot quietly copy the market and then present the agreement as skill. And <strong>every signal on the sheet, staked or not, is graded against the final score and the book&rsquo;s own number</strong>; the season record page is generated from that ledger, not written by hand. One sheet a day, the one published at a fixed time in the morning, is the bet of record: the ledger grades that sheet, not whichever came last.</p>
-      <p>The record page also puts the forecast's error beside the market's, and beside a widely used public ratings projection, on the same finished games. That table is the plainest check on the forecast itself, separate from any bet.</p>
+      <p><strong>Judge it by the closing line and by calibration, not by streaks.</strong> The best evidence a bet was good is that the line moved toward it before the game (closing-line value), and that the chances on the sheet come true about as often as they say. A week of wins or losses says very little either way.</p>
+      <p>Two things hold everywhere. <strong>No forecast ever sees today's line for today's game</strong> &mdash; it cannot quietly copy the market and present the agreement as skill. And <strong>every signal on the sheet, staked or not, is graded against the final score and the book&rsquo;s closing number</strong>; the Season Record is generated from that ledger, not written by hand. The record page also puts the forecast's error beside the market's on the same finished games, the plainest check on the forecast itself.</p>
       <h3 style="font-size:1.15rem;margin:1.4rem 0 .5rem;color:#0b0b0b">What an audit changed</h3>
-      <p>In November 2026 an audit found that the earlier backtests were flattered by hindsight. Some team inputs in the historical files were end-of-season values, so a forecast for a November game had been made with information that did not exist until March. The backtests were rebuilt from forecasts that use only what was known on the day, and every betting rule was tested again on those.</p>
-      <p>Most of the earlier rules did not survive. The agreement-of-two-models rule on spreads, the totals profiles and the stand-alone moneyline rule all lost their edge once the hindsight was removed, and they were retired. What is described above is what was left.</p>
+      <p>In November 2026 an audit found that the earlier backtests were flattered by hindsight: some team inputs in the historical files were end-of-season values, so a forecast for a November game had been made with information that did not exist until March. The backtests were rebuilt from forecasts that use only what was known on the day, and every betting rule was tested again. Most of the earlier rules did not survive and were retired; what is described above is what was left.</p>
       <h3 style="font-size:1.15rem;margin:1.4rem 0 .5rem;color:#0b0b0b">What the record page is not</h3>
-      <p>The three past seasons shown there are a backtest, not a track record: each season replayed through today's rules. Four things keep them from being a clean out-of-sample test:</p>
+      <p>The past seasons shown there are a backtest, not a track record: each season replayed through today's rules. Several things keep them from being a clean test:</p>
       <ul>
-        <li><strong>The scoring network drew its validation sample at random from every season</strong>, so the forecasts behind those seasons are partly in sample. The matchup model is cleaner: the version behind each backtest season was not trained on that season's games.</li>
-        <li><strong>The betting rules were chosen by looking at these seasons.</strong> Which markets to bet, how large a disagreement has to be, when in the season to start &mdash; all of it was selected on the same data it is scored on.</li>
-        <li><strong>Two of the three seasons are priced off a soft book</strong> and only the most recent off the sharper one. The soft seasons look better for that reason alone; the sharp one is the fairer guide to what live play will face.</li>
+        <li><strong>The models saw those seasons.</strong> The scoring model was trained with games from every season, and the two forecasts were chosen partly on how they did on these seasons.</li>
+        <li><strong>The betting rules were chosen on these seasons</strong> &mdash; which markets to bet, how large a disagreement has to be, when in the season to start.</li>
+        <li><strong>On older seasons the picture is weaker.</strong> Tested on eight earlier seasons, the spread rule came out about break-even against closing lines, and averaging the two forecasts did no better there than either one alone.</li>
         <li><strong>A backtest assumes every bet was available at the price shown.</strong> Real books and real limits do not guarantee that.</li>
       </ul>
-      <p>So the honest reading is that the edge is plausible across three seasons and established on none of them yet. The next genuinely clean sample is live play, and it starts from zero. Because nothing is staked until teams have played enough games, the live staked record does not begin until well into December.</p>
+      <p>So the honest reading is that the edge is plausible and not yet established. Live play is the clean sample, and because nothing is staked until teams have played enough games, it only began in December and is still small.</p>
       <h3 style="font-size:1.15rem;margin:1.4rem 0 .5rem;color:#0b0b0b">Changing a rule</h3>
-      <p>A change has to beat the current rule on every season available, and hold up on the sharp-book season rather than being carried by the soft ones &mdash; a rule that wins only in aggregate is not kept. Once live results exist they outrank any backtest, and a rule the live season contradicts goes, whatever the backtest said.</p>
-      <p class="muted">Specific thresholds, coefficients, feature definitions and model files are not published.</p>
+      <p>A change is written down before its test is run, and has to beat the current rule on every season available &mdash; a rule that wins only in total is not kept. A forecast improvement that is better or even on the tested seasons is switched on; a staking change also needs the owner's yes. Once live results exist they outrank any backtest, and a rule the live season contradicts goes, whatever the backtest said.</p>
+    </div>
+
+    <h2>Where the data comes from</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Bart Torvik (T-Rank):</strong> team ratings, team box scores and player game logs, downloaded overnight and early each morning.</li>
+        <li><strong>KenPom:</strong> team ratings, through a paid subscription, used only as inputs to the second forecast.</li>
+        <li><strong>Sportsbook odds:</strong> spreads, totals and moneylines pulled at about 1 AM, 8 AM, 1 PM and 5 PM Central. DraftKings is the book we bet and grade against; other books are shown beside it for comparison, and each spread pick notes whether the line has moved toward or away from it since it opened.</li>
+        <li><strong>ESPN:</strong> the schedule, tip times and sites, play-by-play, and the closing lines of finished games.</li>
+      </ul>
+      <p class="muted">Model files, coefficients and feature definitions are not published.</p>
     </div>
     <a class="back" href="college-bball-predictions.html">&larr; Back to today's predictions</a>
   </main>
