@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T23:25:28Z",
+ "generated": "2026-12-23T07:25:06Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6885,14 +6885,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 26,
+  "days": 27,
   "won": 1,
-  "pending": 1,
-  "staked": 130.0,
-  "profit": -0.84,
-  "roi": -0.0065,
-  "legs_won": 67,
-  "legs": 130,
+  "pending": 0,
+  "staked": 135.0,
+  "profit": -5.84,
+  "roi": -0.0433,
+  "legs_won": 69,
+  "legs": 135,
   "history": [
    {
     "date": 20261122,
@@ -7910,40 +7910,40 @@
    },
    {
     "date": 20261222,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 123.34,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Louisiana Tech -13.5",
       "odds": -110,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "65-52"
      },
      {
       "bet": "Stanford -10.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "72-59"
      },
      {
       "bet": "James Madison -18.5",
       "odds": -112,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "70-57"
      },
      {
       "bet": "Furman +1.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "86-84"
      },
      {
       "bet": "Loyola Marymount +7.5",
       "odds": -119,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "71-67"
      }
     ]
    }
@@ -7951,12 +7951,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 9,
+   "days": 10,
    "won": 2,
-   "pending": 1,
-   "est_profit": 27.12,
-   "legs_won": 34,
-   "legs": 50,
+   "pending": 0,
+   "est_profit": 22.12,
+   "legs_won": 38,
+   "legs": 55,
    "history": [
     {
      "date": 20261213,
@@ -8300,45 +8300,45 @@
     },
     {
      "date": 20261222,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 5.0,
      "p_all": 0.1751,
      "format": "target",
      "legs": [
       {
        "bet": "Furman +6.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "86-84"
       },
       {
        "bet": "Radford +6.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "77-73"
       },
       {
        "bet": "James Madison -13.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "70-57"
       },
       {
        "bet": "Louisiana Tech -8.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "65-52"
       },
       {
        "bet": "Memphis -11.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "102-67"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 9,
+    "cards": 10,
     "won": 2,
-    "mean_p": 0.1801,
-    "won_share": 0.2222
+    "mean_p": 0.1796,
+    "won_share": 0.2
    },
    "format_change": {
     "date": 20261221,
