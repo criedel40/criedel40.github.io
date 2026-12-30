@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T07:25:17Z",
+ "generated": "2026-12-30T14:25:18Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6911,7 +6911,7 @@
   "stake": 5.0,
   "days": 28,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 140.0,
   "profit": -10.84,
   "roi": -0.0774,
@@ -8009,6 +8009,45 @@
       "final": "102-64"
      }
     ]
+   },
+   {
+    "date": 20261230,
+    "result": "pending",
+    "profit": null,
+    "payout": 121.19,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Purdue -2.5",
+      "odds": -109,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Georgetown +1.5",
+      "odds": -109,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Virginia Tech +1.5",
+      "odds": -118,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Tulsa -3.5",
+      "odds": -114,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Boston University -10.5",
+      "odds": -111,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -8016,7 +8055,7 @@
   "spreads": {
    "days": 11,
    "won": 2,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 17.12,
    "legs_won": 40,
    "legs": 60,
@@ -8428,6 +8467,46 @@
        "bet": "Evansville +11.5",
        "result": "loss",
        "final": "59-82"
+      }
+     ]
+    },
+    {
+     "date": 20261230,
+     "result": "pending",
+     "est_profit": null,
+     "tease": 6.5,
+     "p_all": 0.179,
+     "format": "target",
+     "legs": [
+      {
+       "bet": "Virginia Tech +8.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Purdue +4.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Navy +8.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Fordham +12.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Boston University -4.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Northern Kentucky +4.0",
+       "result": "pending",
+       "final": null
       }
      ]
     }
