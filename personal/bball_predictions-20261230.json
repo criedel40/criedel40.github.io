@@ -1,7 +1,7 @@
 {
  "_meta": {
   "date": 20261230,
-  "generated": "2026-12-30T14:46:46Z",
+  "generated": "2026-12-30T15:13:54Z",
   "sheet_generated": "2026-12-30T14:11:21Z",
   "model": "Beyond the Arc DL (ic_wide_matchup_context_v30_bart_ens5)",
   "members": 10000,
@@ -354,16 +354,16 @@
     "stake": 5.0,
     "tease": 10.0,
     "format": "agree",
-    "agree": 22,
+    "agree": 21,
     "legs": [
      {
       "market": "total",
       "home": "UAB",
       "away": "Tulane",
       "side": "over",
-      "line": 139.5,
+      "line": 138.5,
       "main_line": 149.5,
-      "bet": "Over 139.5",
+      "bet": "Over 138.5",
       "level": 4,
       "gap": 5.17,
       "gaps": [
@@ -371,28 +371,10 @@
        5.2,
        5.5
       ],
-      "p": 0.75,
-      "model_price": 0.747,
+      "points": 11.0,
+      "p": 0.77,
+      "model_price": 0.78,
       "commence": "2026-12-31T00:30:00Z"
-     },
-     {
-      "market": "total",
-      "home": "Wofford",
-      "away": "Tennessee Tech",
-      "side": "under",
-      "line": 184.5,
-      "main_line": 174.5,
-      "bet": "Under 184.5",
-      "level": 4,
-      "gap": -4.17,
-      "gaps": [
-       -5.4,
-       -4.6,
-       -2.5
-      ],
-      "p": 0.75,
-      "model_price": 0.747,
-      "commence": "2026-12-30T23:00:00Z"
      },
      {
       "market": "total",
@@ -409,8 +391,9 @@
        -2.9,
        -2.5
       ],
+      "points": 10.0,
       "p": 0.735,
-      "model_price": 0.747,
+      "model_price": 0.76,
       "commence": "2026-12-30T19:00:00Z"
      },
      {
@@ -418,9 +401,9 @@
       "home": "DePaul",
       "away": "Seton Hall",
       "side": "over",
-      "line": 119.5,
+      "line": 120.5,
       "main_line": 129.5,
-      "bet": "Over 119.5",
+      "bet": "Over 120.5",
       "level": 2,
       "gap": 2.33,
       "gaps": [
@@ -428,8 +411,9 @@
        2.8,
        2.5
       ],
-      "p": 0.735,
-      "model_price": 0.747,
+      "points": 9.0,
+      "p": 0.715,
+      "model_price": 0.74,
       "commence": "2026-12-30T21:00:00Z"
      },
      {
@@ -437,9 +421,9 @@
       "home": "Memphis",
       "away": "East Carolina",
       "side": "over",
-      "line": 148.5,
+      "line": 147.5,
       "main_line": 158.5,
-      "bet": "Over 148.5",
+      "bet": "Over 147.5",
       "level": 2,
       "gap": 2.27,
       "gaps": [
@@ -447,16 +431,37 @@
        2.7,
        0.5
       ],
-      "p": 0.735,
-      "model_price": 0.747,
+      "points": 11.0,
+      "p": 0.755,
+      "model_price": 0.78,
       "commence": "2026-12-31T02:30:00Z"
+     },
+     {
+      "market": "total",
+      "home": "Bucknell",
+      "away": "Colgate",
+      "side": "over",
+      "line": 129.5,
+      "main_line": 138.5,
+      "bet": "Over 129.5",
+      "level": 2,
+      "gap": 2.2,
+      "gaps": [
+       2.7,
+       1.4,
+       2.5
+      ],
+      "points": 9.0,
+      "p": 0.715,
+      "model_price": 0.74,
+      "commence": "2026-12-31T00:00:00Z"
      }
     ],
-    "p_all": 0.2233,
-    "fair_decimal": 4.477,
-    "model_decimal": 4.299,
-    "model_payout": 21.5,
-    "worth_if_pays": 22.39,
+    "p_all": 0.2184,
+    "fair_decimal": 4.578,
+    "model_decimal": 3.784,
+    "model_payout": 18.92,
+    "worth_if_pays": 22.89,
     "ladder": []
    }
   },
