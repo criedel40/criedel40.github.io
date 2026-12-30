@@ -1022,17 +1022,17 @@
       const card = document.createElement('div'); card.className = 'parlay-card';
       const h = document.createElement('div'); h.className = 'parlay-title'; card.appendChild(h);
       if (!p.legs || !p.legs.length) { h.textContent = `Teased totals parlay: ${p.note || 'none today'}`; box.appendChild(card); return; }
-      h.textContent = `${p.legs.length} games, each teased ${p.tease} points \u00b7 $${p.stake.toFixed(0)}`;
+      h.textContent = `${p.legs.length} games, each line moved about ${p.tease} points our way \u00b7 $${p.stake.toFixed(0)}`;
       const signed = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1);
       const wrap = document.createElement('div'); wrap.style.overflowX = 'auto';
       const t = document.createElement('table'); t.className = 'prediction-table';
-      t.innerHTML = '<thead><tr><th>#</th><th>Level</th><th>Game</th><th>Bet</th><th class="num">Line</th><th class="num">Our BART model</th><th class="num">Our KenPom model</th><th class="num">BART</th><th class="num">Average</th><th>Start (CT)</th></tr></thead>';
+      t.innerHTML = '<thead><tr><th>#</th><th>Level</th><th>Game</th><th>Bet</th><th class="num">Line</th><th class="num">Moved</th><th class="num">Our BART model</th><th class="num">Our KenPom model</th><th class="num">BART</th><th class="num">Average</th><th>Start (CT)</th></tr></thead>';
       const tb = document.createElement('tbody');
       p.legs.forEach((l, i) => {
         const tr = document.createElement('tr'), when = l.commence ? new Date(l.commence) : null;
         const start = when && !isNaN(when) ? when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }) : '\u2014';
-        [String(i + 1), l.level ? l.level + '+' : 'under 1', `${l.away} at ${l.home}`, l.bet, String(l.main_line), ...l.gaps.map(signed), signed(l.gap), start].forEach((c, k) => {
-          const td = document.createElement('td'); if (k >= 4 && k <= 8) td.className = 'num'; if (k === 3) td.style.fontWeight = '700'; td.textContent = c; tr.appendChild(td);
+        [String(i + 1), l.level ? l.level + '+' : 'under 1', `${l.away} at ${l.home}`, l.bet, String(l.main_line), l.points == null ? '\u2014' : String(l.points), ...l.gaps.map(signed), signed(l.gap), start].forEach((c, k) => {
+          const td = document.createElement('td'); if (k >= 4 && k <= 9) td.className = 'num'; if (k === 3) td.style.fontWeight = '700'; td.textContent = c; tr.appendChild(td);
         });
         tb.appendChild(tr);
       });
@@ -1041,7 +1041,7 @@
       sum.textContent = `Chance all ${p.legs.length} hit: about ${(100 * p.p_all).toFixed(0)}% \u00b7 $${p.stake.toFixed(0)} should pay about $${p.model_payout.toFixed(2)} \u00b7 take it only if it pays at least $${p.worth_if_pays.toFixed(2)}`;
       card.appendChild(sum);
       const note = document.createElement('div'); note.className = 'parlay-note';
-      note.textContent = 'All three totals must be on the same side of the DraftKings line; the three columns show how far each is from it. The card starts with games averaging 4 or more points from the line, then 3, 2, 1 and under 1 until it has five. From the 8:10 AM sheet. The payout is our estimate: the bet slip has the real one. In past seasons this about broke even. A $5 side bet, outside the bankroll rules.';
+      note.textContent = 'All three totals must be on the same side of the DraftKings line; the three columns show how far each is from it. The card starts with games averaging 4 or more points from the line, then 3, 2, 1 and under 1 until it has five. Bets are on DraftKings Predictions\u2019 own totals, 120.5 to 180.5 in steps of 3; a game with no total 9 or more points our way is left out. From the 8:10 AM sheet. The payout is our estimate: the bet slip has the real one. At prices like these, past tests run from about 11% down (eleven seasons, older model) to 13% up (current models, two seasons). A $5 side bet, outside the bankroll rules.';
       card.appendChild(note); box.appendChild(card);
     }
     // The night card (17 Dec 2026, owner): the 1 AM sheet's spread picks and teased legs at the 1 AM DraftKings line.  DISPLAY ONLY:
