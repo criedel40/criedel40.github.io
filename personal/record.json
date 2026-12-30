@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T23:25:21Z",
+ "generated": "2026-12-30T07:25:17Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6909,14 +6909,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 27,
+  "days": 28,
   "won": 1,
-  "pending": 1,
-  "staked": 135.0,
-  "profit": -5.84,
-  "roi": -0.0433,
-  "legs_won": 69,
-  "legs": 135,
+  "pending": 0,
+  "staked": 140.0,
+  "profit": -10.84,
+  "roi": -0.0774,
+  "legs_won": 70,
+  "legs": 140,
   "history": [
    {
     "date": 20261122,
@@ -7973,40 +7973,40 @@
    },
    {
     "date": 20261229,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 127.47,
-    "legs_won": 0,
+    "legs_won": 1,
     "legs": [
      {
       "bet": "Boise St. -18.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "118-106"
      },
      {
       "bet": "Kansas St. -17.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "76-59"
      },
      {
       "bet": "Colorado -15.5",
       "odds": -108,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "73-66"
      },
      {
       "bet": "Utah -11.5",
       "odds": -113,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "95-98"
      },
      {
       "bet": "Murray St. -11.5",
       "odds": -106,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "102-64"
      }
     ]
    }
@@ -8014,12 +8014,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 10,
+   "days": 11,
    "won": 2,
-   "pending": 1,
-   "est_profit": 22.12,
-   "legs_won": 38,
-   "legs": 55,
+   "pending": 0,
+   "est_profit": 17.12,
+   "legs_won": 40,
+   "legs": 60,
    "history": [
     {
      "date": 20261213,
@@ -8398,45 +8398,45 @@
     },
     {
      "date": 20261229,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 5.0,
      "p_all": 0.1727,
      "format": "target",
      "legs": [
       {
        "bet": "Clemson +15.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "65-74"
       },
       {
        "bet": "Fresno St. +16.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "94-48"
       },
       {
        "bet": "Boise St. -13.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "118-106"
       },
       {
        "bet": "Northwestern -10.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "83-62"
       },
       {
        "bet": "Evansville +11.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "59-82"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 10,
+    "cards": 11,
     "won": 2,
-    "mean_p": 0.1796,
-    "won_share": 0.2
+    "mean_p": 0.179,
+    "won_share": 0.1818
    },
    "format_change": {
     "date": 20261221,
