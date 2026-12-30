@@ -1,7 +1,7 @@
 {
  "_meta": {
   "date": 20261230,
-  "generated": "2026-12-30T14:25:03Z",
+  "generated": "2026-12-30T14:46:46Z",
   "sheet_generated": "2026-12-30T14:11:21Z",
   "model": "Beyond the Arc DL (ic_wide_matchup_context_v30_bart_ens5)",
   "members": 10000,
@@ -348,7 +348,117 @@
     "ladder": [],
     "basis": "built to pay at least 6x the stake: of 52 choices (3-6 legs, teased 2-8 points), the one with the highest chance of winning; legs in the usual order: lines unmoved since 1 AM first, then rule-grade picks, underdogs, lean"
    },
-   "totals": null
+   "totals": null,
+   "totals_agree": {
+    "kind": "total",
+    "stake": 5.0,
+    "tease": 10.0,
+    "format": "agree",
+    "agree": 22,
+    "legs": [
+     {
+      "market": "total",
+      "home": "UAB",
+      "away": "Tulane",
+      "side": "over",
+      "line": 139.5,
+      "main_line": 149.5,
+      "bet": "Over 139.5",
+      "level": 4,
+      "gap": 5.17,
+      "gaps": [
+       4.8,
+       5.2,
+       5.5
+      ],
+      "p": 0.75,
+      "model_price": 0.747,
+      "commence": "2026-12-31T00:30:00Z"
+     },
+     {
+      "market": "total",
+      "home": "Wofford",
+      "away": "Tennessee Tech",
+      "side": "under",
+      "line": 184.5,
+      "main_line": 174.5,
+      "bet": "Under 184.5",
+      "level": 4,
+      "gap": -4.17,
+      "gaps": [
+       -5.4,
+       -4.6,
+       -2.5
+      ],
+      "p": 0.75,
+      "model_price": 0.747,
+      "commence": "2026-12-30T23:00:00Z"
+     },
+     {
+      "market": "total",
+      "home": "Holy Cross",
+      "away": "Army",
+      "side": "under",
+      "line": 153.5,
+      "main_line": 143.5,
+      "bet": "Under 153.5",
+      "level": 2,
+      "gap": -2.53,
+      "gaps": [
+       -2.2,
+       -2.9,
+       -2.5
+      ],
+      "p": 0.735,
+      "model_price": 0.747,
+      "commence": "2026-12-30T19:00:00Z"
+     },
+     {
+      "market": "total",
+      "home": "DePaul",
+      "away": "Seton Hall",
+      "side": "over",
+      "line": 119.5,
+      "main_line": 129.5,
+      "bet": "Over 119.5",
+      "level": 2,
+      "gap": 2.33,
+      "gaps": [
+       1.7,
+       2.8,
+       2.5
+      ],
+      "p": 0.735,
+      "model_price": 0.747,
+      "commence": "2026-12-30T21:00:00Z"
+     },
+     {
+      "market": "total",
+      "home": "Memphis",
+      "away": "East Carolina",
+      "side": "over",
+      "line": 148.5,
+      "main_line": 158.5,
+      "bet": "Over 148.5",
+      "level": 2,
+      "gap": 2.27,
+      "gaps": [
+       3.6,
+       2.7,
+       0.5
+      ],
+      "p": 0.735,
+      "model_price": 0.747,
+      "commence": "2026-12-31T02:30:00Z"
+     }
+    ],
+    "p_all": 0.2233,
+    "fair_decimal": 4.477,
+    "model_decimal": 4.299,
+    "model_payout": 21.5,
+    "worth_if_pays": 22.39,
+    "ladder": []
+   }
   },
   "better_lines": [
    {

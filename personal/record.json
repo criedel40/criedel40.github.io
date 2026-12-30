@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T14:25:18Z",
+ "generated": "2026-12-30T14:47:04Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -8844,6 +8844,57 @@
     "won_share": 0.0
    },
    "dropped": 20261221
+  },
+  "totals_agree": {
+   "days": 0,
+   "won": 0,
+   "pending": 1,
+   "est_profit": 0,
+   "legs_won": 0,
+   "legs": 0,
+   "history": [
+    {
+     "date": 20261230,
+     "result": "pending",
+     "est_profit": null,
+     "tease": 10.0,
+     "p_all": 0.2233,
+     "format": "agree",
+     "legs": [
+      {
+       "bet": "Over 139.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 184.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 153.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 119.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 148.5",
+       "result": "pending",
+       "final": null
+      }
+     ]
+    }
+   ],
+   "calibration": {
+    "cards": 0,
+    "won": 0,
+    "mean_p": null,
+    "won_share": null
+   }
   }
  }
 }
