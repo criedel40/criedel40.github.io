@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T23:25:19Z",
+ "generated": "2026-12-31T07:25:18Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6917,14 +6917,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 28,
+  "days": 29,
   "won": 1,
-  "pending": 1,
-  "staked": 140.0,
-  "profit": -10.84,
-  "roi": -0.0774,
-  "legs_won": 70,
-  "legs": 140,
+  "pending": 0,
+  "staked": 145.0,
+  "profit": -15.84,
+  "roi": -0.1092,
+  "legs_won": 72,
+  "legs": 145,
   "history": [
    {
     "date": 20261122,
@@ -8020,40 +8020,40 @@
    },
    {
     "date": 20261230,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 121.19,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Purdue -2.5",
       "odds": -109,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "81-76"
      },
      {
       "bet": "Georgetown +1.5",
       "odds": -109,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "85-83"
      },
      {
       "bet": "Virginia Tech +1.5",
       "odds": -118,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "80-84"
      },
      {
       "bet": "Tulsa -3.5",
       "odds": -114,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "87-88"
      },
      {
       "bet": "Boston University -10.5",
       "odds": -111,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "70-77"
      }
     ]
    }
@@ -8061,12 +8061,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 11,
-   "won": 2,
-   "pending": 1,
-   "est_profit": 17.12,
-   "legs_won": 40,
-   "legs": 60,
+   "days": 12,
+   "won": 3,
+   "pending": 0,
+   "est_profit": 43.33,
+   "legs_won": 46,
+   "legs": 66,
    "history": [
     {
      "date": 20261213,
@@ -8480,50 +8480,50 @@
     },
     {
      "date": 20261230,
-     "result": "pending",
-     "est_profit": null,
+     "result": "win",
+     "est_profit": 26.21,
      "tease": 6.5,
      "p_all": 0.179,
      "format": "target",
      "legs": [
       {
        "bet": "Virginia Tech +8.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "80-84"
       },
       {
        "bet": "Purdue +4.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "81-76"
       },
       {
        "bet": "Navy +8.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "69-67"
       },
       {
        "bet": "Fordham +12.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "91-82"
       },
       {
        "bet": "Boston University -4.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "70-77"
       },
       {
        "bet": "Northern Kentucky +4.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "78-79"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 11,
-    "won": 2,
+    "cards": 12,
+    "won": 3,
     "mean_p": 0.179,
-    "won_share": 0.1818
+    "won_share": 0.25
    },
    "format_change": {
     "date": 20261221,
@@ -8854,54 +8854,54 @@
    "dropped": 20261221
   },
   "totals_agree": {
-   "days": 0,
+   "days": 1,
    "won": 0,
-   "pending": 1,
-   "est_profit": 0,
-   "legs_won": 0,
-   "legs": 0,
+   "pending": 0,
+   "est_profit": -5.0,
+   "legs_won": 4,
+   "legs": 5,
    "history": [
     {
      "date": 20261230,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 10.0,
      "p_all": 0.2321,
      "format": "agree",
      "legs": [
       {
        "bet": "Over 138.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "80-81"
       },
       {
        "bet": "Under 153.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "56-75"
       },
       {
        "bet": "Over 120.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "73-64"
       },
       {
        "bet": "Over 147.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "89-73"
       },
       {
        "bet": "Over 129.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "45-68"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 0,
+    "cards": 1,
     "won": 0,
-    "mean_p": null,
-    "won_share": null
+    "mean_p": 0.2321,
+    "won_share": 0.0
    }
   }
  }
