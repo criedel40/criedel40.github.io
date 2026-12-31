@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T07:25:18Z",
+ "generated": "2026-12-31T14:25:18Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6919,7 +6919,7 @@
   "stake": 5.0,
   "days": 29,
   "won": 1,
-  "pending": 0,
+  "pending": 1,
   "staked": 145.0,
   "profit": -15.84,
   "roi": -0.1092,
@@ -8056,6 +8056,45 @@
       "final": "70-77"
      }
     ]
+   },
+   {
+    "date": 20261231,
+    "result": "pending",
+    "profit": null,
+    "payout": 126.5,
+    "legs_won": 0,
+    "legs": [
+     {
+      "bet": "Louisiana +1.5",
+      "odds": -110,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Montana St. -7.5",
+      "odds": -110,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "New Mexico St. -2.5",
+      "odds": -112,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Queens -6.5",
+      "odds": -115,
+      "result": "pending",
+      "final": null
+     },
+     {
+      "bet": "Louisiana Tech -1.5",
+      "odds": -104,
+      "result": "pending",
+      "final": null
+     }
+    ]
    }
   ]
  },
@@ -8063,7 +8102,7 @@
   "spreads": {
    "days": 12,
    "won": 3,
-   "pending": 0,
+   "pending": 1,
    "est_profit": 43.33,
    "legs_won": 46,
    "legs": 66,
@@ -8517,6 +8556,46 @@
        "final": "78-79"
       }
      ]
+    },
+    {
+     "date": 20261231,
+     "result": "pending",
+     "est_profit": null,
+     "tease": 6.5,
+     "p_all": 0.176,
+     "format": "target",
+     "legs": [
+      {
+       "bet": "Louisiana +8.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Queens +0.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Sacramento St. +8.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Abilene Christian +0.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "UC Santa Barbara -2.0",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Montana St. -1.0",
+       "result": "pending",
+       "final": null
+      }
+     ]
     }
    ],
    "calibration": {
@@ -8856,7 +8935,7 @@
   "totals_agree": {
    "days": 1,
    "won": 0,
-   "pending": 0,
+   "pending": 1,
    "est_profit": -5.0,
    "legs_won": 4,
    "legs": 5,
@@ -8893,6 +8972,41 @@
        "bet": "Over 129.5",
        "result": "loss",
        "final": "45-68"
+      }
+     ]
+    },
+    {
+     "date": 20261231,
+     "result": "pending",
+     "est_profit": null,
+     "tease": 10.0,
+     "p_all": 0.2227,
+     "format": "agree",
+     "legs": [
+      {
+       "bet": "Under 174.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 174.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 135.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Over 135.5",
+       "result": "pending",
+       "final": null
+      },
+      {
+       "bet": "Under 174.5",
+       "result": "pending",
+       "final": null
       }
      ]
     }
