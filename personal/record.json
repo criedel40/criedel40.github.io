@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T23:25:17Z",
+ "generated": "2027-01-01T07:25:08Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6925,14 +6925,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 29,
+  "days": 30,
   "won": 1,
-  "pending": 1,
-  "staked": 145.0,
-  "profit": -15.84,
-  "roi": -0.1092,
-  "legs_won": 72,
-  "legs": 145,
+  "pending": 0,
+  "staked": 150.0,
+  "profit": -20.84,
+  "roi": -0.1389,
+  "legs_won": 74,
+  "legs": 150,
   "history": [
    {
     "date": 20261122,
@@ -8067,40 +8067,40 @@
    },
    {
     "date": 20261231,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 126.5,
-    "legs_won": 0,
+    "legs_won": 2,
     "legs": [
      {
       "bet": "Louisiana +1.5",
       "odds": -110,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "77-74"
      },
      {
       "bet": "Montana St. -7.5",
       "odds": -110,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "79-74"
      },
      {
       "bet": "New Mexico St. -2.5",
       "odds": -112,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "71-82"
      },
      {
       "bet": "Queens -6.5",
       "odds": -115,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "86-70"
      },
      {
       "bet": "Louisiana Tech -1.5",
       "odds": -104,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "68-86"
      }
     ]
    }
@@ -8108,12 +8108,12 @@
  },
  "tease_parlays": {
   "spreads": {
-   "days": 12,
+   "days": 13,
    "won": 3,
-   "pending": 1,
-   "est_profit": 43.33,
-   "legs_won": 46,
-   "legs": 66,
+   "pending": 0,
+   "est_profit": 38.33,
+   "legs_won": 50,
+   "legs": 72,
    "history": [
     {
      "date": 20261213,
@@ -8567,50 +8567,50 @@
     },
     {
      "date": 20261231,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 6.5,
      "p_all": 0.176,
      "format": "target",
      "legs": [
       {
        "bet": "Louisiana +8.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "77-74"
       },
       {
        "bet": "Queens +0.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "86-70"
       },
       {
        "bet": "Sacramento St. +8.0",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "66-81"
       },
       {
        "bet": "Abilene Christian +0.0",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "69-76"
       },
       {
        "bet": "UC Santa Barbara -2.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "57-64"
       },
       {
        "bet": "Montana St. -1.0",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "79-74"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 12,
+    "cards": 13,
     "won": 3,
-    "mean_p": 0.179,
-    "won_share": 0.25
+    "mean_p": 0.1788,
+    "won_share": 0.2308
    },
    "format_change": {
     "date": 20261221,
@@ -8941,12 +8941,12 @@
    "dropped": 20261221
   },
   "totals_agree": {
-   "days": 1,
+   "days": 2,
    "won": 0,
-   "pending": 1,
-   "est_profit": -5.0,
-   "legs_won": 4,
-   "legs": 5,
+   "pending": 0,
+   "est_profit": -10.0,
+   "legs_won": 7,
+   "legs": 10,
    "history": [
     {
      "date": 20261230,
@@ -8985,44 +8985,44 @@
     },
     {
      "date": 20261231,
-     "result": "pending",
-     "est_profit": null,
+     "result": "loss",
+     "est_profit": -5.0,
      "tease": 10.0,
      "p_all": 0.2227,
      "format": "agree",
      "legs": [
       {
        "bet": "Under 174.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "96-93"
       },
       {
        "bet": "Under 174.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "86-70"
       },
       {
        "bet": "Over 135.5",
-       "result": "pending",
-       "final": null
+       "result": "loss",
+       "final": "51-59"
       },
       {
        "bet": "Over 135.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "63-73"
       },
       {
        "bet": "Under 174.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "69-76"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 1,
+    "cards": 2,
     "won": 0,
-    "mean_p": 0.2321,
+    "mean_p": 0.2274,
     "won_share": 0.0
    }
   }
