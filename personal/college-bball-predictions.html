@@ -104,6 +104,7 @@
     .filters-status{text-align:center;color:#666;font-size:.9rem;margin:0 0 1rem}
     .signal-strip{display:flex;justify-content:center;align-items:center;padding:.6rem .75rem;background:#f7f9fc;border-bottom:1px solid #e5e9f0;font-size:1.05rem;color:#0b0b0b}
     .strip-title{font-weight:700;text-align:center}
+    .team-record{font-weight:400;color:#666;font-size:.85em;white-space:nowrap}
     /* every table and chart label in bold */
     .prediction-table th,.prediction-table td,.markets-table th,.markets-table td,.bet-sheet th,.bet-sheet td,.markets-caption,.bet-sheet .empty{font-weight:700}
     .score-hist text,.sens-chart text{font-weight:700}
@@ -566,7 +567,7 @@
               // closing spread, P(cover), and the tier (BET = staked, LEAN = logged only, PASS)
               // Signal strip: one chip per market above the score table (the markets table below has the detail)
               const strip = document.createElement('div'); strip.className = 'signal-strip';
-              const head = document.createElement('span'); head.className = 'strip-title'; head.textContent = `${team1} vs ${team2}`; strip.appendChild(head);
+              const head = document.createElement('span'); head.className = 'strip-title'; head.textContent = `${team1}${recordText(predictionInfo, 'Home')} vs ${team2}${recordText(predictionInfo, 'Away')}`; strip.appendChild(head);
               tableContainer.appendChild(strip);  // tiers live in the markets table below and in the bet sheet
               
               // Your model row
@@ -798,6 +799,8 @@
     }
     function totalText(row) { return (row && typeof row.Total === 'number') ? row.Total.toFixed(1) : '—'; }
     function lineText(row) { return (row && row.Spread) ? row.Spread : '—'; }
+    // season record going into the game, beside the name (the publisher's Record block, 2 Jan 2027); '' when the sheet has none
+    function recordText(info, side) { const r = info && info.Record && info.Record[side]; return r ? ` (${r})` : ''; }
     function buildGameTile(filename, info, fillDetail) {
       const card = document.createElement('div'); card.className = 'game-card'; card.dataset.tier = bestTier(info);
       const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'game-tile'; tile.setAttribute('aria-expanded', 'false');
@@ -810,8 +813,10 @@
       const tip = tipText(info && info.Tip); const quality = typeof (info && info.TTQ) === 'number' ? `TTQ ${Math.round(info.TTQ)}` : '';
       add(top, 'tile-ttq', [tip, quality].filter(Boolean).join(' · '));
       const home = (info && info["Home Team"]) || '—'; const away = (info && info["Away Team"]) || '—';
-      [[home, model.HomeTeamScore], [away, model.AwayTeamScore]].forEach(([name, score]) => {
-        const row = add(tile, 'tile-team'); add(row, 'tile-name', name); add(row, 'tile-score', score === undefined ? '—' : score);
+      [[home, model.HomeTeamScore, 'Home'], [away, model.AwayTeamScore, 'Away']].forEach(([name, score, side]) => {
+        const row = add(tile, 'tile-team'); const nm = add(row, 'tile-name', name); const rec = recordText(info, side);
+        if (rec) { const s = document.createElement('span'); s.className = 'team-record'; s.textContent = rec; nm.appendChild(s); }
+        add(row, 'tile-score', score === undefined ? '—' : score);
       });
       const lines = add(tile, 'tile-lines');
       [['Vegas', info && info.Vegas], ['Model\u00b7BART', model], ['Model\u00b7KP', info && info.ModelKP], ['Staking #', info && info.Stake], ['BART', info && info.BART]].filter(([label, source]) => (label !== 'Model\u00b7KP' && label !== 'Staking #') || source).forEach(([label, source]) => {
@@ -1230,7 +1235,7 @@
           const subTxt = r.market === '—' ? '' : [r.note || '', trackTxt ? 'tracked: ' + trackTxt : '', kpNote].filter(Boolean).join(' \u00B7 ');
           // the staking number for this row's side, beside the pick it was made from (E1, 21 Dec 2026)
           const our = r.market === '—' ? null : stakeNumber(r, info);
-          [[betTxt, false], [game, false], [our ? our.main : '—', false, false, false, true], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
+          [[betTxt, false], [info ? `${info['Home Team']}${recordText(info, 'Home')} vs ${info['Away Team']}${recordText(info, 'Away')}` : game, false], [our ? our.main : '—', false, false, false, true], [odds, true], [open, true, false, true], [booksTxt, true, true], [model, true], [edge, true]]
             .forEach(([txt, num, books, isOpen, isOur]) => {
               const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = txt;
               if (isOur && our) { const w = document.createElement('span'); w.className = 'rec-why'; w.style.fontWeight = '400'; w.textContent = our.sub; td.appendChild(w); }
