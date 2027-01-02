@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T23:25:09Z",
+ "generated": "2027-01-02T07:25:51Z",
  "units": "flat 1 unit per bet at the sheet's odds; bankroll = the sheet's fractions compounded from 1.0",
  "clv": "spread and total: points our number beat the day's book line by (2025-26 a DraftKings close, earlier seasons ESPN BET); moneyline: probability points",
  "seasons": [
@@ -6933,14 +6933,14 @@
  "parlay": {
   "season": 2027,
   "stake": 5.0,
-  "days": 30,
+  "days": 31,
   "won": 1,
-  "pending": 1,
-  "staked": 150.0,
-  "profit": -20.84,
-  "roi": -0.1389,
-  "legs_won": 74,
-  "legs": 150,
+  "pending": 0,
+  "staked": 155.0,
+  "profit": -25.84,
+  "roi": -0.1667,
+  "legs_won": 77,
+  "legs": 155,
   "history": [
    {
     "date": 20261123,
@@ -8075,40 +8075,40 @@
    },
    {
     "date": 20270101,
-    "result": "pending",
-    "profit": null,
+    "result": "loss",
+    "profit": -5.0,
     "payout": 120.85,
-    "legs_won": 0,
+    "legs_won": 3,
     "legs": [
      {
       "bet": "Saint Peter's +3.5",
       "odds": -109,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "61-60"
      },
      {
       "bet": "Murray St. -15.5",
       "odds": -116,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "88-67"
      },
      {
       "bet": "Canisius +12.5",
       "odds": -106,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "82-54"
      },
      {
       "bet": "Winthrop -5.5",
       "odds": -112,
-      "result": "pending",
-      "final": null
+      "result": "win",
+      "final": "90-72"
      },
      {
       "bet": "Longwood -2.5",
       "odds": -119,
-      "result": "pending",
-      "final": null
+      "result": "loss",
+      "final": "71-75"
      }
     ]
    }
@@ -8949,12 +8949,12 @@
    "dropped": 20261221
   },
   "totals_agree": {
-   "days": 2,
-   "won": 0,
-   "pending": 1,
-   "est_profit": -10.0,
-   "legs_won": 7,
-   "legs": 10,
+   "days": 3,
+   "won": 1,
+   "pending": 0,
+   "est_profit": 4.75,
+   "legs_won": 12,
+   "legs": 15,
    "history": [
     {
      "date": 20261230,
@@ -9028,45 +9028,45 @@
     },
     {
      "date": 20270101,
-     "result": "pending",
-     "est_profit": null,
+     "result": "win",
+     "est_profit": 14.75,
      "tease": 10.0,
      "p_all": 0.2259,
      "format": "agree",
      "legs": [
       {
        "bet": "Under 174.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "84-71"
       },
       {
        "bet": "Under 168.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "90-72"
       },
       {
        "bet": "Over 120.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "61-60"
       },
       {
        "bet": "Over 144.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "89-72"
       },
       {
        "bet": "Over 120.5",
-       "result": "pending",
-       "final": null
+       "result": "win",
+       "final": "82-54"
       }
      ]
     }
    ],
    "calibration": {
-    "cards": 2,
-    "won": 0,
-    "mean_p": 0.2274,
-    "won_share": 0.0
+    "cards": 3,
+    "won": 1,
+    "mean_p": 0.2269,
+    "won_share": 0.3333
    }
   }
  }
